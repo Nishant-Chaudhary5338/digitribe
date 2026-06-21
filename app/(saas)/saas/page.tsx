@@ -17,12 +17,12 @@ export const metadata: Metadata = {
   title: 'Code + content for product-led SaaS founders',
   description:
     'A senior 2-person studio. We build product-grade marketing sites, AI agents, and run the paid traffic to fill them. For seed to Series A SaaS.',
-  alternates: { canonical: 'https://digitribe.co/saas' },
+  alternates: { canonical: 'https://digitribe.world/saas' },
   openGraph: {
     title: 'For SaaS founders',
     description:
       'A senior 2-person studio. We build product-grade marketing sites, AI agents, and run the paid traffic to fill them. For seed to Series A SaaS.',
-    url: 'https://digitribe.co/saas',
+    url: 'https://digitribe.world/saas',
     siteName: 'Digitribe',
     images: [{ url: '/og/saas-home.png', width: 1200, height: 630 }],
     locale: 'en_US',
@@ -42,7 +42,7 @@ export default function SaaSHomePage() {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     name: 'Digitribe',
-    url: 'https://digitribe.co/saas',
+    url: 'https://digitribe.world/saas',
   }
 
   return (

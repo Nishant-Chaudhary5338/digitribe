@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   title: 'Free 30-min audit — for SaaS founders',
   description:
     "We audit your site, ads, and funnel — then tell you exactly what we'd change. For seed to Series A SaaS.",
-  alternates: { canonical: 'https://digitribe.co/saas/audit' },
+  alternates: { canonical: 'https://digitribe.world/saas/audit' },
   openGraph: {
     title: 'Free 30-min audit — for SaaS founders',
     images: [{ url: '/og/saas-audit.png', width: 1200, height: 630 }],

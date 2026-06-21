@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: 'About — the studio behind Digitribe',
   description:
     'Two senior practitioners — one engineer, one paid acquisition specialist — who got tired of watching agencies over-charge and under-deliver. We built a better model.',
-  alternates: { canonical: 'https://digitribe.co/saas/about' },
+  alternates: { canonical: 'https://digitribe.world/saas/about' },
   openGraph: {
     title: 'About Digitribe — for SaaS founders',
     images: [{ url: '/og/saas-about.png', width: 1200, height: 630 }],

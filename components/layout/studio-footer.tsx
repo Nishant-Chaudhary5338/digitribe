@@ -7,6 +7,7 @@ const NAV_COLS = [
       { label: 'Services', href: '/dtc/services' },
       { label: 'About', href: '/dtc/about' },
       { label: 'Free Audit', href: '/dtc/audit' },
+      { label: 'Store', href: '/store' },
     ],
   },
   {
@@ -128,7 +129,7 @@ export function StudioFooter() {
           }}
         >
           <span>&copy; 2026 · MADE IN DELHI · STILL PRINTING</span>
-          <span>DIGITRIBE.CO</span>
+          <span>DIGITRIBE.WORLD</span>
         </div>
       </div>
     </footer>

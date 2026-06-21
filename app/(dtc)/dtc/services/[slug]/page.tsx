@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${service.name}`,
     description: service.oneLiner,
-    alternates: { canonical: `https://digitribe.co/dtc/services/${service.slug}` },
+    alternates: { canonical: `https://digitribe.world/dtc/services/${service.slug}` },
     openGraph: {
       title: `${service.name} — ${SITE_NAME}`,
       description: service.oneLiner,

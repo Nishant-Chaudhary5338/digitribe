@@ -13,6 +13,7 @@ import { Ga4Script } from '@/components/analytics/ga4-script'
 import { Ga4Client } from '@/components/analytics/ga4-client'
 import { CookieBanner } from '@/components/consent/cookie-banner'
 import { organizationSchema } from '@/lib/schema/organization'
+import { SITE_URL } from '@/lib/utils/constants'
 
 const bricolage = Bricolage_Grotesque({
   subsets: ['latin'],
@@ -50,7 +51,7 @@ const ibmPlexMono = IBM_Plex_Mono({
 })
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://digitribe.co'),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: 'Digitribe — Build and grow agency for DTC and SaaS founders',
     template: '%s — Digitribe',

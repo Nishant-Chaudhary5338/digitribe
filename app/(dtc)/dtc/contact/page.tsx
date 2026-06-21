@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: 'Contact — start a project',
   description:
     'Three ways to start working with Digitribe: book a free 30-minute audit, fill a project brief, or just say hello. We reply within one business day.',
-  alternates: { canonical: 'https://digitribe.co/dtc/contact' },
+  alternates: { canonical: 'https://digitribe.world/dtc/contact' },
   openGraph: {
     title: 'Contact Digitribe — for DTC founders',
     images: [{ url: '/og/dtc-contact.png', width: 1200, height: 630 }],

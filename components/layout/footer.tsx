@@ -13,6 +13,7 @@ const SERVICES_LINKS = [
 ] as const
 
 const RESOURCES_LINKS = [
+  { label: 'Store', href: '/store' },
   { label: 'Free Audit', href: '/audit' },
   { label: 'Workshop', href: '/workshop' },
   { label: 'Contact', href: '/contact' },
@@ -31,9 +32,7 @@ const SOCIAL_LINKS = [
 
 function FooterHeading({ children }: { children: React.ReactNode }) {
   return (
-    <p className="text-sm font-semibold uppercase tracking-wider text-[#f0ede5] mb-4">
-      {children}
-    </p>
+    <p className="mb-4 text-sm font-semibold tracking-wider text-[#f0ede5] uppercase">{children}</p>
   )
 }
 
@@ -42,7 +41,7 @@ function FooterLink({ href, children }: { href: string; children: React.ReactNod
     <li>
       <Link
         href={href}
-        className="text-[#c4c1b8] hover:text-[#f0ede5] text-sm transition-colors duration-150"
+        className="text-sm text-[#c4c1b8] transition-colors duration-150 hover:text-[#f0ede5]"
       >
         {children}
       </Link>
@@ -52,12 +51,12 @@ function FooterLink({ href, children }: { href: string; children: React.ReactNod
 
 export function Footer() {
   return (
-    <footer className="bg-[#0a0e27] border-t border-[rgba(240,237,229,0.08)]">
+    <footer className="border-t border-[rgba(240,237,229,0.08)] bg-[#0a0e27]">
       <Container className="py-14 lg:py-20">
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div className="sm:col-span-2 lg:col-span-1">
             <Logo variant="full" theme="light" size="md" className="mb-4" />
-            <p className="text-sm text-[#c4c1b8] leading-relaxed max-w-[240px] mb-6">
+            <p className="mb-6 max-w-[240px] text-sm leading-relaxed text-[#c4c1b8]">
               We build, grow, and automate digital experiences for ambitious brands.
             </p>
             <div className="flex items-center gap-4">
@@ -68,7 +67,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="text-[#c4c1b8] hover:text-[#f0ede5] transition-colors duration-150"
+                  className="text-[#c4c1b8] transition-colors duration-150 hover:text-[#f0ede5]"
                 >
                   <Icon className="h-5 w-5" aria-hidden="true" />
                 </a>
@@ -78,7 +77,7 @@ export function Footer() {
 
           <div>
             <FooterHeading>Services</FooterHeading>
-            <ul className="flex flex-col gap-3 list-none" role="list">
+            <ul className="flex list-none flex-col gap-3" role="list">
               {SERVICES_LINKS.map((link) => (
                 <FooterLink key={link.href} href={link.href}>
                   {link.label}
@@ -89,7 +88,7 @@ export function Footer() {
 
           <div>
             <FooterHeading>Resources</FooterHeading>
-            <ul className="flex flex-col gap-3 list-none" role="list">
+            <ul className="flex list-none flex-col gap-3" role="list">
               {RESOURCES_LINKS.map((link) => (
                 <FooterLink key={link.href} href={link.href}>
                   {link.label}
@@ -100,7 +99,7 @@ export function Footer() {
 
           <div>
             <FooterHeading>Legal</FooterHeading>
-            <ul className="flex flex-col gap-3 list-none" role="list">
+            <ul className="flex list-none flex-col gap-3" role="list">
               {LEGAL_LINKS.map((link) => (
                 <FooterLink key={link.href} href={link.href}>
                   {link.label}
@@ -113,8 +112,8 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 pt-6 border-t border-[rgba(240,237,229,0.08)]">
-          <p className="text-sm text-[#c4c1b8] text-center">
+        <div className="mt-12 border-t border-[rgba(240,237,229,0.08)] pt-6">
+          <p className="text-center text-sm text-[#c4c1b8]">
             &copy; 2026 Digitribe. Made with care in Delhi, India.
           </p>
         </div>

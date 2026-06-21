@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: 'About — the tribe behind Digitribe',
   description:
     'Two senior operators — one engineer, one paid acquisition specialist — who got tired of watching agencies over-charge and under-deliver. We built a better model.',
-  alternates: { canonical: 'https://digitribe.co/dtc/about' },
+  alternates: { canonical: 'https://digitribe.world/dtc/about' },
   openGraph: {
     title: 'About Digitribe — for DTC founders',
     images: [{ url: '/og/dtc-about.png', width: 1200, height: 630 }],

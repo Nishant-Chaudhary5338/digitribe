@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   title: 'Services — what we build and grow',
   description:
     'Build, Grow, and AI & Automation — three bundled packages and productized services, including custom AI agents and MCP servers. Fixed scope, fixed price, no surprises. Starting from €1,500.',
-  alternates: { canonical: 'https://digitribe.co/dtc/services' },
+  alternates: { canonical: 'https://digitribe.world/dtc/services' },
   openGraph: {
     title: 'Digitribe Services — for DTC founders',
     images: [{ url: '/og/dtc-services.png', width: 1200, height: 630 }],
