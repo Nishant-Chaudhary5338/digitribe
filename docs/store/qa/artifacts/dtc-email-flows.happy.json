@@ -1,0 +1,85 @@
+{
+  "sequences": [
+    {
+      "name": "welcome",
+      "emails": [
+        {
+          "subject": "Welcome to Northwind — your mornings just got an upgrade",
+          "preview": "We roast, you relax. Here's what happens next.",
+          "delayHours": 0,
+          "goal": "Introduce the brand, set expectations for the subscription experience, and build excitement for the first shipment.",
+          "body": "Hey there,\n\nWelcome to Northwind Coffee. You just made the best decision your morning self will ever thank you for.\n\nHere's the short version of who we are: we source single-origin beans from smallholder farms, roast them in small batches, and ship them to your door before they have time to get bored on a shelf. Every bag comes with tasting notes, the farm's story, and our honest recommendation on how to brew it.\n\nWhat happens next:\n- Your first bag is being prepared right now.\n- You'll get a shipping notification as soon as it's on its way.\n- Each shipment arrives on a schedule you control — adjust, pause, or skip anytime from your account.\n\nIn the meantime, keep an eye on your inbox. We'll send you a few notes over the coming days to help you get the most out of your subscription.\n\nWelcome aboard. It's good to have you.\n\n— The Northwind team"
+        },
+        {
+          "subject": "The farm behind your first bag",
+          "preview": "Every cup has a story. This one starts at 1,800 meters.",
+          "delayHours": 24,
+          "goal": "Deepen the emotional connection by highlighting Northwind's sourcing philosophy and the real people behind the beans.",
+          "body": "One thing we believe at Northwind: you should know where your coffee comes from.\n\nNot in a vague \"ethically sourced\" kind of way. In a \"here's the farm, here's the family, here's the altitude and soil that shaped the flavor in your cup\" kind of way.\n\nEvery single-origin lot we select is traceable. We visit farms, taste hundreds of samples each season, and only roast what genuinely excites us. No filler blends. No commodity beans dressed up with fancy packaging.\n\nWhen your first bag arrives, flip it over. You'll find the farm name, the region, the processing method, and the harvest season. That's not decoration — that's accountability.\n\nWe think coffee tastes better when you know the story. We hope you agree.\n\nTalk soon,\nThe Northwind team"
+        },
+        {
+          "subject": "A quick brewing tip (from people who are slightly obsessed)",
+          "preview": "Three small tweaks, noticeably better coffee.",
+          "delayHours": 72,
+          "goal": "Provide practical value, position Northwind as a knowledgeable guide, and reduce the chance of a poor first experience with the product.",
+          "body": "We're not going to tell you there's only one right way to make coffee. That would be both pretentious and wrong.\n\nBut after years of tasting, testing, and over-caffeinating ourselves, we've landed on three things that consistently make a real difference:\n\n1. Grind fresh. Pre-ground coffee starts losing flavor within minutes. Even a simple hand grinder changes everything.\n\n2. Mind your water temperature. Boiling water scorches the grounds. Let the kettle sit for 30–45 seconds after it clicks off — you're aiming for around 200°F.\n\n3. Use a ratio. Start with 1 gram of coffee to 16 grams of water. A kitchen scale costs less than two bags of coffee and lasts forever.\n\nThat's it. No $400 equipment required. No ritual that takes longer than the coffee itself.\n\nYour first bag is on its way. These three tweaks will help you get everything out of it.\n\nHappy brewing,\nThe Northwind team"
+        },
+        {
+          "subject": "Your subscription, your rules",
+          "preview": "Skip, swap, adjust — it's your coffee, your schedule.",
+          "delayHours": 144,
+          "goal": "Reduce churn anxiety by showing how easy it is to manage the subscription, and encourage the subscriber to explore account settings.",
+          "body": "Quick note about something important: you're in control here.\n\nYour Northwind subscription isn't a trap. It's a tool. Here's what you can do anytime from your account:\n\n- Change your delivery frequency (weekly, biweekly, monthly — whatever matches your consumption).\n- Skip a shipment if your stash is looking healthy.\n- Swap your roast preference or try something new.\n- Pause or cancel without calling anyone, emailing anyone, or navigating a maze of confirmation screens.\n\nWe'd rather earn your loyalty every single bag than lock you into something you resent. That's not a business model — that's a hostage situation.\n\nLog into your account anytime to make changes. And if you ever need a hand, just reply to this email. A real human answers.\n\nCheers,\nThe Northwind team"
+        }
+      ]
+    },
+    {
+      "name": "abandoned_cart",
+      "emails": [
+        {
+          "subject": "You left something good behind",
+          "preview": "Your single-origin subscription is still waiting.",
+          "delayHours": 1,
+          "goal": "Gentle, no-pressure reminder that the cart still has items in it. Re-state the value proposition without being pushy.",
+          "body": "Hey,\n\nLooks like you started setting up a Northwind subscription but didn't finish. No pressure — we know life happens between browser tabs.\n\nJust in case it helps, here's what was in your cart: a single-origin coffee subscription, roasted to order and shipped on your schedule.\n\nA few things worth remembering:\n- Every bag is roasted fresh after you order — no warehouse shelf life.\n- You pick the frequency, and you can skip, pause, or cancel anytime.\n- Each shipment includes full traceability back to the farm.\n\nIf you had a question that stopped you, reply to this email. We're real people and we're happy to help.\n\nYour cart is saved and ready when you are:\n[Complete your order]\n\n— Northwind Coffee"
+        },
+        {
+          "subject": "Still thinking it over?",
+          "preview": "Fair enough. Here's what other subscribers say.",
+          "delayHours": 24,
+          "goal": "Use social proof and address common hesitations to move the subscriber closer to completing their purchase.",
+          "body": "We get it. Committing to a subscription feels like a big step. What if you don't like it? What if it piles up? What if it's just... fine?\n\nHere's what we hear from subscribers after their first few bags:\n\n\"I didn't realize how stale my old grocery store coffee was until I tasted this.\" — Sarah M.\n\n\"The fact that I can skip a month without any guilt trip is what made me sign up. Six months later, I haven't needed to.\" — James T.\n\n\"I look forward to the tasting notes almost as much as the coffee. Almost.\" — Priya K.\n\nEvery subscription comes with a simple promise: if your first bag doesn't convince you, we'll make it right. No fine print, no runaround.\n\nYour cart's still here:\n[Pick up where you left off]\n\nHope to see you soon,\nThe Northwind team"
+        },
+        {
+          "subject": "Last call for your cart",
+          "preview": "We'll clear it soon — just a heads up.",
+          "delayHours": 72,
+          "goal": "Create gentle urgency by letting the customer know the cart will expire, and make the final case for purchasing.",
+          "body": "One last note, then we'll leave you alone.\n\nYour Northwind cart is still saved, but we'll clear it in the next couple of days to keep things tidy on our end.\n\nIf you were on the fence, here's the short case for saying yes:\n\n- Single-origin beans, roasted fresh and shipped fast.\n- Full transparency on sourcing — every bag traces back to a specific farm.\n- Total flexibility — adjust, skip, pause, or cancel from your account. No phone calls, no guilt.\n- Coffee that genuinely tastes different from what you'll find on a supermarket shelf.\n\nWe started Northwind because we thought people deserved to know what they were drinking and actually enjoy it. If that sounds like your kind of thing, we'd love to have you.\n\n[Complete your order]\n\nEither way, thanks for considering us.\n\nWarmly,\nThe Northwind team"
+        }
+      ]
+    }
+  ],
+  "subjectLineBank": [
+    "Your coffee called — it wants to be better",
+    "Freshly roasted, soon to be yours",
+    "What 1,800 meters of altitude tastes like",
+    "This is not grocery store coffee",
+    "The subscription that actually respects your time",
+    "Farm to cup, no detours",
+    "Your mornings deserve a promotion",
+    "Single-origin. Small-batch. Shipped fresh.",
+    "We roast it after you order it (yes, really)",
+    "Meet the farm behind your next cup",
+    "Coffee with a name, not a SKU",
+    "The last coffee subscription you'll try",
+    "Skip, pause, cancel — no guilt, ever",
+    "Good coffee shouldn't be this hard to find",
+    "Your cart misses you (just a little)",
+    "One bag and you'll taste the difference",
+    "We take coffee seriously so you don't have to",
+    "Freshness you can actually taste",
+    "Not all subscriptions are traps",
+    "The best part of waking up is knowing the farm"
+  ]
+}

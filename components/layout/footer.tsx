@@ -13,7 +13,6 @@ const SERVICES_LINKS = [
 ] as const
 
 const RESOURCES_LINKS = [
-  { label: 'Store', href: '/store' },
   { label: 'Free Audit', href: '/audit' },
   { label: 'Workshop', href: '/workshop' },
   { label: 'Contact', href: '/contact' },

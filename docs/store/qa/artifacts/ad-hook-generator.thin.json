@@ -1,0 +1,93 @@
+{
+  "channel": "meta",
+  "hooks": [
+    {
+      "angle": "problem-agitate",
+      "hook": "You're spending 3 hours a day on something this app does in 3 minutes."
+    },
+    {
+      "angle": "problem-agitate",
+      "hook": "That thing you keep putting off? There's a reason it never gets done without the right tool."
+    },
+    {
+      "angle": "problem-agitate",
+      "hook": "Still toggling between 4 different apps to do one simple thing? Yeah, we fixed that."
+    },
+    {
+      "angle": "problem-agitate",
+      "hook": "The worst part isn't that it's hard. It's that you know it should be easier by now."
+    },
+    {
+      "angle": "curiosity-gap",
+      "hook": "I deleted 6 apps from my phone after finding this one. Here's why."
+    },
+    {
+      "angle": "curiosity-gap",
+      "hook": "There's a reason this app has a waitlist. And no, it's not hype."
+    },
+    {
+      "angle": "curiosity-gap",
+      "hook": "The one app nobody talks about that quietly replaced half my daily routine."
+    },
+    {
+      "angle": "curiosity-gap",
+      "hook": "My friend sent me this app with zero context. Three days later I understood why."
+    },
+    {
+      "angle": "transformation",
+      "hook": "Before this app: chaos. After: I genuinely don't know how I functioned without it."
+    },
+    {
+      "angle": "transformation",
+      "hook": "I went from dreading this part of my day to it taking less time than making coffee."
+    },
+    {
+      "angle": "transformation",
+      "hook": "Two weeks with this app and my screen time dropped by an hour. Not joking."
+    },
+    {
+      "angle": "transformation",
+      "hook": "This app didn't just save me time. It gave me back the part of my day I actually like."
+    },
+    {
+      "angle": "contrarian",
+      "hook": "Productivity advice is useless. What actually works is removing the friction entirely."
+    },
+    {
+      "angle": "contrarian",
+      "hook": "You don't need another habit. You need an app that makes the habit irrelevant."
+    },
+    {
+      "angle": "contrarian",
+      "hook": "Hot take: most apps are designed to waste your time. This one was designed to give it back."
+    },
+    {
+      "angle": "contrarian",
+      "hook": "Stop optimizing your workflow. Replace it."
+    },
+    {
+      "angle": "social-proof",
+      "hook": "800K downloads and a 4.8-star rating. At some point, that many people can't be wrong."
+    },
+    {
+      "angle": "social-proof",
+      "hook": "I only downloaded it because everyone in my group chat wouldn't shut up about it."
+    },
+    {
+      "angle": "objection-handle",
+      "hook": "Free to try, no credit card, cancel whenever. The only risk is wishing you'd started sooner."
+    },
+    {
+      "angle": "objection-handle",
+      "hook": "If you're thinking 'I don't need another app' — that's exactly what I said before I tried it."
+    }
+  ],
+  "anglesCovered": [
+    "problem-agitate",
+    "curiosity-gap",
+    "transformation",
+    "contrarian",
+    "social-proof",
+    "objection-handle"
+  ]
+}

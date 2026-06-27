@@ -126,7 +126,7 @@ export default async function SaaSServiceDetailPage({ params }: Props) {
                   Book the free audit
                 </Link>
                 <p className="mt-3 text-center text-xs" style={{ color: 'var(--color-text-muted)' }}>
-                  30 minutes. No pitch. Just honest feedback.
+                  15 minutes. No pitch. Just honest feedback.
                 </p>
               </div>
             </div>

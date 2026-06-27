@@ -50,7 +50,7 @@ export function AuditCalEmbed() {
             Pick a time that works.
           </Headline>
           <BodyText className="text-[#c4c1b8] max-w-lg mx-auto">
-            30 minutes. We'll come prepared with a teardown of your site. You
+            15 minutes. We'll come prepared with a teardown of your site. You
             bring your biggest question.
           </BodyText>
         </div>
@@ -75,7 +75,7 @@ export function AuditCalEmbed() {
             width="100%"
             height="700"
             frameBorder="0"
-            title="Book a free 30-minute audit with Digitribe"
+            title="Book a free 15-minute audit with Digitribe"
             onLoad={handleLoad}
             className={loaded ? "opacity-100" : "opacity-0"}
             style={{ transition: "opacity 0.3s ease" }}

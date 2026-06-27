@@ -1,0 +1,47 @@
+{
+  "product": "a tool",
+  "category": "General-purpose tool",
+  "angles": [
+    {
+      "audience": "dtc",
+      "valueProp": "A single, reliable tool that replaces the clutter in your drawer — built to do the job right the first time so you stop wasting money on things that break or underperform.",
+      "headlines": [
+        "The Only Tool You Actually Need",
+        "Stop Settling for Tools That Fail When It Matters",
+        "One Tool. Every Job. Done Right.",
+        "Built for the Task, Not the Landfill"
+      ],
+      "icp": "Hands-on individuals who regularly tackle projects at home or on the go, are tired of cheap or redundant tools that underdeliver, and value reliability and simplicity over an overwhelming selection.",
+      "messageHierarchy": [
+        "Reliability: works correctly and consistently every time you pick it up",
+        "Simplicity: one tool that does what it should without unnecessary complexity",
+        "Durability: built to last through repeated real-world use",
+        "Value: eliminates the cost of replacing inferior alternatives",
+        "Confidence: know the job will get done without second-guessing your equipment"
+      ]
+    },
+    {
+      "audience": "saas",
+      "valueProp": "A tool that integrates into your team's existing workflow, reduces operational friction, and gives every user a dependable, standardized way to get work done — cutting overhead and removing single points of failure.",
+      "headlines": [
+        "The Tool Your Whole Team Can Rely On",
+        "Standardize Your Workflow Around One Dependable Tool",
+        "Less Tooling Overhead. More Actual Output.",
+        "One Tool, Team-Wide Consistency"
+      ],
+      "icp": "Operations leads and team managers at small-to-mid-sized companies who are dealing with fragmented tooling across their org, inconsistent outputs, and growing overhead from managing too many point solutions.",
+      "messageHierarchy": [
+        "Standardization: one tool adopted across the team eliminates inconsistency",
+        "Reduced overhead: fewer tools to procure, manage, and train on",
+        "Dependability: every team member gets the same reliable experience",
+        "Workflow integration: fits into how your team already works rather than forcing a new process",
+        "Scalability: onboard new team members without multiplying tooling complexity",
+        "Operational clarity: know exactly what tool is being used, by whom, and for what"
+      ]
+    }
+  ],
+  "recommendation": {
+    "leadWith": "dtc",
+    "why": "The product description is maximally generic — 'a tool' — which means there is no differentiated workflow story, integration narrative, or team-level pain point to anchor a credible SaaS pitch. DTC lets you lead with universal, emotionally resonant messaging (reliability, simplicity, getting the job done) that requires no proof of organizational value. It builds initial demand and brand recognition that can later be leveraged into a SaaS or B2B expansion once the product's specific capabilities and differentiators are better articulated."
+  }
+}

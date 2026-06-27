@@ -40,7 +40,7 @@ export function AuditConfirmationEmail({ name, email, bookingTime }: Props) {
               marginBottom: 24,
             }}
           >
-            We have your 30-min website audit confirmed. See the details below.
+            We have your 15-min website audit confirmed. See the details below.
           </Text>
 
           <Hr style={{ borderColor: '#2a2e4a', marginBottom: 24 }} />

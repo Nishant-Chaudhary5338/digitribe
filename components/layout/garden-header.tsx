@@ -168,7 +168,7 @@ export function GardenHeader() {
                 fontFamily: 'var(--font-body)',
               }}
             >
-              Book a 30-min audit →
+              Book a 15-min audit →
             </Link>
           </div>
         </div>

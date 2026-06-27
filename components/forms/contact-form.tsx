@@ -85,7 +85,7 @@ function SuccessState() {
         href="/audit"
         className="mt-2 inline-flex items-center rounded-md bg-ink px-6 py-3 text-sm font-medium text-sand-50 transition hover:bg-ink/90"
       >
-        Book a free 30-min audit
+        Book a free 15-min audit
       </a>
     </div>
   )

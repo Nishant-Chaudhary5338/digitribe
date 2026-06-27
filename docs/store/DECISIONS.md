@@ -75,8 +75,21 @@ Visible badge + C2PA manifest signed with a **service cert**, honest "not certif
 
 Use the per-product prices in each segment README/registry as-is for launch; adjust in Polar anytime. Creating the Polar products themselves remains an action item (Manu).
 
+## D-18 · 2026-06-20 · Segment 5 delivery = license-gated CLI **+ MCP server** (supersedes D-13's `pnpm dev` app)
+
+Each Segment-5 SKU ships as a published npm package exposing **two entry points**, both license-gated and both running entirely on the buyer's machine:
+
+1. **A CLI** — `npx @digitribe/<slug>` → point it at a local repo path → runs the bundled deterministic `mcp-toolkit` engine in-process → produces a **self-contained `report.html` + PDF** (the designed artifact; doc 03 §2.3), exported locally. The report **is** the product; the CLI is the runner.
+2. **An MCP server** (stdio) — registers with any agent host (Claude Code, Cursor, Cline, Codex, Gemini CLI, etc.). Tools like `analyze_codebase_health` / `blast_radius` / `wcag_audit` + `open_report_ui`. This lets a **non-technical buyer drive the tool through their AI agent in plain language** ("check this repo's health"), and lets the agent launch the local report UI. The MCP path returns the engine's typed digest + a grounded prompt so the **host agent's own model writes the narrative** — pure BYOK by construction (we never pay inference; the agent's key is the buyer's key). The CLI path makes its own BYOK call.
+
+**Why supersede D-13:** the `pnpm install && pnpm dev` downloadable-repo model is the highest-friction option and confuses the plumbing (a localhost SPA) for the product (the report). A CLI is zero-friction for the dev audience, trivial to update (npm publish), needs no native signing, and still emits the designed report as HTML/PDF. The MCP server is **uniquely Digitribe** (we already maintain 17 mcp-toolkit servers) and opens the tool to non-devs via any AI agent — the broadest reach for the least build. Privacy moat is fully preserved: code is read from the buyer's disk and never transmitted (only the typed digest + the one online license check leave the machine). **D-14 (three separate SKUs) and D-15 (license-key unlock, validate-online-once + offline receipt) stand unchanged** — they now describe per-SKU CLI+MCP packages rather than `pnpm-dev` repos. Electron/Tauri desktop apps are deferred to a later version only if non-dev double-click demand appears.
+
+## D-19 · 2026-06-20 · Segment 5 pricing = one-time license only (no subscription in v1)
+
+Each SKU is a single one-time purchase (Codebase Health $49, Blast-Radius $59, WCAG $29 per D-17) unlocking the CLI + MCP package for the buyer; **no recurring/subscription tier in v1.** **Why:** matches the finite-deliverable doctrine (D-5) and keeps billing simple — one Polar one-time order → one license key. A recurring CI-gate / GitHub-App offering was considered and explicitly deferred (revisit post-launch if retention demand appears); it is not built or sold in v1.
+
 ---
 
 ## Pending (action items + minor defaults, in OPEN-QUESTIONS.md)
 
-Action items (not design blockers): create Polar products (Manu), fill `research-sources.md` before any sales page (Manu), counsel review of Segment-2/WCAG legal copy. Minor technical defaults I will lock unless vetoed: SW-3 cheerio, SW-4 PDF approach, SW-5 error tracking, SW-6 spine multimodal (extend `AiRunner` with optional image parts), S1-3/S3-2 transports, S4-1 Vitest. Follow-up work: **revise the 3 Segment-5 PRDs + README to the local-app / license-key model (D-13/14/15).**
+Action items (not design blockers): create Polar products (Manu), fill `research-sources.md` before any sales page (Manu), counsel review of Segment-2/WCAG legal copy. Minor technical defaults I will lock unless vetoed: SW-3 cheerio, SW-4 PDF approach, SW-5 error tracking, SW-6 spine multimodal (extend `AiRunner` with optional image parts), S1-3/S3-2 transports, S4-1 Vitest. Follow-up work: the Segment-5 **README is now revised to the CLI + MCP model (D-18/19)**; the **3 Segment-5 PRDs still need the same revision** (CLI + MCP entry points, `report.html`/PDF artifact, host-agent BYOK narrative, one-time license) and `04`/`01` need the license-issuance webhook branch + `License`/`Activation` model noted (the runtime license backend itself is already built).

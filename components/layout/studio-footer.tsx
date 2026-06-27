@@ -7,7 +7,6 @@ const NAV_COLS = [
       { label: 'Services', href: '/dtc/services' },
       { label: 'About', href: '/dtc/about' },
       { label: 'Free Audit', href: '/dtc/audit' },
-      { label: 'Store', href: '/store' },
     ],
   },
   {

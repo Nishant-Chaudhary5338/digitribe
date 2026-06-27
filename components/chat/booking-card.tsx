@@ -8,7 +8,7 @@ export function BookingCard() {
         Free audit
       </p>
       <p className="mt-1 text-sm font-semibold text-(--color-text-primary)">
-        30-min strategy call
+        15-min strategy call
       </p>
       <div className="mt-1 flex items-center gap-1.5 text-xs text-(--color-text-muted)">
         <Clock className="h-3 w-3" />

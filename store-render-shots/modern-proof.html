@@ -1,0 +1,825 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #09090b;
+        --surface: #131316;
+        --surface-2: #1b1b1f;
+        --elev: #202024;
+        --border: #27272a;
+        --border-strong: #3a3a40;
+        --hair: #1f1f23;
+        --text: #fafafa;
+        --muted: #a1a1aa;
+        --faint: #71717a;
+        --accent: #ff4a1c;
+        --accent-text: #ff7a52;
+        --accent-press: #e03a0f;
+        --success: #34d399;
+        --warning: #f59e0b;
+        --error: #f87171;
+        --r-sm: 6px;
+        --r-md: 8px;
+        --r-lg: 12px;
+        --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px -12px rgba(0, 0, 0, 0.6);
+        --mono: 'JetBrains Mono', ui-monospace, monospace;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: 'Inter', system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        line-height: 1.5;
+      }
+      .wrap {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 40px 28px 64px;
+      }
+      .eyebrow {
+        font-family: var(--mono);
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .accent-eyebrow {
+        color: var(--accent-text);
+      }
+      .mono {
+        font-family: var(--mono);
+      }
+
+      /* nav */
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 28px;
+        height: 56px;
+        border-bottom: 1px solid var(--hair);
+        position: sticky;
+        top: 0;
+        background: rgba(9, 9, 11, 0.8);
+        backdrop-filter: blur(8px);
+        z-index: 10;
+      }
+      .brand {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+      .brand .tag {
+        font-family: var(--mono);
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--faint);
+        font-weight: 500;
+      }
+      .nav-links {
+        display: flex;
+        gap: 26px;
+        align-items: center;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .nav-links a {
+        color: var(--muted);
+        text-decoration: none;
+      }
+      .pill {
+        border: 1px solid var(--border);
+        border-radius: var(--r-md);
+        padding: 6px 12px;
+        font-size: 12px;
+        color: var(--text);
+      }
+
+      /* section label */
+      .seg {
+        display: flex;
+        align-items: baseline;
+        gap: 14px;
+        margin: 44px 0 18px;
+      }
+      .seg .n {
+        font-family: var(--mono);
+        font-size: 13px;
+        color: var(--faint);
+      }
+      .seg h2 {
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+      .seg p {
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      /* product cards */
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--r-lg);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        transition:
+          border-color 0.2s,
+          transform 0.2s,
+          box-shadow 0.2s;
+        cursor: pointer;
+      }
+      .card:hover {
+        border-color: var(--border-strong);
+        transform: translateY(-3px);
+        box-shadow: var(--shadow);
+      }
+      .well {
+        background: var(--surface-2);
+        border-bottom: 1px solid var(--hair);
+        height: 128px;
+        padding: 16px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .rows {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        flex: 1;
+        min-width: 0;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .row .dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 2px;
+        flex: none;
+      }
+      .row .w {
+        margin-left: auto;
+        font-family: var(--mono);
+        font-size: 10px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+      .filechip {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--elev);
+        border: 1px solid var(--border);
+        border-radius: var(--r-sm);
+        padding: 6px 10px;
+        font-family: var(--mono);
+        font-size: 11.5px;
+        color: var(--text);
+      }
+      .filechip .gd {
+        width: 5px;
+        height: 5px;
+        border-radius: 999px;
+        background: var(--success);
+      }
+      .cbody {
+        padding: 14px 16px 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+        flex: 1;
+      }
+      .cbody h3 {
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+      .cbody p {
+        font-size: 12.5px;
+        color: var(--muted);
+        flex: 1;
+      }
+      .cfoot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-top: 11px;
+        border-top: 1px solid var(--hair);
+        margin-top: 4px;
+      }
+      .price {
+        font-family: var(--mono);
+        font-size: 13px;
+        color: var(--text);
+      }
+      .see {
+        font-family: var(--mono);
+        font-size: 11px;
+        letter-spacing: 0.04em;
+        color: var(--muted);
+      }
+
+      .ringsvg text {
+        font-family: 'Inter';
+      }
+
+      /* artifact */
+      .artifact {
+        margin-top: 64px;
+        border-top: 1px solid var(--border);
+        padding-top: 8px;
+      }
+      .ahead {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 28px 0 22px;
+        border-bottom: 1px solid var(--hair);
+      }
+      .ahead h1 {
+        font-size: 24px;
+        font-weight: 700;
+        letter-spacing: -0.025em;
+        margin-top: 6px;
+      }
+      .ahead .meta {
+        font-family: var(--mono);
+        font-size: 11.5px;
+        color: var(--faint);
+        margin-top: 6px;
+      }
+      .actions {
+        display: flex;
+        gap: 8px;
+      }
+      .btn {
+        font-size: 13px;
+        font-weight: 600;
+        border-radius: var(--r-md);
+        padding: 9px 14px;
+        border: 1px solid var(--border);
+        background: var(--elev);
+        color: var(--text);
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+      }
+      .btn:hover {
+        border-color: var(--border-strong);
+      }
+      .btn-primary {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #0a0502;
+        font-weight: 700;
+      }
+      .btn-primary:hover {
+        background: var(--accent-press);
+        border-color: var(--accent-press);
+      }
+
+      .verdict {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 32px;
+        align-items: center;
+        padding: 34px 0;
+        border-bottom: 1px solid var(--hair);
+      }
+      .verdict h2 {
+        font-size: 27px;
+        font-weight: 700;
+        letter-spacing: -0.025em;
+        line-height: 1.18;
+        max-width: 30ch;
+      }
+      .verdict p {
+        font-size: 15px;
+        color: var(--muted);
+        margin-top: 12px;
+        max-width: 56ch;
+      }
+
+      .block {
+        padding: 32px 0;
+      }
+      .block-h {
+        display: flex;
+        align-items: baseline;
+        gap: 12px;
+        margin-bottom: 18px;
+      }
+      .block-h h2 {
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+      .block-h .c {
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--faint);
+      }
+
+      .fix {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        gap: 16px;
+        align-items: start;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-left: 2px solid var(--accent);
+        border-radius: var(--r-lg);
+        padding: 16px 18px;
+        margin-bottom: 10px;
+      }
+      .fix .rank {
+        font-size: 22px;
+        font-weight: 800;
+        line-height: 1;
+      }
+      .fix .title {
+        font-size: 15px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+      .chip {
+        font-family: var(--mono);
+        font-size: 10px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        border-radius: 999px;
+        padding: 2px 9px;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        border: 1px solid currentColor;
+      }
+      .chip .cd {
+        width: 5px;
+        height: 5px;
+        border-radius: 2px;
+        background: currentColor;
+      }
+      .fix p {
+        font-size: 13.5px;
+        color: var(--muted);
+        margin-top: 6px;
+        max-width: 64ch;
+      }
+      .fix .eff {
+        font-family: var(--mono);
+        font-size: 11px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--faint);
+        white-space: nowrap;
+      }
+
+      .dims {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+      .dim {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--r-lg);
+        padding: 16px;
+      }
+      .dim .top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 12px;
+      }
+      .dim .name {
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .dim .score {
+        font-size: 26px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+      .dim .score span {
+        font-size: 13px;
+        color: var(--faint);
+        font-weight: 500;
+      }
+      .dim .note {
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: 9px;
+      }
+
+      .files {
+        background: #0c0c0e;
+        border: 1px solid var(--border);
+        border-radius: var(--r-lg);
+        overflow: hidden;
+      }
+      .tabs {
+        display: flex;
+        gap: 4px;
+        padding: 10px 12px 0;
+        border-bottom: 1px solid var(--hair);
+      }
+      .tab {
+        font-family: var(--mono);
+        font-size: 12px;
+        padding: 8px 13px;
+        border-radius: var(--r-sm) var(--r-sm) 0 0;
+        color: var(--faint);
+      }
+      .tab.active {
+        color: var(--accent-text);
+        background: var(--surface);
+        border-bottom: 2px solid var(--accent);
+      }
+      .code {
+        padding: 18px 20px;
+        font-family: var(--mono);
+        font-size: 12.5px;
+        line-height: 1.85;
+        position: relative;
+      }
+      .code .cm {
+        color: var(--faint);
+      }
+      .code .del {
+        color: var(--error);
+      }
+      .code .add {
+        color: var(--success);
+      }
+      .copy {
+        position: absolute;
+        top: 14px;
+        right: 16px;
+        font-family: var(--mono);
+        font-size: 11px;
+        color: var(--text);
+        background: var(--elev);
+        border: 1px solid var(--border);
+        border-radius: var(--r-sm);
+        padding: 5px 11px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="nav">
+      <div class="brand">digitribe<span class="tag">/ store</span></div>
+      <div class="nav-links">
+        <a>For businesses</a><a>For builders</a><a>How it works</a><span class="pill">Account</span>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <!-- storefront strip -->
+      <div class="seg">
+        <span class="n">01</span>
+        <div>
+          <h2>For businesses &amp; founders</h2>
+          <p>Get found by AI agents and convert the humans who still click.</p>
+        </div>
+      </div>
+      <div class="grid">
+        <!-- grade card -->
+        <div class="card">
+          <div class="well">
+            <svg class="ringsvg" width="72" height="72" viewBox="0 0 72 72" style="flex: none">
+              <circle cx="36" cy="36" r="28" fill="none" stroke="#27272A" stroke-width="6" />
+              <circle
+                cx="36"
+                cy="36"
+                r="28"
+                fill="none"
+                stroke="#F59E0B"
+                stroke-width="6"
+                stroke-linecap="round"
+                stroke-dasharray="175.9"
+                stroke-dashoffset="49.2"
+                transform="rotate(-90 36 36)"
+              />
+              <text
+                x="36"
+                y="42"
+                text-anchor="middle"
+                font-size="20"
+                font-weight="800"
+                fill="#FAFAFA"
+              >
+                B-
+              </text>
+            </svg>
+            <div class="rows">
+              <div class="row">
+                <span class="dot" style="background: #34d399"></span>Clarity<span
+                  class="w"
+                  style="color: #34d399"
+                  >good</span
+                >
+              </div>
+              <div class="row">
+                <span class="dot" style="background: #f87171"></span>Primary CTA<span
+                  class="w"
+                  style="color: #f87171"
+                  >fix</span
+                >
+              </div>
+              <div class="row">
+                <span class="dot" style="background: #f59e0b"></span>Trust<span
+                  class="w"
+                  style="color: #f59e0b"
+                  >partial</span
+                >
+              </div>
+            </div>
+          </div>
+          <div class="cbody">
+            <h3>Conversion Teardown</h3>
+            <p>A senior CRO teardown of any landing page — prioritized, specific fixes.</p>
+            <div class="cfoot">
+              <span class="price">$29</span><span class="see">See example →</span>
+            </div>
+          </div>
+        </div>
+        <!-- files card -->
+        <div class="card">
+          <div class="well">
+            <div class="rows" style="gap: 7px">
+              <div class="filechip"><span class="gd"></span>llms.txt</div>
+              <div class="filechip"><span class="gd"></span>agents.md</div>
+              <div class="filechip"><span class="gd"></span>mcp.json</div>
+            </div>
+          </div>
+          <div class="cbody">
+            <h3>Agent-Ready Kit</h3>
+            <p>Paste a URL — get the llms.txt, agents.md, JSON-LD &amp; MCP files agents need.</p>
+            <div class="cfoot">
+              <span class="price">$29</span><span class="see">See example →</span>
+            </div>
+          </div>
+        </div>
+        <!-- grade card 2 -->
+        <div class="card">
+          <div class="well">
+            <svg class="ringsvg" width="72" height="72" viewBox="0 0 72 72" style="flex: none">
+              <circle cx="36" cy="36" r="28" fill="none" stroke="#27272A" stroke-width="6" />
+              <circle
+                cx="36"
+                cy="36"
+                r="28"
+                fill="none"
+                stroke="#34D399"
+                stroke-width="6"
+                stroke-linecap="round"
+                stroke-dasharray="175.9"
+                stroke-dashoffset="38.7"
+                transform="rotate(-90 36 36)"
+              />
+              <text
+                x="36"
+                y="42"
+                text-anchor="middle"
+                font-size="20"
+                font-weight="800"
+                fill="#FAFAFA"
+              >
+                B+
+              </text>
+            </svg>
+            <div class="rows">
+              <div class="row">
+                <span class="dot" style="background: #34d399"></span>Copy<span
+                  class="w"
+                  style="color: #34d399"
+                  >good</span
+                >
+              </div>
+              <div class="row">
+                <span class="dot" style="background: #34d399"></span>Imagery<span
+                  class="w"
+                  style="color: #34d399"
+                  >good</span
+                >
+              </div>
+              <div class="row">
+                <span class="dot" style="background: #f59e0b"></span>Urgency<span
+                  class="w"
+                  style="color: #f59e0b"
+                  >partial</span
+                >
+              </div>
+            </div>
+          </div>
+          <div class="cbody">
+            <h3>Shopify PDP Optimizer</h3>
+            <p>Rewritten copy + CRO fixes for any Shopify product page.</p>
+            <div class="cfoot">
+              <span class="price">$29</span><span class="see">See example →</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- artifact -->
+      <div class="artifact">
+        <div class="ahead">
+          <div>
+            <span class="eyebrow accent-eyebrow">Conversion Teardown</span>
+            <h1>your-landing-page.com</h1>
+            <div class="meta">Run · Jun 20, 2026 · claude-opus-4-8 · $0.38 used</div>
+          </div>
+          <div class="actions">
+            <button class="btn">Email me</button><button class="btn">Download .zip</button
+            ><button class="btn btn-primary">Download PDF</button>
+          </div>
+        </div>
+
+        <div class="verdict">
+          <svg width="132" height="132" viewBox="0 0 132 132" style="flex: none">
+            <circle cx="66" cy="66" r="54" fill="none" stroke="#27272A" stroke-width="10" />
+            <circle
+              cx="66"
+              cy="66"
+              r="54"
+              fill="none"
+              stroke="#FF4A1C"
+              stroke-width="10"
+              stroke-linecap="round"
+              stroke-dasharray="339.3"
+              stroke-dashoffset="95"
+              transform="rotate(-90 66 66)"
+            />
+            <text
+              x="66"
+              y="64"
+              text-anchor="middle"
+              font-size="38"
+              font-weight="800"
+              fill="#FAFAFA"
+            >
+              B-
+            </text>
+            <text
+              x="66"
+              y="86"
+              text-anchor="middle"
+              font-family="JetBrains Mono"
+              font-size="13"
+              fill="#A1A1AA"
+            >
+              72/100
+            </text>
+          </svg>
+          <div>
+            <span class="eyebrow">The verdict</span>
+            <h2 style="margin-top: 10px">
+              Your page is clear and credible — but the primary CTA is doing most of the losing.
+            </h2>
+            <p>
+              Strong above-the-fold proof carries the page. Fix the three CTA and mobile issues
+              below and you're plausibly looking at a B+ without touching the copy.
+            </p>
+          </div>
+        </div>
+
+        <div class="block">
+          <div class="block-h">
+            <h2>Fix these first</h2>
+            <span class="c">3 of 11, ranked by impact</span>
+          </div>
+          <div class="fix" style="border-left-color: #f87171">
+            <span class="rank" style="color: #f87171">1</span>
+            <div>
+              <div class="title">
+                Move the primary CTA above the fold on mobile
+                <span class="chip" style="color: #f87171"><span class="cd"></span>fix first</span>
+              </div>
+              <p>
+                On a 390px viewport the "Start free" button only appears after 2.4 screens of
+                scroll. 62% of your traffic is mobile — most never see it.
+              </p>
+            </div>
+            <span class="eff">10 min</span>
+          </div>
+          <div class="fix" style="border-left-color: #f87171">
+            <span class="rank" style="color: #f87171">2</span>
+            <div>
+              <div class="title">
+                Put a trust signal within sight of the CTA
+                <span class="chip" style="color: #f87171"><span class="cd"></span>fix first</span>
+              </div>
+              <p>
+                Your strongest proof (the 4.9★ / 2,300-team line) sits three sections away from the
+                button. Repeat one specific proof point beside the CTA.
+              </p>
+            </div>
+            <span class="eff">20 min</span>
+          </div>
+          <div class="fix" style="border-left-color: #f59e0b">
+            <span class="rank" style="color: #f59e0b">3</span>
+            <div>
+              <div class="title">
+                Rewrite the H1 around the outcome
+                <span class="chip" style="color: #f59e0b"><span class="cd"></span>partial</span>
+              </div>
+              <p>
+                "Project management, reimagined" describes the category, not the win. Lead with the
+                result — speed, clarity, fewer meetings.
+              </p>
+            </div>
+            <span class="eff">15 min</span>
+          </div>
+        </div>
+
+        <div class="block" style="padding-top: 8px">
+          <div class="block-h"><h2>Every dimension, scored</h2></div>
+          <div class="dims">
+            <div class="dim">
+              <div class="top">
+                <span class="name">Clarity</span
+                ><span class="chip" style="color: #34d399"><span class="cd"></span>good</span>
+              </div>
+              <div class="score">76<span>/100</span></div>
+              <div class="note">Understandable in 5 seconds; headline could be sharper.</div>
+            </div>
+            <div class="dim">
+              <div class="top">
+                <span class="name">Primary CTA</span
+                ><span class="chip" style="color: #f87171"><span class="cd"></span>fix</span>
+              </div>
+              <div class="score">52<span>/100</span></div>
+              <div class="note">Hidden on mobile and weakly worded — the biggest leak.</div>
+            </div>
+            <div class="dim">
+              <div class="top">
+                <span class="name">Trust signals</span
+                ><span class="chip" style="color: #34d399"><span class="cd"></span>good</span>
+              </div>
+              <div class="score">81<span>/100</span></div>
+              <div class="note">
+                Specific, credible proof — just placed too far from the action.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="block" style="padding-top: 8px">
+          <div class="block-h"><h2>Your files</h2></div>
+          <div class="files">
+            <div class="tabs">
+              <span class="tab active">rewrite-suggestions.md</span
+              ><span class="tab">annotated-issues.md</span><span class="tab">teardown.pdf</span>
+            </div>
+            <div class="code">
+              <button class="copy">Copy</button>
+              <div class="cm"># Hero rewrite — outcome-first</div>
+              <div><span class="del">- </span>Project management, reimagined for teams</div>
+              <div><span class="add">+ </span>Ship 30% faster — your whole roadmap in one view</div>
+              <div class="cm" style="margin-top: 10px"># Primary CTA</div>
+              <div><span class="del">- </span>Learn more</div>
+              <div><span class="add">+ </span>Start free — no card, 2-min setup</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

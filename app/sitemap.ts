@@ -1,6 +1,5 @@
 import type { MetadataRoute } from 'next'
 import { services } from '@/lib/data/services'
-import { PRODUCT_REGISTRY } from '@/lib/store/products'
 import { SITE_URL } from '@/lib/utils/constants'
 
 const BASE = SITE_URL
@@ -21,10 +20,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry(`/saas/services/${s.slug}`, { priority: 0.6, changeFrequency: 'monthly' })
   )
 
-  const productRoutes = PRODUCT_REGISTRY.filter(
-    (p) => p.status !== 'draft' && p.slug !== 'hello-store'
-  ).map((p) => entry(`/store/${p.slug}`, { priority: 0.8, changeFrequency: 'weekly' }))
-
   return [
     // Splash
     entry('/', { priority: 1, changeFrequency: 'weekly' }),
@@ -43,9 +38,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry('/saas/about', { priority: 0.7, changeFrequency: 'monthly' }),
     entry('/saas/contact', { priority: 0.7, changeFrequency: 'monthly' }),
 
-    // Store
-    entry('/store', { priority: 0.9, changeFrequency: 'weekly' }),
-
     // Shared / neutral
     entry('/workshop', { priority: 0.6, changeFrequency: 'weekly' }),
     entry('/privacy', { priority: 0.3, changeFrequency: 'yearly' }),
@@ -54,8 +46,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Per-variant service detail pages
     ...dtcServiceRoutes,
     ...saasServiceRoutes,
-
-    // Store product pages
-    ...productRoutes,
   ]
 }

@@ -1,0 +1,93 @@
+{
+  "site": {
+    "url": "https://example.com/",
+    "title": "Example Domain"
+  },
+  "overallScore": 0,
+  "grade": "F",
+  "valueMetric": "unclear",
+  "dimensions": [
+    {
+      "key": "clarity",
+      "label": "Clarity",
+      "score": 0,
+      "status": "weak",
+      "findings": [
+        "No pricing page exists — the crawled URL is the IANA reserved example domain",
+        "Zero tiers, features, or prices are presented anywhere on the page",
+        "The only copy is: \"This domain is for use in documentation examples without needing permission. Avoid use in operations.\"",
+        "A buyer cannot determine what is being sold, to whom, or at what price",
+        "No CTA beyond a generic \"Learn more\" link to IANA documentation"
+      ],
+      "fixes": [
+        {
+          "issue": "No pricing content exists on this page",
+          "currentText": "This domain is for use in documentation examples without needing permission. Avoid use in operations.",
+          "rewrite": "A real pricing page is needed. No rewrite is possible — this is a placeholder domain with no product or service behind it."
+        }
+      ]
+    },
+    {
+      "key": "positioning",
+      "label": "Positioning",
+      "score": 0,
+      "status": "weak",
+      "findings": [
+        "No product or service is offered, so there is no value proposition to position",
+        "No indication of target buyer, use case, or outcome",
+        "The page explicitly discourages operational use: \"Avoid use in operations\"",
+        "Without a product, pricing cannot reflect value or cost"
+      ],
+      "fixes": [
+        {
+          "issue": "No value proposition or product positioning exists",
+          "rewrite": "Before pricing can be evaluated, a product, target audience, and value proposition must exist on the page."
+        }
+      ]
+    },
+    {
+      "key": "anchoring",
+      "label": "Anchoring",
+      "score": 0,
+      "status": "weak",
+      "findings": [
+        "No tiers exist, so no recommended tier can be anchored",
+        "No visual hierarchy, badges, or \"Most Popular\" indicators",
+        "No price points to create contrast or decoy effects",
+        "No annual-vs-monthly toggle or discount framing"
+      ],
+      "fixes": [
+        {
+          "issue": "No anchoring mechanisms exist because no tiers are present",
+          "rewrite": "Introduce at least three tiers with a visually highlighted recommended plan to enable price anchoring."
+        }
+      ]
+    },
+    {
+      "key": "packaging",
+      "label": "Packaging",
+      "score": 0,
+      "status": "weak",
+      "findings": [
+        "No feature packaging, entitlements, or usage limits are listed",
+        "No value metric can be identified — nothing scales",
+        "No free tier, trial, or entry point is offered",
+        "No feature differentiation or comparison table exists"
+      ],
+      "fixes": [
+        {
+          "issue": "No packaging structure exists",
+          "rewrite": "Define a clear value metric (e.g., seats, usage, features) and package capabilities into differentiated tiers before any pricing teardown is actionable."
+        }
+      ]
+    }
+  ],
+  "tiers": [],
+  "topActions": [
+    "This is the IANA example domain (example.com), not a real product — supply the actual pricing page URL to get a meaningful teardown",
+    "No pricing, product, tiers, or features exist on the crawled page; every dimension scores 0",
+    "If this was submitted as a test: re-run with the real SaaS pricing URL",
+    "Ensure the crawler targets the correct /pricing path on the intended domain",
+    "Once a real page is provided, revisit all four dimensions for actionable fixes"
+  ]
+}

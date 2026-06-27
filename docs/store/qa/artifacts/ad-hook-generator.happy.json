@@ -1,0 +1,94 @@
+{
+  "channel": "meta",
+  "hooks": [
+    {
+      "angle": "problem-agitate",
+      "hook": "Your water tastes like warm plastic by noon. You deserve better than that."
+    },
+    {
+      "angle": "problem-agitate",
+      "hook": "That lukewarm sip at 2pm? It's because your bottle quit on you hours ago."
+    },
+    {
+      "angle": "problem-agitate",
+      "hook": "You bought a 'insulated' bottle and your ice was gone before lunch. We fixed that."
+    },
+    {
+      "angle": "problem-agitate",
+      "hook": "Stop pretending room-temperature water is refreshing. It's not and you know it."
+    },
+    {
+      "angle": "transformation",
+      "hook": "Ice-cold water at 11pm from a bottle you filled at breakfast. That's the standard now."
+    },
+    {
+      "angle": "transformation",
+      "hook": "I stopped buying plastic bottles three months ago. My only regret is not switching sooner."
+    },
+    {
+      "angle": "transformation",
+      "hook": "First sip at 6am. Last sip at midnight. Same cold. Same bottle."
+    },
+    {
+      "angle": "transformation",
+      "hook": "One bottle replaced 600 plastic ones last year. And every single drink was cold."
+    },
+    {
+      "angle": "curiosity-gap",
+      "hook": "There's a reason baristas keep stealing glances at this bottle."
+    },
+    {
+      "angle": "curiosity-gap",
+      "hook": "We put ice in this bottle and left it in a hot car for 24 hours. What happened next sold us."
+    },
+    {
+      "angle": "curiosity-gap",
+      "hook": "The one thing every gym bag is missing — and it's not what you think."
+    },
+    {
+      "angle": "social-proof",
+      "hook": "87,000 people switched to this bottle last summer. Almost none of them went back."
+    },
+    {
+      "angle": "social-proof",
+      "hook": "My friend wouldn't stop talking about her water bottle. I thought she was ridiculous. Then I tried it."
+    },
+    {
+      "angle": "social-proof",
+      "hook": "We asked 500 customers for honest feedback. 'Why didn't I get this sooner' came up 211 times."
+    },
+    {
+      "angle": "contrarian",
+      "hook": "Expensive water bottles are a scam. Unless they actually keep your drink cold for a full day."
+    },
+    {
+      "angle": "contrarian",
+      "hook": "You don't need another cute bottle. You need one that actually works past 10am."
+    },
+    {
+      "angle": "contrarian",
+      "hook": "Hot take: your Stanley isn't doing what you think it's doing."
+    },
+    {
+      "angle": "urgency",
+      "hook": "20% off your first order — but we only run this once a season. This is it."
+    },
+    {
+      "angle": "urgency",
+      "hook": "Summer's here and this deal won't be. 20% off your first stainless-steel bottle, today only."
+    },
+    {
+      "angle": "objection-handle",
+      "hook": "'I already have a water bottle.' Cool — does it keep ice frozen for 24 hours? Grab 20% off and compare."
+    }
+  ],
+  "anglesCovered": [
+    "problem-agitate",
+    "transformation",
+    "curiosity-gap",
+    "social-proof",
+    "contrarian",
+    "urgency",
+    "objection-handle"
+  ]
+}

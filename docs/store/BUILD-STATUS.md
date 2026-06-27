@@ -1,9 +1,11 @@
 # Build Status — store.digitribe
 
 > Living implementation tracker. Updated as work ships. Branch: `feat/store-foundation`.
-> Last updated: 2026-06-20. Tests: **133 green** · Review passes: **7** (findings in `REVIEW-FINDINGS.md`). Products live: **15** — Segments **1, 3, 4 complete**; **6 at 6/8**.
+> Last updated: 2026-06-20. Tests: **148 green** · Review passes: **8** (findings in `REVIEW-FINDINGS.md`). Products live: **15** — Segments **1, 3, 4 complete**; **6 at 6/8**.
 >
 > **Product-aware UI: ✅** — a generic artifact renderer (pure `toViewModel`) + schema-driven **multi-field** input (`inputFields`) make **all 15 in-browser products runnable end-to-end** in the tool UI (single + multi-field). Remaining products (Seg 2, 5, + 2 in Seg 6) need new infra (below).
+>
+> **Delivery safety (Pass-8): ✅** — `validateFiles` (runner gate, pre-persist, no AI key) now checks **JSON/JSONL parse + CSV formula-injection + YAML tab-indentation**, enforcing the file-producing products' "must parse / injection-safe CSV" promises deterministically. Three carried review MEDIUMs are now closed in code: `verifyToken` distinguishes refund-revoked (`invalid`) from TTL-elapsed (`expired`); the runner **persists before spending quota** (failure-favours-buyer, no restore path needed); and the crawl products **force digest-derived booleans** (`isCommerce`, `needsTransactionLayer`) over the AI.
 
 ## Platform spine (segment-0) — ✅ COMPLETE
 
@@ -33,14 +35,14 @@ Toolchain: corepack/pnpm fixed; `pnpm test:unit` + `pnpm typecheck` clean.
 
 ## Deferred — need new infrastructure (documented, not forgotten)
 
-| Item                                                                     | Blocked on                                                              |
-| ------------------------------------------------------------------------ | ----------------------------------------------------------------------- |
-| ad-message-match (Seg 6)                                                 | multimodal/vision input on the AI runner (SW-6)                         |
-| digibot-in-a-box (Seg 6)                                                 | multi-tenant widget hosting + runtime key vault (S6-1)                  |
-| Segment 2 — Compliance (C2PA stamper, audit, disclosure, bulk-watermark) | C2PA signing micro-service + cert (S2-1/S2-2)                           |
-| Segment 5 — Codebase (health/blast-radius/wcag)                          | downloadable local-app + license delivery (D-13/14/15)                  |
-| Richer per-product artifact views + component tests                      | RTL/jsdom setup (generic renderer ✅ done; polish + a11y tests pending) |
-| Eval / golden-set + generated-file parse-validation (all file products)  | a real AI key for LLM judges (parse-checks doable in CI)                |
+| Item                                                                     | Blocked on                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ad-message-match (Seg 6)                                                 | multimodal/vision input on the AI runner (SW-6)                                                                                                                                                                                                                                                                                                                                                                                                         |
+| digibot-in-a-box (Seg 6)                                                 | multi-tenant widget hosting + runtime key vault (S6-1)                                                                                                                                                                                                                                                                                                                                                                                                  |
+| Segment 2 — Compliance (C2PA stamper, audit, disclosure, bulk-watermark) | C2PA signing micro-service + cert (S2-1/S2-2)                                                                                                                                                                                                                                                                                                                                                                                                           |
+| Segment 5 — Codebase (health/blast-radius/wcag)                          | **engines ✅ published on npm** (`mcp-react-toolkit` `legacy-analyzer`+`accessibility-checker`; `code-graph-indexer` w/ `blast_radius`) + license backend ✅ built (`lib/store/license.ts`). Remaining = the thin **CLI+MCP wrapper packages** per SKU (D-18, one-time D-19): auto-setup command, license-gated report tools, AI-narrated report.html/PDF renderer, license-issuance webhook branch. Lives in a **separate repo**, not `digitribe-web`. |
+| Richer per-product artifact views + component tests                      | RTL/jsdom setup (generic renderer ✅ done; polish + a11y tests pending)                                                                                                                                                                                                                                                                                                                                                                                 |
+| Eval / golden-set + **TS/Python** file parse-validation                  | JSON/JSONL+CSV+YAML parse-checks ✅ (Pass-8); TS/Python AST parse + LLM-judge golden-set still need an eval tier + AI key                                                                                                                                                                                                                                                                                                                               |
 
 ## Test coverage (well-covered)
 

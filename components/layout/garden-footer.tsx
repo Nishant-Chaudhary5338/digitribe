@@ -6,7 +6,6 @@ const NAV_LINKS = [
     links: [
       { label: 'Services', href: '/saas/services' },
       { label: 'Audit', href: '/saas/audit' },
-      { label: 'Store', href: '/store' },
     ],
   },
   {

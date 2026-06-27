@@ -9,7 +9,7 @@ import { CONTACT_EMAIL } from '@/lib/utils/constants'
 export const metadata: Metadata = generatePageMetadata({
   title: 'Contact',
   description:
-    'Three ways to start working with Digitribe: book a free 30-minute audit, fill a project brief, or just say hello. We reply within one business day.',
+    'Three ways to start working with Digitribe: book a free 15-minute audit, fill a project brief, or just say hello. We reply within one business day.',
   path: '/contact',
 })
 
@@ -33,7 +33,7 @@ const paths = [
         <line x1="3" x2="21" y1="10" y2="10" />
       </svg>
     ),
-    title: 'Free 30-min audit',
+    title: 'Free 15-min audit',
     body: "We'll review your site, your ads, and your funnel — and tell you exactly what we'd change. You walk away with a punch list whether you hire us or not.",
     cta: 'Book the audit',
     href: '/audit',

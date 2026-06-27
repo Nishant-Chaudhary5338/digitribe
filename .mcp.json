@@ -1,0 +1,22 @@
+{
+  "mcpServers": {
+    "code-indexer": {
+      "command": "node",
+      "args": [
+        "/Users/nishantchaudhary/Desktop/developer/mcp-code-indexer/packages/code-indexer-dist/dist/cli.js",
+        "mcp"
+      ],
+      "env": {
+        "INDEXER_ROOT": "/Users/nishantchaudhary/Desktop/developer/digitribe-web"
+      }
+    },
+    "render-analyzer": {
+      "command": "npx",
+      "args": ["-y", "mcp-react-toolkit", "render-analyzer"]
+    },
+    "accessibility-checker": {
+      "command": "npx",
+      "args": ["-y", "mcp-react-toolkit", "accessibility-checker"]
+    }
+  }
+}

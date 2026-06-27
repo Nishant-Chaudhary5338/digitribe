@@ -1,6 +1,6 @@
 import { streamText, tool, convertToModelMessages, stepCountIs } from 'ai'
 import type { UIMessage } from 'ai'
-import { google } from '@ai-sdk/google'
+import { createGoogleGenerativeAI } from '@ai-sdk/google'
 import { z } from 'zod'
 import { NextRequest } from 'next/server'
 import { systemPrompt } from '@/lib/chat/system-prompt'
@@ -18,6 +18,14 @@ const leadSchema = z.object({
 })
 
 type LeadInput = z.infer<typeof leadSchema>
+
+// Accept the SDK's canonical var name plus the two most common aliases people use.
+const google = createGoogleGenerativeAI({
+  apiKey:
+    process.env.GOOGLE_GENERATIVE_AI_API_KEY ??
+    process.env.GEMINI_API_KEY ??
+    process.env.GOOGLE_API_KEY,
+})
 
 export async function POST(req: NextRequest) {
   const body = (await req.json()) as { messages: UIMessage[]; id?: string }

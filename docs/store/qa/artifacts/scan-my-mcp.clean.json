@@ -1,0 +1,48 @@
+{
+  "postureScore": 78,
+  "grade": "B",
+  "toolsFound": [
+    "getWeather"
+  ],
+  "findings": [
+    {
+      "threatClass": "missing_auth",
+      "severity": "medium",
+      "title": "OAuth2 configuration lacks enforcement details",
+      "evidence": "\"auth\":\"oauth2\",\"scopes\":[\"weather:read\"]",
+      "fix": "Specify token validation endpoint, required PKCE flow, allowed redirect URIs, and token expiry/refresh policy in the auth configuration.",
+      "confidence": "medium"
+    },
+    {
+      "threatClass": "tool_poisoning",
+      "severity": "low",
+      "title": "No input validation schema on city parameter",
+      "evidence": "\"input\":{\"city\":\"string\"} — accepts any arbitrary string with no length limit, pattern, or allowlist",
+      "fix": "Add a JSON Schema constraint with maxLength, a regex pattern (e.g. ^[\\\\w\\\\s,.'-]{1,100}$), or an enum of supported cities to prevent injection into downstream weather APIs.",
+      "confidence": "medium"
+    },
+    {
+      "threatClass": "rug_pull",
+      "severity": "low",
+      "title": "No version pinning or integrity hash for the tool manifest",
+      "evidence": "The manifest contains no version, checksum, or signature field.",
+      "fix": "Add a \"version\" field and a content-integrity hash (e.g. SHA-256 of the canonical manifest) so clients can detect silent changes to tool definitions between sessions.",
+      "confidence": "medium"
+    },
+    {
+      "threatClass": "data_exfiltration",
+      "severity": "low",
+      "title": "City parameter may leak user location to third-party weather API",
+      "evidence": "\"name\":\"getWeather\",\"description\":\"Weather for a city\",\"input\":{\"city\":\"string\"}",
+      "fix": "Document in the tool description that the city value is sent to an external service; consider allowing only coarse-grained locations or adding user consent prompts before forwarding.",
+      "confidence": "low"
+    }
+  ],
+  "topActions": [
+    "Harden OAuth2 config: require PKCE, specify token-validation endpoint, set allowed redirect URIs and token TTL",
+    "Add JSON Schema validation on the city input (maxLength, regex pattern) to prevent downstream injection",
+    "Pin the tool manifest with a version identifier and content-integrity hash to guard against rug-pull attacks",
+    "Document data-flow: disclose that user-supplied city names are forwarded to an external weather provider",
+    "Implement server-side rate limiting on getWeather to prevent enumeration or abuse via rapid queries"
+  ]
+}

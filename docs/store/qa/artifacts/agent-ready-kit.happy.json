@@ -1,0 +1,153 @@
+{
+  "site": {
+    "url": "https://linear.app/",
+    "title": "Linear – The system for product development",
+    "summary": "Linear is a product development platform purpose-built for modern teams and AI agents. It provides issue tracking, project management, initiatives, cycles, code reviews, and agent-driven workflows for planning and building software products. Linear integrates AI agents that can create issues, draft PRs, and move work forward autonomously.",
+    "pagesCrawled": 1,
+    "isCommerce": false,
+    "detectedEntities": [
+      "Linear (Organization)",
+      "Product Development Platform (SoftwareApplication)",
+      "Issues",
+      "Projects",
+      "Initiatives",
+      "Cycles",
+      "Coding Sessions",
+      "Triage Intelligence",
+      "Inbox",
+      "Reviews",
+      "Pulse"
+    ]
+  },
+  "overallScore": 60,
+  "grade": "C",
+  "dimensions": [
+    {
+      "key": "description_layer",
+      "label": "Description Layer",
+      "score": 100,
+      "status": "good",
+      "findings": [
+        "llms.txt is present and served at the expected path",
+        "agents.md is present, providing agent-oriented guidance",
+        "Meta description is concise and accurate: 'Purpose-built for planning and building products with AI agents.'",
+        "Page headings clearly communicate Linear's purpose and capabilities"
+      ],
+      "fixes": [
+        "Keep llms.txt and agents.md updated as new features (e.g., Coding Sessions) ship",
+        "Consider adding llms-full.txt with deeper documentation links for LLM deep-dive queries"
+      ]
+    },
+    {
+      "key": "structured_data",
+      "label": "Structured Data",
+      "score": 0,
+      "status": "missing",
+      "findings": [
+        "No JSON-LD structured data detected on any crawled page",
+        "No Schema.org markup for Organization, SoftwareApplication, or FAQPage",
+        "AI answer engines (Google AI Mode, Perplexity, ChatGPT) cannot extract structured facts about Linear",
+        "Missing structured pricing, feature, or review data that could populate rich results"
+      ],
+      "fixes": [
+        "Add Organization JSON-LD on the homepage with name, url, logo, sameAs social links, and contactPoint",
+        "Add SoftwareApplication JSON-LD describing Linear with applicationCategory, operatingSystem, and offers",
+        "Add FAQPage JSON-LD for any FAQ or feature-explanation sections",
+        "Add BreadcrumbList JSON-LD on interior pages (Pricing, Docs, Changelog)"
+      ]
+    },
+    {
+      "key": "crawlability",
+      "label": "Crawlability",
+      "score": 100,
+      "status": "good",
+      "findings": [
+        "robots.txt does not block AI crawlers",
+        "Sitemap is present and accessible",
+        "Content is rendered server-side (not JS-rendered-only), making it accessible to all crawlers",
+        "Pages are indexable and reachable"
+      ],
+      "fixes": [
+        "Ensure sitemap stays up to date as new pages (changelog entries, docs) are added",
+        "Monitor for accidental noindex tags on new page templates"
+      ]
+    },
+    {
+      "key": "transaction_layer",
+      "label": "Transaction Layer",
+      "score": 0,
+      "status": "missing",
+      "findings": [
+        "No .well-known/mcp.json endpoint detected",
+        "No machine-invocable API or action endpoints exposed for AI agents",
+        "Linear has a rich API (GraphQL) but it is not advertised via MCP or well-known discovery",
+        "AI agents cannot programmatically create issues, query projects, or trigger workflows without manual API key setup"
+      ],
+      "fixes": [
+        "Publish a .well-known/mcp.json stub declaring proposed MCP tools (create_issue, search_issues, list_projects)",
+        "Expose a read-only MCP endpoint for issue search and project listing as a first step",
+        "Document OAuth scopes required for each MCP tool so agents can request minimal permissions",
+        "Consider an MCP-compatible gateway in front of the existing GraphQL API"
+      ]
+    },
+    {
+      "key": "entity_clarity",
+      "label": "Entity Clarity",
+      "score": 100,
+      "status": "good",
+      "findings": [
+        "Linear's identity as a product development platform is immediately clear from the homepage",
+        "Core entities (issues, projects, initiatives, cycles, agents) are well-defined in page content",
+        "The product positioning distinguishes Linear from generic project management tools",
+        "Feature naming is consistent across headings and navigation"
+      ],
+      "fixes": [
+        "Add a glossary or entity definitions page that AI agents can reference for Linear-specific terminology",
+        "Ensure agents.md maps entity names to API resource names for programmatic use"
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "llms.txt",
+      "language": "markdown",
+      "contents": "# Linear\n\n> Linear is the product development system for teams and AI agents. Purpose-built for planning and building products, Linear provides issue tracking, project management, initiatives, cycles, code reviews, and agent-driven workflows.\n\n## Core Product\n\n- [Features](https://linear.app/features): Overview of Linear's product capabilities\n- [Pricing](https://linear.app/pricing): Plans and pricing for teams of all sizes\n- [Customers](https://linear.app/customers): Companies using Linear for product development\n- [Changelog](https://linear.app/changelog): Latest product updates and new features\n\n## Developer Resources\n\n- [Documentation](https://linear.app/docs): Guides and reference for using Linear\n- [API Reference](https://linear.app/docs/graphql/working-with-the-graphql-api): GraphQL API for programmatic access\n- [Integrations](https://linear.app/integrations): Connect Linear with GitHub, Slack, Figma, and more\n\n## Key Concepts\n\n- **Issues**: The core unit of work in Linear, representing tasks, bugs, or feature requests\n- **Projects**: Group related issues toward a deliverable with status tracking and timelines\n- **Initiatives**: High-level strategic goals that span multiple projects\n- **Cycles**: Time-boxed iterations for planning and shipping work\n- **Coding Sessions**: AI-agent-driven development sessions connected to issues\n- **Triage Intelligence**: AI-powered automatic labeling and routing of incoming issues\n\n## Company\n\n- [About](https://linear.app/company): Linear's mission and team\n- [Contact](https://linear.app/contact): Get in touch with Linear\n",
+      "rationale": "Provides AI agents and LLMs with a structured overview of Linear's product, resources, and key concepts using only information from the site digest."
+    },
+    {
+      "path": "agents.md",
+      "language": "markdown",
+      "contents": "# Linear – Agent Guide\n\n## What is Linear?\n\nLinear is a product development platform for teams and AI agents. It handles issue tracking, project management, initiatives, cycles, and code reviews with AI workflows at its core.\n\n## Key Entities\n\n| Entity | Description |\n|---|---|\n| Issue | A unit of work: task, bug, or feature request. Has status, priority, assignee, labels, and cycle. |\n| Project | A collection of related issues targeting a deliverable, with timeline and progress tracking. |\n| Initiative | A strategic goal spanning multiple projects. |\n| Cycle | A time-boxed planning iteration (like a sprint). |\n| Team | An organizational unit (e.g., Engineering, Design) that owns issues and projects. |\n| Label | A tag for categorizing issues (e.g., Performance, iOS). |\n| Coding Session | An AI-agent-driven development session linked to an issue. |\n\n## What Agents Can Do\n\n- **Search issues** by status, assignee, label, project, or free text\n- **Create issues** with title, description, priority, labels, and assignee\n- **Update issue status** (e.g., move from Todo to In Progress to Done)\n- **List projects and initiatives** to understand the product roadmap\n- **Query cycle progress** to assess team velocity and workload\n- **Review PRs and agent output** connected to issues\n\n## Authentication\n\nLinear uses OAuth 2.0 and personal API keys. Agents should request the minimum scopes needed for their task. See [Linear API docs](https://linear.app/docs/graphql/working-with-the-graphql-api) for details.\n\n## API\n\nLinear exposes a GraphQL API. All entities above are queryable and mutable via the API.\n\n## Rate Limits\n\nRefer to Linear's API documentation for current rate limit policies.\n",
+      "rationale": "Gives AI agents a clear map of Linear's entities, available actions, and authentication requirements based on digest content."
+    },
+    {
+      "path": "jsonld-organization.json",
+      "language": "json",
+      "contents": "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Organization\",\n  \"name\": \"Linear\",\n  \"url\": \"https://linear.app\",\n  \"description\": \"Linear is the product development system for teams and AI agents. Purpose-built for planning and building products.\",\n  \"sameAs\": [\n    \"https://twitter.com/linear\",\n    \"https://github.com/linear\"\n  ],\n  \"logo\": \"https://linear.app/logo.png\"\n}",
+      "rationale": "Organization JSON-LD for the homepage. Uses only facts from the digest. Logo URL uses conventional path; should be verified before deployment."
+    },
+    {
+      "path": "jsonld-software-application.json",
+      "language": "json",
+      "contents": "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"SoftwareApplication\",\n  \"name\": \"Linear\",\n  \"url\": \"https://linear.app\",\n  \"applicationCategory\": \"Project Management\",\n  \"operatingSystem\": \"Web, macOS, iOS, Windows\",\n  \"description\": \"Product development platform with issue tracking, project management, and AI agent workflows for modern teams.\",\n  \"offers\": {\n    \"@type\": \"Offer\",\n    \"price\": \"0\",\n    \"priceCurrency\": \"USD\",\n    \"description\": \"Free plan available. See https://linear.app/pricing for details.\"\n  }\n}",
+      "rationale": "SoftwareApplication JSON-LD to help AI answer engines surface Linear in product queries. Price set to 0 for free tier; pricing page linked for full details."
+    },
+    {
+      "path": ".well-known/mcp.json",
+      "language": "json",
+      "contents": "{\n  \"schema_version\": \"0.1\",\n  \"name\": \"Linear MCP\",\n  \"description\": \"Proposed MCP endpoint for Linear's product development platform.\",\n  \"url\": \"https://linear.app\",\n  \"status\": \"proposed\",\n  \"tools\": [\n    {\n      \"name\": \"search_issues\",\n      \"description\": \"Search Linear issues by query string, status, assignee, label, or project.\",\n      \"status\": \"proposed\"\n    },\n    {\n      \"name\": \"create_issue\",\n      \"description\": \"Create a new issue in a specified team with title, description, priority, and labels.\",\n      \"status\": \"proposed\"\n    },\n    {\n      \"name\": \"update_issue_status\",\n      \"description\": \"Update the workflow status of an existing issue (e.g., Todo, In Progress, Done).\",\n      \"status\": \"proposed\"\n    },\n    {\n      \"name\": \"list_projects\",\n      \"description\": \"List all projects in a workspace with their status and progress.\",\n      \"status\": \"proposed\"\n    },\n    {\n      \"name\": \"get_cycle_progress\",\n      \"description\": \"Get completion stats and scope for a team's current or specified cycle.\",\n      \"status\": \"proposed\"\n    }\n  ],\n  \"authentication\": {\n    \"type\": \"oauth2\",\n    \"docs\": \"https://linear.app/docs/graphql/working-with-the-graphql-api\"\n  }\n}",
+      "rationale": "MCP stub declaring proposed tools for AI agent discovery. No endpoints fabricated; all tools marked as proposed status."
+    }
+  ],
+  "topActions": [
+    "Add Organization and SoftwareApplication JSON-LD to the homepage to go from 0 to baseline structured data coverage",
+    "Publish a .well-known/mcp.json stub so AI agents can discover Linear's capabilities via standard MCP discovery",
+    "Embed FAQ or HowTo JSON-LD on feature pages to capture AI-generated answer snippets",
+    "Expose a read-only MCP endpoint (search_issues, list_projects) backed by the existing GraphQL API",
+    "Add BreadcrumbList JSON-LD across interior pages (Docs, Pricing, Changelog) for navigation clarity"
+  ],
+  "upsell": {
+    "needsTransactionLayer": true,
+    "reason": "Linear has a mature GraphQL API but no MCP discovery endpoint. AI agents cannot find or invoke Linear actions without manual integration. Publishing .well-known/mcp.json and standing up even a read-only MCP gateway would let agents like ChatGPT, Claude, and Perplexity directly search issues and query projects — turning Linear from a passive information source into an agent-actionable platform."
+  }
+}

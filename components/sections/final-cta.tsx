@@ -7,7 +7,7 @@ import { Container } from '@/components/layout/container'
 import { useTheme } from '@/components/theme-provider'
 
 const DELIVERABLE =
-  '// 30 min → a Loom walkthrough + a prioritized punch list within 24h. Yours to keep.'
+  '// 15 min → a Loom walkthrough + a prioritized punch list within 24h. Yours to keep.'
 
 const HEADLINE: Record<'studio' | 'garden' | 'neutral', string> = {
   studio: 'Stop coordinating between vendors.',
@@ -78,7 +78,7 @@ export function FinalCTA() {
                 opacity: 0.78,
               }}
             >
-              Book a 30-minute audit. We&apos;ll review your site, ad accounts, and funnel — and
+              Book a 15-minute audit. We&apos;ll review your site, ad accounts, and funnel — and
               tell you exactly what we&apos;d change. No pitch, no obligation.
             </p>
 

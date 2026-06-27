@@ -1,0 +1,159 @@
+{
+  "site": {
+    "url": "https://linear.app/pricing",
+    "title": "Pricing – Linear"
+  },
+  "overallScore": 72,
+  "grade": "C",
+  "valueMetric": "per user/month (seat-based)",
+  "dimensions": [
+    {
+      "key": "clarity",
+      "label": "Clarity",
+      "score": 68,
+      "status": "okay",
+      "findings": [
+        "Tier names (Free, Basic, Business, Enterprise) are generic and tell the buyer nothing about who should pick each one — no persona labels or use-case taglines.",
+        "Free tier lists '250 issues' and '2 teams' but Basic jumps to '5 teams' and 'Unlimited issues' without explaining why those limits matter.",
+        "Business tier stacks seven features ('Triage Intelligence', 'Code Intelligence (beta)', 'Linear Insights', 'Linear Asks', etc.) with no one-line descriptions — a buyer must already know what each does.",
+        "Enterprise tier content is truncated to 'All Business feat…' with no visible feature list, leaving the highest-value tier opaque.",
+        "'Agent platform' and 'Linear Agent' appear in Free and Business respectively but the relationship between them is never clarified on the page.",
+        "The page headline is just 'Pricing' — no value proposition or framing sentence to orient the buyer."
+      ],
+      "fixes": [
+        {
+          "issue": "Tier names lack audience context",
+          "currentText": "Free / Basic / Business / Enterprise",
+          "rewrite": "Free — For individuals & small teams exploring Linear · Basic — For growing teams that need unlimited tracking · Business — For orgs that need automation, insights & access control · Enterprise — For companies with advanced security & compliance needs"
+        },
+        {
+          "issue": "No explanation of what AI/agent features do",
+          "currentText": "Agent platform / Linear Agent automations (beta)",
+          "rewrite": "Linear Agent — AI that triages, labels, and routes issues automatically (included in Business; platform access in Free)"
+        },
+        {
+          "issue": "Business feature list is a wall of unexplained names",
+          "currentText": "Triage Intelligence / Code Intelligence (beta) / Linear Insights / Linear Asks",
+          "rewrite": "Add a single-line benefit after each: e.g., 'Linear Insights — real-time dashboards on team velocity and cycle time'"
+        }
+      ]
+    },
+    {
+      "key": "positioning",
+      "label": "Positioning",
+      "score": 75,
+      "status": "okay",
+      "findings": [
+        "The jump from $0 → $10 → $16 per user/month is reasonable, but the Free→Basic leap offers only '3 more teams, unlimited issues, unlimited uploads, admin roles' — thin perceived value for $10/user.",
+        "Business at $16 (+60 % over Basic) packs the most differentiating features (AI, insights, guest access, integrations), making it the true value tier but it isn't positioned that way.",
+        "Enterprise shows 'Custom' pricing with 'Annual billing only' — appropriate for the segment, but no social proof or ROI hook to justify a sales conversation.",
+        "No mention of monthly vs annual savings magnitude; the page says 'Billed yearly' but never shows the monthly-billed price, removing an anchoring lever.",
+        "Free tier offering 'Unlimited members' is generous and may cannibalize Basic for small teams that stay under 250 issues."
+      ],
+      "fixes": [
+        {
+          "issue": "Free tier cannibalization risk — unlimited members with 250 issues",
+          "currentText": "Unlimited members / 250 issues",
+          "rewrite": "Up to 10 members · 250 issues (enough to evaluate Linear with your team)"
+        },
+        {
+          "issue": "No annual vs monthly price contrast shown",
+          "currentText": "$10 per user/month Billed yearly",
+          "rewrite": "$10/user/mo billed yearly (save 20 % vs $12/mo billed monthly) — show both prices to anchor on the annual deal"
+        },
+        {
+          "issue": "Enterprise has no value hook",
+          "currentText": "Enterprise Custom Annual billing only",
+          "rewrite": "Enterprise — Custom pricing · Includes SSO/SAML, SCIM, audit logs, dedicated support, and custom SLAs · Talk to us to see ROI for your team"
+        }
+      ]
+    },
+    {
+      "key": "anchoring",
+      "label": "Anchoring",
+      "score": 62,
+      "status": "weak",
+      "findings": [
+        "No tier is visually or textually marked as 'Most Popular' or 'Recommended' — the buyer gets no nudge.",
+        "Business is clearly the intended anchor (most features, best margin) but it sits third with no badge, highlight, or larger card treatment visible in the crawled content.",
+        "The pricing gap between Basic ($10) and Business ($16) is only $6, yet the feature gap is large — this actually works in Business's favor but the page doesn't exploit it with explicit 'for just $6 more you get…' framing.",
+        "Enterprise 'Contact sales' button competes with Business 'Get started' without differentiating the buying motion.",
+        "The tagline 'Built for the future. Available today.' sits below the tiers and does not reinforce any specific tier choice."
+      ],
+      "fixes": [
+        {
+          "issue": "No recommended-tier badge",
+          "currentText": "Business $16 per user/month",
+          "rewrite": "Business $16/user/mo — Most popular · Add a visual badge or border highlight to the Business column"
+        },
+        {
+          "issue": "No explicit upsell framing from Basic to Business",
+          "currentText": "All Basic features +",
+          "rewrite": "Everything in Basic, plus — for just $6/user more: AI triage, team insights, guest access, and 15+ integrations"
+        },
+        {
+          "issue": "Tagline doesn't reinforce tier choice",
+          "currentText": "Built for the future. Available today.",
+          "rewrite": "Move the tagline above the tiers and reframe: 'Simple, predictable pricing — pick the plan that fits how your team builds.'"
+        }
+      ]
+    },
+    {
+      "key": "packaging",
+      "label": "Packaging",
+      "score": 78,
+      "status": "strong",
+      "findings": [
+        "Seat-based pricing is the industry standard for project-management tools; Linear's per-user/month metric is correct and easy to forecast.",
+        "Feature gating is mostly logical: collaboration basics in Free/Basic, intelligence and integrations in Business, security/compliance in Enterprise.",
+        "Limiting teams (2 → 5 → Unlimited) is a smart expansion trigger tied to organizational growth.",
+        "Issue cap (250 in Free) is a reasonable trial constraint but may frustrate evaluators on active projects before they see enough value.",
+        "Beta labels on 'Linear Agent automations' and 'Code Intelligence' in the Business tier create perceived risk at a paid level — buyers may hesitate to pay for unfinished features.",
+        "Guest access and private teams are gated to Business, which is appropriate for team-scale expansion.",
+        "Zendesk and Intercom integrations in Business only could block support-team adoption at smaller companies on Basic."
+      ],
+      "fixes": [
+        {
+          "issue": "Beta features in a paid tier reduce purchase confidence",
+          "currentText": "Linear Agent automations (beta) / Code Intelligence (beta)",
+          "rewrite": "Either remove '(beta)' labels from pricing page or add 'Included at no extra cost while in beta — GA expected Q3 2026' to set expectations"
+        },
+        {
+          "issue": "250 issue cap may cut evaluations short",
+          "currentText": "250 issues",
+          "rewrite": "500 issues — enough for a full quarter of evaluation across your team"
+        },
+        {
+          "issue": "Support integrations locked to Business may block adoption",
+          "currentText": "Zendesk and Intercom integrations (Business only)",
+          "rewrite": "Consider offering one support integration in Basic (e.g., Zendesk OR Intercom) and both + future integrations in Business"
+        }
+      ]
+    }
+  ],
+  "tiers": [
+    {
+      "name": "Free",
+      "read": "A generous trial/community tier — unlimited members but hard-capped at 250 issues and 2 teams, with access to the base agent platform. Designed to let individuals and tiny teams try Linear at zero risk, but the issue cap forces an upgrade decision quickly."
+    },
+    {
+      "name": "Basic",
+      "read": "The entry-level paid tier at $10/user/mo (annual). Unlocks unlimited issues, 5 teams, unlimited uploads, and admin roles. Positioned as the 'remove the Free guardrails' plan, but the feature delta feels thin relative to the price; it functions mainly as a stepping stone to Business."
+    },
+    {
+      "name": "Business",
+      "read": "The real workhorse tier at $16/user/mo (annual). Stacks AI features (Triage Intelligence, Linear Agent automations, Code Intelligence), analytics (Linear Insights), internal Q&A (Linear Asks), guest access, private teams, and key support integrations. Best value-per-dollar but under-promoted."
+    },
+    {
+      "name": "Enterprise",
+      "read": "Custom-priced, annual-only plan for organizations needing SSO, SCIM, compliance, and dedicated support (features not fully visible in crawled content). Positioned correctly behind a 'Contact sales' gate but lacks any proof points or feature specifics on the page."
+    }
+  ],
+  "topActions": [
+    "Add a 'Most Popular' badge and visual highlight to the Business tier — it carries the strongest feature-to-price ratio and should be the default anchor for every visitor.",
+    "Rewrite each tier's header to include a one-line audience descriptor (e.g., 'For growing teams' / 'For orgs that need AI & insights') so buyers self-select in under 5 seconds.",
+    "Show the monthly-billed price alongside the annual price on Basic and Business to create a visible savings anchor and increase annual conversion.",
+    "Remove or contextualize '(beta)' labels on paid-tier features — buyers paying $16/user/mo should not feel they are funding experiments.",
+    "Tighten the Free tier to ~10 members (from unlimited) and raise the issue cap to 500 to reduce cannibalization of Basic while giving evaluators a fuller trial."
+  ]
+}

@@ -1,89 +1,164 @@
 /**
- * Storefront — the product grid. Canonical: doc 03 §1, platform-spec §2.
- * v1 lists all non-draft products; real showcase cards (artifact previews) come
- * with the sales pages.
+ * Storefront — editorial showcase, not a flat grid (doc 03 §1). Two audience
+ * segments, each card carries a real artifact preview. Lists the 15 ready
+ * products (the internal demo is excluded). Future products: see
+ * docs/store/handoff-redesign/FUTURE-PRODUCTS-PLAN.md.
  */
 import type { Metadata } from 'next'
+import { Lock } from 'lucide-react'
 import { PRODUCT_REGISTRY } from '../../../lib/store/products'
-import { BuyButton } from '../../../components/store/buy-button'
+import { audienceForSegment, previewFor, type Audience } from '../../../lib/store/previews'
+import { ProductCard } from '../../../components/store/product-card'
+import { SITE_URL, SITE_NAME } from '../../../lib/utils/constants'
+
+const STORE_DESCRIPTION =
+  'Self-serve AI tools for founders and builders. Buy once, run on your own API key, and walk away with a graded, downloadable artifact — no subscriptions, no chat blobs.'
 
 export const metadata: Metadata = {
-  title: 'Digitribe Store — instant AI tools, pay once',
-  description:
-    'Self-serve AI tools you run on your own key. Buy once, use immediately. No subscriptions.',
+  // `absolute` skips the root "%s — Digitribe" template (it already ends in the brand).
+  title: { absolute: 'Instant AI Tools You Run on Your Own Key — Digitribe Store' },
+  description: STORE_DESCRIPTION,
+  keywords: [
+    'AI tools',
+    'pay once AI tools',
+    'bring your own key',
+    'MCP security tools',
+    'AI agent tools',
+    'CRO tools',
+  ],
+  alternates: { canonical: `${SITE_URL}/store` },
+  openGraph: {
+    title: 'Digitribe Store — Instant AI Tools, Pay Once',
+    description: STORE_DESCRIPTION,
+    url: `${SITE_URL}/store`,
+    siteName: SITE_NAME,
+    locale: 'en_US',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Digitribe Store — Instant AI Tools, Pay Once',
+    description: STORE_DESCRIPTION,
+  },
 }
 
-const SEGMENTS: Record<number, string> = {
-  1: 'Agentic Web',
-  2: 'Compliance',
-  3: 'MCP & Agent Security',
-  4: 'Agent Reliability',
-  5: 'Codebase Intelligence',
-  6: 'Conversion & Growth',
+const READY = PRODUCT_REGISTRY.filter((p) => p.status !== 'draft' && p.slug !== 'hello-store')
+
+function group(audience: Audience) {
+  return READY.filter((p) => audienceForSegment(p.segment) === audience)
+}
+
+function Segment({
+  index,
+  id,
+  title,
+  blurb,
+  audience,
+}: {
+  index: string
+  id: string
+  title: string
+  blurb: string
+  audience: Audience
+}) {
+  const products = group(audience)
+  return (
+    <section id={id} className="scroll-mt-20">
+      <div className="flex items-baseline gap-3.5 pt-14 pb-6">
+        <span className="font-mono text-[13px] text-[var(--color-text-faint)]">{index}</span>
+        <div>
+          <h2 className="text-xl font-bold tracking-[-0.02em] text-[var(--color-text-primary)]">
+            {title}
+          </h2>
+          <p className="mt-1 text-[13px] text-[var(--color-text-muted)]">{blurb}</p>
+        </div>
+      </div>
+      <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+        {products.map((p) => (
+          <ProductCard
+            key={p.slug}
+            slug={p.slug}
+            name={p.name}
+            tagline={p.tagline}
+            price={`$${p.priceUSD}`}
+            preview={previewFor(p.slug)}
+          />
+        ))}
+      </div>
+    </section>
+  )
 }
 
 export default function StorePage() {
-  const products = PRODUCT_REGISTRY.filter((p) => p.status !== 'draft')
+  const itemList = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Digitribe Store tools',
+    itemListElement: READY.map((p, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      url: `${SITE_URL}/store/${p.slug}`,
+      name: p.name,
+    })),
+  }
 
   return (
-    <main className="min-h-screen" style={{ background: 'var(--color-bg-page)' }}>
-      <div className="mx-auto max-w-4xl px-6 py-12">
-        <h1
-          className="text-3xl font-semibold"
-          style={{ color: 'var(--color-text-primary)', fontFamily: 'Manrope, sans-serif' }}
-        >
-          Instant AI tools. Pay once, use now.
+    <main className="mx-auto max-w-[1080px] px-7 pb-24">
+      {/* hero */}
+      <div className="border-b border-[var(--color-hairline)] pt-16 pb-8">
+        <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] tracking-[0.14em] text-[var(--color-text-muted)] uppercase">
+          <span>Pay once</span>
+          <span className="text-[var(--color-text-faint)]">/</span>
+          <span>Bring your own key</span>
+          <span className="text-[var(--color-text-faint)]">/</span>
+          <span>Run in your browser</span>
+        </div>
+        <h1 className="mt-5 max-w-[16ch] text-[clamp(2.25rem,5vw,3.75rem)] leading-[1.0] font-extrabold tracking-[-0.04em] text-balance text-[var(--color-text-primary)]">
+          Instant AI tools that hand you a finished artifact.
         </h1>
-        <p className="mt-2 text-sm" style={{ color: 'var(--color-text-muted)' }}>
-          Bring your own AI key · no subscriptions · built by Digitribe.
+        <p className="mt-5 max-w-[54ch] text-[16px] leading-relaxed text-[var(--color-text-muted)]">
+          No chat blobs, no subscriptions, no humans in the loop. Buy a tool, run it on your own API
+          key, and walk away with a graded, downloadable report you’d actually send to your team.
         </p>
-
-        {products.length === 0 ? (
-          <p className="mt-12 text-sm" style={{ color: 'var(--color-text-body)' }}>
-            Tools are launching soon.
-          </p>
-        ) : (
-          <div className="mt-10 grid gap-4 sm:grid-cols-2">
-            {products.map((p) => (
-              <div
-                key={p.slug}
-                className="flex flex-col justify-between rounded-xl border p-4"
-                style={{ background: 'var(--color-bg-card)', borderColor: 'var(--color-border)' }}
-              >
-                <div>
-                  <p
-                    className="text-xs tracking-wider uppercase"
-                    style={{ color: 'var(--color-secondary)' }}
-                  >
-                    {SEGMENTS[p.segment]}
-                  </p>
-                  <h2
-                    className="mt-1 text-lg font-semibold"
-                    style={{ color: 'var(--color-text-primary)' }}
-                  >
-                    {p.name}
-                  </h2>
-                  <p className="mt-1 text-sm" style={{ color: 'var(--color-text-body)' }}>
-                    {p.tagline}
-                  </p>
-                </div>
-                <div className="mt-4 flex items-center justify-between">
-                  <span
-                    className="text-sm font-semibold"
-                    style={{ color: 'var(--color-text-primary)' }}
-                  >
-                    {p.priceUSD === 0 ? 'Free' : `$${p.priceUSD}`}
-                  </span>
-                  <BuyButton
-                    slug={p.slug}
-                    label={p.priceUSD === 0 ? 'Get it' : `Buy · $${p.priceUSD}`}
-                  />
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
+        <div className="mt-6 flex flex-wrap gap-x-6 gap-y-1 font-mono text-[12px] text-[var(--color-text-faint)]">
+          <span>
+            <span className="text-[var(--color-text-primary)]">{READY.length}</span> tools
+          </span>
+          <span>pay once</span>
+          <span>≈ $0.40 a run on your key</span>
+        </div>
       </div>
+
+      <Segment
+        index="01"
+        id="business"
+        title="For businesses & founders"
+        blurb="Get found by AI agents and convert the humans who still click. DTC and SaaS."
+        audience="business"
+      />
+      <Segment
+        index="02"
+        id="builder"
+        title="For builders shipping agents"
+        blurb="Secure your MCP servers and trust your agents in production. Scans, tests, hardening."
+        audience="builder"
+      />
+
+      {/* trust strip */}
+      <div className="mt-16 flex flex-wrap items-center justify-center gap-4 border-t border-[var(--color-hairline)] pt-10 font-mono text-[12px] tracking-[0.04em] text-[var(--color-text-muted)]">
+        <span className="inline-flex items-center gap-2">
+          <Lock className="size-3.5" aria-hidden /> We never store your API key
+        </span>
+        <span className="text-[var(--color-text-faint)]">·</span>
+        <span>Built by two senior people</span>
+        <span className="text-[var(--color-text-faint)]">·</span>
+        <span>Artifacts kept 30 days, then purged</span>
+      </div>
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemList) }}
+      />
     </main>
   )
 }

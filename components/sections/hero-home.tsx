@@ -101,7 +101,7 @@ function NeutralHero() {
             className="mt-10 flex flex-col items-start gap-4 sm:flex-row"
           >
             <Button asChild variant="primary" size="lg">
-              <Link href="/audit">Book a free 30-min audit</Link>
+              <Link href="/audit">Book a free 15-min audit</Link>
             </Button>
             <Button asChild variant="ghost" size="lg">
               <Link href="#process">See how we work</Link>

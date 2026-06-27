@@ -1,0 +1,139 @@
+{
+  "site": {
+    "url": "https://example.com/",
+    "title": "Example Domain",
+    "audience": "unknown"
+  },
+  "overallScore": 5,
+  "grade": "F",
+  "dimensions": [
+    {
+      "key": "above_the_fold",
+      "label": "Above the Fold",
+      "score": 5,
+      "status": "weak",
+      "findings": [
+        "The entire visible page is a single heading ('Example Domain') and one sentence explaining it is a placeholder for documentation.",
+        "There is no value proposition, hero image, product description, or any conversion-oriented element above the fold.",
+        "The only interactive element is a bare 'Learn more' link — no button styling, no context for what the user will learn.",
+        "No brand identity, logo, color scheme, or visual hierarchy beyond browser-default styling."
+      ],
+      "fixes": [
+        {
+          "issue": "No value proposition or purpose statement exists for any visitor landing here",
+          "currentText": "Example Domain",
+          "rewrite": "If this were a real landing page: replace 'Example Domain' with a benefit-driven headline that answers 'What do I get and why should I care?' in ≤12 words."
+        },
+        {
+          "issue": "The only descriptive copy actively discourages use ('Avoid use in operations')",
+          "currentText": "This domain is for use in documentation examples without needing permission. Avoid use in operations.",
+          "rewrite": "Replace with 1–2 sentences that frame the offer from the visitor's perspective: what problem it solves and for whom."
+        }
+      ]
+    },
+    {
+      "key": "clarity",
+      "label": "Clarity",
+      "score": 8,
+      "status": "weak",
+      "findings": [
+        "The page is technically clear about what it IS (a reserved example domain), but that clarity serves no conversion purpose — there is nothing to convert on.",
+        "There is no explanation of a product, service, or offer.",
+        "'Learn more' links to IANA documentation — useful for engineers reading RFCs, useless for any commercial visitor.",
+        "No sub-headings, bullet points, or structured content to guide a reader through a decision."
+      ],
+      "fixes": [
+        {
+          "issue": "'Learn more' destination is ambiguous and leads to an IANA reference page, not a product or service page",
+          "currentText": "Learn more",
+          "rewrite": "Replace with a specific, outcome-oriented CTA label such as 'See how it works' or 'Start free trial' pointing to a relevant conversion page."
+        },
+        {
+          "issue": "Zero supporting copy beneath the headline — no features, benefits, or use cases",
+          "currentText": "(no content exists)",
+          "rewrite": "Add 3–4 short bullet points or a single paragraph that communicates the core value, ideal customer, and key differentiator."
+        }
+      ]
+    },
+    {
+      "key": "friction",
+      "label": "Friction",
+      "score": 10,
+      "status": "weak",
+      "findings": [
+        "There is no form, cart, signup flow, or checkout — so traditional friction is absent, but only because there is literally nothing to do on the page.",
+        "The page offers a single 'Learn more' link with no context, which creates cognitive friction: visitors have no idea what action to take or why.",
+        "No navigation, no search, no secondary paths — a dead-end experience.",
+        "Page loads fast (minimal content), which is the only friction-positive signal."
+      ],
+      "fixes": [
+        {
+          "issue": "Dead-end experience with no meaningful next step for any visitor type",
+          "currentText": "Learn more",
+          "rewrite": "Add a primary CTA button (e.g., 'Get Started Free') and a secondary text link (e.g., 'See pricing') to give visitors two clear paths forward."
+        },
+        {
+          "issue": "No navigation or wayfinding exists",
+          "currentText": "(no navigation)",
+          "rewrite": "Add a minimal top nav with 3–5 links: Product, Pricing, Docs, Login, and a highlighted 'Sign Up' button."
+        }
+      ]
+    },
+    {
+      "key": "trust",
+      "label": "Trust",
+      "score": 3,
+      "status": "weak",
+      "findings": [
+        "No company name, team information, or brand identity beyond the word 'Example'.",
+        "No testimonials, case studies, customer logos, ratings, or any form of social proof.",
+        "No privacy policy, terms of service, or legal footer links.",
+        "No SSL badge, security language, or money-back guarantee — though the page is served over HTTPS.",
+        "The disclaimer 'Avoid use in operations' actively undermines trust by signaling this is not a real or production-ready entity."
+      ],
+      "fixes": [
+        {
+          "issue": "'Avoid use in operations' signals unreliability and discourages any commercial engagement",
+          "currentText": "Avoid use in operations.",
+          "rewrite": "Remove entirely. Replace with a trust-building line such as 'Trusted by 2,000+ teams' (only if factually supportable) or a brief credibility statement."
+        },
+        {
+          "issue": "No social proof of any kind exists on the page",
+          "currentText": "(none)",
+          "rewrite": "Add at minimum one row of recognizable customer logos or a single named testimonial with role, company, and a specific outcome quote."
+        }
+      ]
+    },
+    {
+      "key": "cta",
+      "label": "Call to Action",
+      "score": 2,
+      "status": "weak",
+      "findings": [
+        "The sole CTA is a plain-text 'Learn more' hyperlink — not styled as a button, not visually prominent, and not action-oriented.",
+        "'Learn more' is one of the weakest CTA phrases in conversion copywriting — it communicates no benefit and no urgency.",
+        "There is no primary CTA, no secondary CTA, and no repeated CTA pattern down the page.",
+        "The link destination (IANA docs) has zero conversion relevance."
+      ],
+      "fixes": [
+        {
+          "issue": "'Learn more' is vague, passive, and unstyled — it does not drive action",
+          "currentText": "Learn more",
+          "rewrite": "Replace with a high-contrast button using specific language: 'Start Your Free Trial' or 'See It in Action' — the verb should match the next step the visitor actually takes."
+        },
+        {
+          "issue": "Only one CTA exists on the entire page with no repetition",
+          "currentText": "(single 'Learn more' link)",
+          "rewrite": "Place a primary CTA in the hero section and repeat it after each content block. Use a sticky header CTA on scroll for mobile visitors."
+        }
+      ]
+    }
+  ],
+  "topActions": [
+    "Replace the placeholder heading and copy with a real value proposition: who it's for, what problem it solves, and the primary benefit — this single change would take the page from 0% to potentially convertible.",
+    "Add a visually prominent primary CTA button with specific, benefit-driven copy (not 'Learn more') that links to a signup, demo, or purchase flow.",
+    "Build minimum viable trust: add at least one form of social proof (customer logos, testimonial, or usage metric) and a professional footer with legal links.",
+    "Introduce basic page structure — navigation, hero section, 2–3 benefit blocks, and a closing CTA — so visitors have a decision framework instead of a dead end.",
+    "Style the page with brand-consistent visuals (logo, color palette, typography) to signal legitimacy and professionalism within the first 50ms of page load."
+  ]
+}

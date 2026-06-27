@@ -258,7 +258,7 @@ export function StudioHero() {
                 textDecoration: 'none',
               }}
             >
-              Book a 30-min audit
+              Book a 15-min audit
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <path
                   d="M3 13L13 3M13 3H6M13 3V10"

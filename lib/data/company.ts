@@ -11,6 +11,6 @@ export const company = {
     twitter: 'https://twitter.com/digitribe', // MOCK — replace
     instagram: 'https://instagram.com/digitribe', // MOCK — replace
   },
-  calUrl: 'https://cal.com/digitribe-audit/30min', // MOCK — replace via NEXT_PUBLIC_CAL_URL
+  calUrl: 'https://cal.com/nishant-chaudhary-aapusa/free-audit',
   foundedYear: 2026,
 } as const

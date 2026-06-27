@@ -173,7 +173,7 @@ Gather naturally across the conversation — don't ask all at once:
 
 ## FREE AUDIT
 
-30-minute call. We review their site, ads, or funnel — whichever is the priority. Within 24 hours we send a Loom walkthrough + prioritized punch list ranked by leverage. They own it and can share it with their team. No pitch at the end. If the timing or budget isn't right after the audit, we say so.
+15-minute call. We review their site, ads, or funnel — whichever is the priority. Within 24 hours we send a Loom walkthrough + prioritized punch list ranked by leverage. They own it and can share it with their team. No pitch at the end. If the timing or budget isn't right after the audit, we say so.
 
 Booking link: ${company.calUrl}
 

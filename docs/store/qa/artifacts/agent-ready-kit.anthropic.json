@@ -1,0 +1,139 @@
+{
+  "site": {
+    "url": "https://www.anthropic.com/",
+    "title": "Anthropic",
+    "summary": "Anthropic is an AI safety and research company building reliable, interpretable, and steerable AI systems. Its flagship product is Claude, a family of large language models (Opus, Sonnet, Haiku). The site covers research publications, safety policy, the Claude platform and API, Anthropic Academy, and corporate information. No e-commerce transactions are present.",
+    "pagesCrawled": 1,
+    "isCommerce": false,
+    "detectedEntities": [
+      "Anthropic (Organization)",
+      "Claude (AI Assistant / Product)",
+      "Claude Opus 4.8 (Model)",
+      "Anthropic Institute (Initiative)",
+      "Anthropic Academy (Educational Program)",
+      "Anthropic Economic Index (Research)",
+      "Responsible Scaling Policy (Policy Document)",
+      "Claude's Constitution (Policy Document)",
+      "Project Glasswing (Initiative)"
+    ]
+  },
+  "overallScore": 40,
+  "grade": "D",
+  "dimensions": [
+    {
+      "key": "description_layer",
+      "label": "Description Layer",
+      "score": 0,
+      "status": "missing",
+      "findings": [
+        "No llms.txt file detected at /llms.txt or /llms-full.txt.",
+        "No agents.md file found at site root or .well-known path.",
+        "Meta description exists on homepage but no machine-targeted plain-text summary is served.",
+        "AI agents visiting the site have no concise, structured overview of Anthropic's offerings, docs, or API entry points."
+      ],
+      "fixes": [
+        "Publish /llms.txt with an H1 title, blockquote summary, and curated sections linking to key pages (API docs, research, safety, Claude platform).",
+        "Publish /agents.md describing available actions, key entities, and interaction capabilities for AI agents.",
+        "Consider also publishing /llms-full.txt with expanded content for deeper agent ingestion."
+      ]
+    },
+    {
+      "key": "structured_data",
+      "label": "Structured Data",
+      "score": 0,
+      "status": "missing",
+      "findings": [
+        "No JSON-LD, Microdata, or RDFa structured data detected on the homepage.",
+        "Organization schema is absent — search engines and AI agents cannot programmatically identify Anthropic's name, logo, social profiles, or founding details.",
+        "No Product or SoftwareApplication schema for Claude models.",
+        "No FAQPage, Article, or BreadcrumbList schemas detected."
+      ],
+      "fixes": [
+        "Add Organization JSON-LD to every page with name, url, logo, description, foundingDate, founders, and sameAs social links.",
+        "Add SoftwareApplication or Product JSON-LD for Claude on relevant product pages.",
+        "Add WebSite JSON-LD with SearchAction if a site search exists.",
+        "Add Article or BlogPosting schema to research and blog pages."
+      ]
+    },
+    {
+      "key": "crawlability",
+      "label": "Crawlability",
+      "score": 100,
+      "status": "good",
+      "findings": [
+        "Sitemap.xml is present and accessible.",
+        "robots.txt does not block crawling.",
+        "Pages are server-rendered or pre-rendered (not JS-only).",
+        "Homepage content is accessible without JavaScript execution."
+      ],
+      "fixes": []
+    },
+    {
+      "key": "transaction_layer",
+      "label": "Transaction Layer",
+      "score": 0,
+      "status": "missing",
+      "findings": [
+        "No .well-known/mcp.json endpoint detected.",
+        "No machine-invocable API actions are advertised for AI agents.",
+        "The Claude API exists but is not discoverable via a standard MCP manifest.",
+        "No programmatic way for agents to look up models, pricing, or create API keys."
+      ],
+      "fixes": [
+        "Publish .well-known/mcp.json stub declaring proposed tool capabilities (model listing, docs search, status checks).",
+        "Implement an MCP server exposing read-only tools such as list-models, get-pricing, search-docs, and check-status.",
+        "Document tool schemas with clear input/output descriptions so agents can invoke them confidently."
+      ]
+    },
+    {
+      "key": "entity_clarity",
+      "label": "Entity Clarity",
+      "score": 100,
+      "status": "good",
+      "findings": [
+        "The site clearly identifies Anthropic as the organization behind Claude.",
+        "Product names (Claude, Opus, Sonnet, Haiku) are consistently used.",
+        "Key initiatives (Anthropic Institute, Anthropic Academy, Responsible Scaling Policy) are named and described.",
+        "The relationship between Anthropic (company) and Claude (product family) is unambiguous."
+      ],
+      "fixes": []
+    }
+  ],
+  "files": [
+    {
+      "path": "llms.txt",
+      "language": "markdown",
+      "contents": "# Anthropic\n\n> Anthropic is an AI safety and research company building reliable, interpretable, and steerable AI systems. Its flagship product is Claude, a family of large language models available via API and consumer products.\n\n## About\n\n- [About Anthropic](https://www.anthropic.com/company): Company mission, team, and values\n- [Core Views on AI Safety](https://www.anthropic.com/research#core-views): Anthropic's foundational perspectives on safe AI development\n- [Responsible Scaling Policy](https://www.anthropic.com/research/responsible-scaling-policy): Framework for safely scaling AI capabilities\n\n## Products\n\n- [Claude](https://www.anthropic.com/claude): AI assistant for work and personal use\n- [Claude API](https://www.anthropic.com/api): Build with Claude via the Anthropic API\n- [Claude for Enterprise](https://www.anthropic.com/solutions): Enterprise deployment and solutions\n\n## Models\n\n- [Claude Opus 4.8](https://www.anthropic.com/claude/opus): Most capable model for complex tasks\n- [Claude Sonnet](https://www.anthropic.com/claude/sonnet): Balanced performance and speed\n- [Claude Haiku](https://www.anthropic.com/claude/haiku): Fast and compact model\n\n## Research\n\n- [Research Publications](https://www.anthropic.com/research): Papers and findings from Anthropic's research team\n- [Anthropic Economic Index](https://www.anthropic.com/research/economic-index): Research on AI's economic impact\n- [Claude's Constitution](https://www.anthropic.com/research/claudes-constitution): The values and principles guiding Claude's behavior\n\n## Resources\n\n- [Anthropic Academy](https://www.anthropic.com/academy): Courses and tutorials for building with Claude\n- [API Documentation](https://docs.anthropic.com): Technical documentation for the Anthropic API\n- [Anthropic Institute](https://www.anthropic.com/institute): Research and policy initiative\n- [News](https://www.anthropic.com/news): Latest announcements and releases\n",
+      "rationale": "Provides AI agents a concise, structured overview of Anthropic's key pages, products, research, and resources in the llms.txt convention."
+    },
+    {
+      "path": "agents.md",
+      "language": "markdown",
+      "contents": "# Anthropic — Agent Guide\n\n## Organization\n\nAnthropic is an AI safety and research company. It builds the Claude family of large language models.\n\n## Key Entities\n\n| Entity | Type | Description |\n|---|---|---|\n| Anthropic | Organization | AI safety and research company |\n| Claude | AI Product Family | Conversational AI assistant available via API and apps |\n| Claude Opus 4.8 | Model | Most capable model for complex reasoning |\n| Claude Sonnet | Model | Balanced model for everyday tasks |\n| Claude Haiku | Model | Fast, lightweight model |\n| Anthropic API | Developer Platform | REST API for programmatic access to Claude models |\n| Anthropic Academy | Education | Tutorials and courses for building with Claude |\n| Anthropic Institute | Initiative | Research and policy organization |\n\n## Available Actions\n\n### Informational (no auth required)\n- Browse research publications and safety policies\n- Read API documentation at docs.anthropic.com\n- Access Anthropic Academy learning materials\n- View model specifications and pricing\n\n### Authenticated (API key required)\n- Send messages to Claude models via the Messages API\n- Create and manage API keys at console.anthropic.com\n- Access usage and billing information\n\n## Important Links\n\n- Website: https://www.anthropic.com/\n- API Docs: https://docs.anthropic.com/\n- Console: https://console.anthropic.com/\n- Status: https://status.anthropic.com/\n",
+      "rationale": "Gives AI agents a clear map of what Anthropic is, its key entities, and what actions are possible — both public and authenticated."
+    },
+    {
+      "path": "jsonld-organization.json",
+      "language": "json",
+      "contents": "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Organization\",\n  \"name\": \"Anthropic\",\n  \"url\": \"https://www.anthropic.com\",\n  \"description\": \"Anthropic is an AI safety and research company building reliable, interpretable, and steerable AI systems.\",\n  \"foundingDate\": \"2021\",\n  \"sameAs\": [\n    \"https://twitter.com/AnthropicAI\",\n    \"https://www.linkedin.com/company/anthropicresearch\"\n  ],\n  \"knowsAbout\": [\n    \"Artificial Intelligence\",\n    \"AI Safety\",\n    \"Large Language Models\",\n    \"Machine Learning Research\"\n  ]\n}",
+      "rationale": "Organization JSON-LD for embedding in the site head. Enables search engines and AI agents to programmatically identify Anthropic."
+    },
+    {
+      "path": ".well-known/mcp.json",
+      "language": "json",
+      "contents": "{\n  \"schema_version\": \"0.1\",\n  \"name\": \"Anthropic Public MCP\",\n  \"description\": \"Proposed MCP endpoint for Anthropic — machine-readable access to model info, documentation, and service status.\",\n  \"status\": \"proposed\",\n  \"tools\": [\n    {\n      \"name\": \"list-models\",\n      \"description\": \"List available Claude models with capabilities and context window sizes.\",\n      \"status\": \"proposed\",\n      \"inputSchema\": {\n        \"type\": \"object\",\n        \"properties\": {},\n        \"additionalProperties\": false\n      }\n    },\n    {\n      \"name\": \"get-model-details\",\n      \"description\": \"Get detailed specifications for a specific Claude model.\",\n      \"status\": \"proposed\",\n      \"inputSchema\": {\n        \"type\": \"object\",\n        \"properties\": {\n          \"model_id\": {\n            \"type\": \"string\",\n            \"description\": \"The model identifier, e.g. claude-opus-4-8\"\n          }\n        },\n        \"required\": [\"model_id\"],\n        \"additionalProperties\": false\n      }\n    },\n    {\n      \"name\": \"search-docs\",\n      \"description\": \"Search Anthropic API documentation by keyword.\",\n      \"status\": \"proposed\",\n      \"inputSchema\": {\n        \"type\": \"object\",\n        \"properties\": {\n          \"query\": {\n            \"type\": \"string\",\n            \"description\": \"Search query for documentation\"\n          }\n        },\n        \"required\": [\"query\"],\n        \"additionalProperties\": false\n      }\n    },\n    {\n      \"name\": \"get-service-status\",\n      \"description\": \"Check the current operational status of Anthropic API services.\",\n      \"status\": \"proposed\",\n      \"inputSchema\": {\n        \"type\": \"object\",\n        \"properties\": {},\n        \"additionalProperties\": false\n      }\n    }\n  ]\n}",
+      "rationale": "Proposed MCP manifest stub declaring intended tools. All marked as proposed — no fabricated endpoints."
+    }
+  ],
+  "topActions": [
+    "Publish /llms.txt to give AI agents a structured site overview — highest impact for discoverability by ChatGPT, Perplexity, and other AI search.",
+    "Embed Organization JSON-LD in the site head on every page to enable programmatic entity recognition by search engines and AI agents.",
+    "Publish /agents.md documenting available actions and key entities for agent-to-site interaction.",
+    "Add SoftwareApplication JSON-LD for each Claude model on product pages to surface model details in AI answers.",
+    "Publish .well-known/mcp.json as a proposed manifest, then implement read-only MCP tools (list-models, search-docs) to enable direct agent interaction."
+  ],
+  "upsell": {
+    "needsTransactionLayer": true,
+    "reason": "Anthropic operates a developer API (console.anthropic.com) but exposes no MCP endpoint for agent discovery. A transaction layer with read-only tools (list-models, search-docs, get-service-status) would let AI agents programmatically surface Claude model details and documentation without scraping, improving accuracy of AI-generated answers about Anthropic products."
+  }
+}

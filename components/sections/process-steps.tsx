@@ -13,7 +13,7 @@ interface Step {
 const steps: Step[] = [
   {
     number: '01',
-    title: 'Free audit (30 min)',
+    title: 'Free audit (15 min)',
     body: "We look at your current site, ad accounts, and funnel. We tell you what we'd change, with no pitch attached.",
   },
   {

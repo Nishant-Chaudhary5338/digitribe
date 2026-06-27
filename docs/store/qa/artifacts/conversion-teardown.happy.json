@@ -1,0 +1,194 @@
+{
+  "site": {
+    "url": "https://linear.app/",
+    "title": "Linear – The system for product development",
+    "audience": "saas"
+  },
+  "overallScore": 62,
+  "grade": "C",
+  "dimensions": [
+    {
+      "key": "above_the_fold",
+      "label": "Above the Fold",
+      "score": 55,
+      "status": "okay",
+      "findings": [
+        "Hero headline 'The product development system for teams and agents' is category-generic — it describes what Linear *is* but not why a visitor should care or what outcome they get.",
+        "Subheadline 'Purpose-built for planning and building products. Designed for the AI era.' leans on buzzwords ('AI era') without quantifying a benefit or naming a pain point.",
+        "'NewCoding Sessions →' is the only visible feature callout above the fold, but it reads like a changelog badge, not a value driver — first-time visitors won't know what Coding Sessions means.",
+        "The inline demo (inbox, issues, reviews, pulse) is visually rich but dumps a wall of UI context (vehicle_state sync, iOS startup, Triage Intelligence) that feels like an internal ticket, not a relatable use case for a prospect evaluating the tool.",
+        "No visible CTA button labeled 'Start free trial' or 'Try Linear free' above the fold — 'Sign up' in the nav is the closest, but it's a nav link, not a hero CTA with contrast and urgency.",
+        "The headline is duplicated three times in the markup ('The product development system for teams and agents' × 3), which may cause accessibility / SEO issues and signals copy-paste oversight."
+      ],
+      "fixes": [
+        {
+          "issue": "Hero headline is category-generic and doesn't promise an outcome",
+          "currentText": "The product development system for teams and agents",
+          "rewrite": "Ship products faster — with your team and AI agents working in sync"
+        },
+        {
+          "issue": "Subheadline relies on 'AI era' buzzword instead of naming a pain point",
+          "currentText": "Purpose-built for planning and building products. Designed for the AI era.",
+          "rewrite": "Linear replaces scattered tickets and manual triage with one system where humans and AI agents plan, build, and ship together."
+        },
+        {
+          "issue": "No prominent free-trial CTA in the hero area",
+          "currentText": "Sign up (nav link)",
+          "rewrite": "Add a high-contrast hero button: 'Start free — no credit card required' directly below the subheadline"
+        },
+        {
+          "issue": "Demo scenario uses obscure internal ticket context that won't resonate with prospects",
+          "currentText": "Render UI before vehicle_state sync when minimum required state is present, instead of blocking on full refresh during iOS startup.",
+          "rewrite": "Replace with a universally relatable product scenario — e.g., a feature request flowing from Slack → triage → AI-drafted PR → review, with clear stage labels a prospect can follow in 3 seconds"
+        }
+      ]
+    },
+    {
+      "key": "clarity",
+      "label": "Clarity of Value Proposition",
+      "score": 60,
+      "status": "okay",
+      "findings": [
+        "Five section headings below the fold — 'Make product operations self-driving', 'Define the product direction', 'Move work forward across teams and agents', 'Review PRs and agent output', 'Understand progress at scale' — describe capabilities but never say what *changes* for the buyer (faster cycles? fewer meetings? less context-switching?).",
+        "The phrase 'A new species of product tool' is clever copywriting but zero-information; it doesn't differentiate from Jira, Shortcut, Asana, or Notion.",
+        "'Purpose-built for modern teams with AI workflows at its core' — 'modern teams' is undefined and flattering-but-empty. Who exactly is this for? Engineering leads? Product managers? Founders?",
+        "No explicit mention of what the free tier or trial includes, so a prospect can't self-qualify ('Is this for my 5-person team or only for 200+ orgs?').",
+        "The page never names a competitor or a legacy pain ('Stop juggling Jira and Slack' etc.), so the visitor has to infer why they should switch."
+      ],
+      "fixes": [
+        {
+          "issue": "Section headings describe features, not outcomes",
+          "currentText": "Make product operations self-driving",
+          "rewrite": "Cut your triage and status-update time to near zero — agents handle the busywork"
+        },
+        {
+          "issue": "'A new species of product tool' is clever but says nothing concrete",
+          "currentText": "A new species of product tool. Purpose-built for modern teams with AI workflows at its core, Linear sets a new standard for planning and building products.",
+          "rewrite": "The project tracker that actually keeps up with your team. AI agents triage bugs, draft PRs, and surface blockers — so your engineers stay in flow."
+        },
+        {
+          "issue": "No target persona is named anywhere on the page",
+          "currentText": "(absent)",
+          "rewrite": "Add a single line near the hero: 'Built for product engineering teams shipping at speed — from 5-person startups to orgs with 500+ engineers.'"
+        },
+        {
+          "issue": "No mention of what the free plan includes",
+          "currentText": "(absent)",
+          "rewrite": "Add beneath the hero CTA: 'Free for teams up to 250 issues · Unlimited members · No credit card'"
+        }
+      ]
+    },
+    {
+      "key": "friction",
+      "label": "Conversion Friction",
+      "score": 70,
+      "status": "okay",
+      "findings": [
+        "Primary nav has 'Sign up' and 'Log in' but no 'Start free trial' or 'Get started free' — 'Sign up' is ambiguous (paid? free? demo request?).",
+        "Pricing page exists ('Pricing' in nav) but no pricing hint on the homepage — visitors who want to know cost before committing must leave the landing page, breaking momentum.",
+        "The page has seven nav items (Product, Resources, Customers, Pricing, Now, Contact, Docs) plus 'Open app' — that's a lot of exit points before the visitor reaches a CTA.",
+        "No visible 'no credit card required' or 'free forever for small teams' reassurance anywhere on the crawled page.",
+        "Footer has six category groups (Product, Features, Company, Resources, Connect, Legal) which is standard but adds cognitive load without a final conversion CTA."
+      ],
+      "fixes": [
+        {
+          "issue": "'Sign up' CTA is ambiguous about commitment level",
+          "currentText": "Sign up",
+          "rewrite": "Start free trial"
+        },
+        {
+          "issue": "No pricing anchor on the homepage creates an unnecessary click-away",
+          "currentText": "(absent)",
+          "rewrite": "Add a lightweight pricing teaser above the footer: 'Free for small teams · Starter at $8/user/mo · See all plans →'"
+        },
+        {
+          "issue": "No 'no credit card' reassurance anywhere",
+          "currentText": "(absent)",
+          "rewrite": "Add directly under every CTA button: 'No credit card required · Set up in 2 minutes'"
+        },
+        {
+          "issue": "Footer lacks a closing CTA",
+          "currentText": "(footer ends with Legal links)",
+          "rewrite": "Add a full-width footer banner: 'Ready to ship faster? Start your free trial →'"
+        }
+      ]
+    },
+    {
+      "key": "trust",
+      "label": "Trust & Social Proof",
+      "score": 45,
+      "status": "weak",
+      "findings": [
+        "Zero customer logos, testimonials, case studies, or usage stats visible in the crawled content — for a SaaS tool competing with Jira and Asana, this is a critical gap.",
+        "'Customers' exists as a nav link, meaning proof is siloed on a separate page instead of surfacing on the homepage where it influences the signup decision.",
+        "No third-party validation (G2, Capterra ratings, SOC 2 badge, funding/investor mention) anywhere on the page.",
+        "The inline demo references 'karri' and 'jori' — presumably team members — but there's no context identifying them as real customers or Linear staff, so it reads as a fictional scenario.",
+        "No 'trusted by X teams' or 'Y,000+ companies' counter anywhere.",
+        "The 'Changelog' heading suggests active development, which is a soft trust signal, but it's not leveraged with a stat like 'shipping weekly since 2019'."
+      ],
+      "fixes": [
+        {
+          "issue": "No customer logos on homepage",
+          "currentText": "(absent)",
+          "rewrite": "Add a logo bar directly below the hero: 'Trusted by product teams at [Vercel, Ramp, Coinbase, Cash App, Retool]' — use 8-12 recognizable logos"
+        },
+        {
+          "issue": "No usage stat or social proof counter",
+          "currentText": "(absent)",
+          "rewrite": "Add near the hero: 'Used by 10,000+ product teams to ship faster' (use actual number)"
+        },
+        {
+          "issue": "No third-party review score",
+          "currentText": "(absent)",
+          "rewrite": "Add a badge: '4.8★ on G2 · Leader in Project Management 2025' with link"
+        },
+        {
+          "issue": "Changelog not leveraged as a trust signal",
+          "currentText": "Changelog",
+          "rewrite": "Changelog — 200+ updates shipped this year"
+        }
+      ]
+    },
+    {
+      "key": "cta",
+      "label": "Call-to-Action Effectiveness",
+      "score": 58,
+      "status": "okay",
+      "findings": [
+        "The only CTAs visible in the crawled content are 'Log in', 'Sign up', and 'NewCoding Sessions →' — none of these are optimized for free-trial conversion.",
+        "'Sign up' doesn't communicate value or reduce risk — it's a generic label that could mean anything from 'create account' to 'enter your credit card'.",
+        "There is no CTA repetition throughout the page — best practice for long-scroll SaaS pages is 3-4 CTAs (hero, mid-page, social proof section, footer).",
+        "'Built for the future. Available today.' near the bottom is a natural CTA lead-in but has no button attached to it in the crawled content.",
+        "No urgency or scarcity lever (not necessarily needed for SaaS, but a soft nudge like 'join 10,000 teams already shipping with Linear' adds social momentum)."
+      ],
+      "fixes": [
+        {
+          "issue": "'Sign up' CTA is generic and low-motivation",
+          "currentText": "Sign up",
+          "rewrite": "Start building — free"
+        },
+        {
+          "issue": "'Built for the future. Available today.' has no CTA button",
+          "currentText": "Built for the future. Available today.",
+          "rewrite": "Built for the future. Available today. → Start your free trial in 60 seconds"
+        },
+        {
+          "issue": "No mid-page CTA after feature sections",
+          "currentText": "(absent)",
+          "rewrite": "After the 'Review PRs and agent output' section, insert: 'See it in action — start free →'"
+        },
+        {
+          "issue": "No social-proof-powered CTA",
+          "currentText": "(absent)",
+          "rewrite": "Add after logo bar: 'Join 10,000+ teams shipping with Linear → Get started free'"
+        }
+      ]
+    }
+  ],
+  "topActions": [
+    "Add customer logos and a usage stat ('Trusted by 10,000+ teams at Vercel, Ramp, Coinbase…') directly below the hero — trust is the weakest dimension and the single biggest conversion blocker for a SaaS tool asking teams to migrate from Jira/Asana.",
+    "Replace the generic 'Sign up' nav CTA with 'Start free trial' and add a high-contrast hero button ('Start free — no credit card required') — right now there is no clear, low-friction entry point for the stated goal of free-trial signups.",
+    "Rewrite the hero headline from the category-descriptor 'The product development system for teams and agents' to an outcome-driven line like 'Ship products faster — with your team and AI agents working in sync' — the current headline tells visitors what Linear *is* but not why they should care.",
+    "Surface a pricing anchor on the homepage ('Free for small teams · Starter at $8/user/mo') so prospects can self-qualify without leaving the page — every click-away to the Pricing page is a leak in the funnel."
+  ]
+}

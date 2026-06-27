@@ -1,10 +1,17 @@
 /**
  * /store/use/[token] — the tool UI for a purchased product. The token carries the
  * product slug; the /run, /key-check, /artifact routes enforce all security.
+ * Theme + nav come from the (store) layout.
  */
+import type { Metadata } from 'next'
 import { getProduct } from '../../../../../lib/store/products'
 import { inputFields } from '../../../../../lib/store/input-field'
 import { ToolRunner } from '../../../../../components/store/tool-runner'
+
+export const metadata: Metadata = {
+  title: 'Run your tool',
+  robots: { index: false, follow: false },
+}
 
 function slugFromToken(token: string): string | null {
   try {
@@ -25,27 +32,28 @@ export default async function ToolPage({ params }: { params: Promise<{ token: st
   const product = slug ? getProduct(slug) : undefined
   const fields = product ? inputFields(await product.inputSchema()) : null
 
+  if (!product || !fields) {
+    return (
+      <div className="mx-auto max-w-2xl px-7 py-20 text-center text-[var(--color-text-body)]">
+        <h1 className="mb-2 text-xl font-bold text-[var(--color-text-primary)]">
+          This access link isn’t valid
+        </h1>
+        <p className="text-[var(--color-text-muted)]">
+          Check the link from your email, or contact us and we’ll sort it out.
+        </p>
+      </div>
+    )
+  }
+
   return (
-    <main className="min-h-screen" style={{ background: 'var(--color-bg-page)' }}>
-      {product && fields ? (
-        <ToolRunner
-          token={token}
-          slug={product.slug}
-          productName={product.name}
-          providers={product.byokProviders}
-          fields={fields}
-        />
-      ) : (
-        <div
-          className="mx-auto max-w-2xl px-6 py-16 text-center"
-          style={{ color: 'var(--color-text-body)' }}
-        >
-          <h1 className="mb-2 text-xl font-semibold" style={{ color: 'var(--color-text-primary)' }}>
-            This access link isn’t valid
-          </h1>
-          <p>Check the link from your email, or contact us and we’ll sort it out.</p>
-        </div>
-      )}
-    </main>
+    <ToolRunner
+      token={token}
+      slug={product.slug}
+      productName={product.name}
+      providers={product.byokProviders}
+      fields={fields}
+      estSeconds={product.estRunSeconds}
+      runsPerPurchase={product.runsPerPurchase}
+    />
   )
 }

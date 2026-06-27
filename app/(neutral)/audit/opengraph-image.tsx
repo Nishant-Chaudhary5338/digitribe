@@ -1,7 +1,7 @@
 import { ImageResponse } from '@vercel/og'
 
 export const runtime = 'edge'
-export const alt = 'Free 30-minute audit — Digitribe'
+export const alt = 'Free 15-minute audit — Digitribe'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 

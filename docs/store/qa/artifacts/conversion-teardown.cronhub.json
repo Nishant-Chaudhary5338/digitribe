@@ -1,0 +1,133 @@
+{
+  "site": {
+    "url": "https://cronhub.io/",
+    "title": "Cronhub - Painless cron job scheduler & monitoring service",
+    "audience": "saas"
+  },
+  "overallScore": 3,
+  "grade": "F",
+  "dimensions": [
+    {
+      "key": "above_the_fold",
+      "label": "Above the Fold",
+      "score": 2,
+      "status": "weak",
+      "findings": [
+        "The entire visible page is a shutdown notice — there is zero value proposition, product imagery, or signup path",
+        "The only heading is 'Cronhub is shutting down on June 30, 2026.' which actively repels new visitors",
+        "Meta title still promises 'Painless cron job scheduler & monitoring service' creating a bait-and-switch experience from SERP to page",
+        "No hero, no product screenshot, no benefit statement — the page is functionally a tombstone"
+      ],
+      "fixes": [
+        {
+          "issue": "Page headline is a shutdown notice with no redirect or alternative for new visitors who land here from old backlinks or search",
+          "currentText": "Cronhub is shutting down on June 30, 2026.",
+          "rewrite": "Cronhub is shutting down June 30, 2026. Looking for cron monitoring? We recommend [Alternative] — they offer the same painless scheduling and monitoring we built Cronhub for."
+        }
+      ]
+    },
+    {
+      "key": "clarity",
+      "label": "Clarity of Value",
+      "score": 3,
+      "status": "weak",
+      "findings": [
+        "There is no explanation of what Cronhub did, what alternatives exist, or why a visitor should care",
+        "The meta description still sells the product ('helps you to easily schedule and monitor any recurring tasks') but the page body contradicts it entirely",
+        "Existing customers get dates but no migration guide, export instructions, or FAQ",
+        "Timeline is stated three slightly different ways creating confusion: 'subscriptions cancelled May 31, 2026', 'access till June 30, 2026', 'all data terminated after June 30, 2026' — but no clear step-by-step action plan"
+      ],
+      "fixes": [
+        {
+          "issue": "No migration guidance despite telling users to move",
+          "currentText": "Please ensure that you have moved to a new service before that for your schedulers and monitors.",
+          "rewrite": "Here's how to migrate: 1) Export your monitors and scheduler configs (Settings → Export). 2) Choose an alternative (we recommend X, Y, or Z). 3) Delete your account or let it auto-close June 30."
+        },
+        {
+          "issue": "Meta description still sells a dead product, misleading searchers",
+          "currentText": "Cronhub helps you to easily schedule and monitor any recurring tasks. It's built for developers who don't like managing servers and working with cron jobs.",
+          "rewrite": "Cronhub is shutting down June 30, 2026. Existing customers: export your data and migrate before shutdown. See recommended alternatives inside."
+        }
+      ]
+    },
+    {
+      "key": "friction",
+      "label": "Friction",
+      "score": 5,
+      "status": "weak",
+      "findings": [
+        "The only CTA is 'Sign in' for existing customers — new visitors hit a dead end with no next step",
+        "No export link, no migration documentation link, no FAQ — existing customers are told to act but given no tools to do so",
+        "The page offers no link to alternatives, making the 'move to a new service' instruction unhelpful",
+        "Single-page dead-end with no navigation means even curious visitors cannot learn anything more"
+      ],
+      "fixes": [
+        {
+          "issue": "Existing customers told to migrate but given no actionable path",
+          "currentText": "Please ensure that you have moved to a new service before that for your schedulers and monitors.",
+          "rewrite": "Export your data now → [Export My Data]. Need help choosing an alternative? See our migration guide → [Migration Guide]."
+        },
+        {
+          "issue": "No path for new visitors who arrive via search or backlinks",
+          "currentText": "Existing customers Sign in",
+          "rewrite": "Existing customers: Sign in to export data | New here? Cronhub is closing — check out [BetterUptime / Healthchecks.io / etc.] for cron monitoring."
+        }
+      ]
+    },
+    {
+      "key": "trust",
+      "label": "Trust",
+      "score": 8,
+      "status": "weak",
+      "findings": [
+        "Shutdown announcement with hard deadlines and data deletion is inherently trust-destroying for any product page",
+        "No mention of refunds, data portability, or customer support during wind-down erodes confidence",
+        "The abrupt tone ('all data will be terminated') feels cold and does nothing to reassure paying customers that the team respects their investment",
+        "No testimonial, no 'thank you to our community', no founder message — reads like an automated legal notice"
+      ],
+      "fixes": [
+        {
+          "issue": "Cold, impersonal shutdown language damages brand reputation even at end-of-life",
+          "currentText": "After June 30,2026, all data will be terminated.",
+          "rewrite": "After June 30, 2026, all account data will be permanently deleted. We strongly recommend exporting everything before then. Thank you for trusting Cronhub — it's been a privilege serving this community for [X] years."
+        },
+        {
+          "issue": "No mention of refund or billing fairness despite cancelling paid subscriptions",
+          "currentText": "All paid subscriptions will be cancelled on May 31,2026 and you will have access till June 30,2026.",
+          "rewrite": "All paid subscriptions will be cancelled May 31, 2026 — you won't be charged again. You'll retain full access through June 30 to export data and complete your migration. If you paid annually and have unused months, contact support@cronhub.io for a prorated refund."
+        }
+      ]
+    },
+    {
+      "key": "cta",
+      "label": "Call to Action",
+      "score": 2,
+      "status": "weak",
+      "findings": [
+        "The stated goal is signups but the page has zero signup path — only a 'Sign in' link for existing users",
+        "There is no button, form, or link that could convert a new visitor into any kind of lead or user",
+        "Even for existing customers the CTA is buried as plain text 'Sign in' with no visual hierarchy or urgency",
+        "No email capture for 'notify me of alternatives' or 'follow the founder's next project' — complete waste of residual traffic"
+      ],
+      "fixes": [
+        {
+          "issue": "Residual organic/referral traffic is completely wasted with no capture mechanism",
+          "currentText": "Existing customers Sign in",
+          "rewrite": "Existing customers: Sign in & export data [primary button]. | Building something similar? The Cronhub founder is working on [Next Project] — get early access [email capture]."
+        },
+        {
+          "issue": "No urgency or countdown driving existing users to act before deadline",
+          "currentText": "You can continue to use cronhub until June 30, 2026.",
+          "rewrite": "You have [X days] left to export your data. Sign in now to download your scheduler configs and monitor history before permanent deletion."
+        }
+      ]
+    }
+  ],
+  "topActions": [
+    "Add a visible data-export CTA button and migration guide link so existing customers can actually act on the shutdown notice instead of just reading it",
+    "Capture residual traffic: add an email field or redirect banner pointing new visitors to recommended alternatives (BetterUptime, Healthchecks.io, etc.) so inbound SEO equity isn't fully wasted",
+    "Update the meta title and description to reflect the shutdown — stop promising a product that no longer accepts signups, which creates a trust-breaking bait-and-switch from search results",
+    "Add a countdown timer and a founder thank-you note to create urgency for existing users and leave a positive final brand impression",
+    "If the founder has a next project, add a single 'Follow what's next' email capture to convert the page's remaining traffic into a warm list"
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "site": {
+    "url": "https://www.allbirds.com/products/mens-tree-runners",
+    "title": "Allbirds: Comfortable, Sustainable Shoes & Apparel"
+  },
+  "overallScore": 38,
+  "grade": "F",
+  "rewrittenCopy": {
+    "title": "Men's Tree Runners — Lightweight Everyday Sneakers | Allbirds",
+    "description": "The Tree Runner is an Allbirds Customer Favorite for a reason. Built around the brand's \"Wildly Comfortable. Super Natural.\" philosophy, these lightweight sneakers are designed for everyday wear — from morning errands to after-work hangs. Ships free on orders over $100.",
+    "bullets": [
+      "Customer Favorite across both men's and women's lines — one of the most popular silhouettes Allbirds makes",
+      "Lightweight sneaker built for all-day comfort, true to the \"Wildly Comfortable. Super Natural.\" promise",
+      "Versatile enough for casual everyday wear, errands, and travel (listed under Summer Travel Essentials)",
+      "Available in Fresh Colors For Summer — new seasonal colorways",
+      "Free ground shipping on orders over $100",
+      "Part of the Tree Runner family that spans multiple collections including NZ and Varsity editions"
+    ]
+  },
+  "croFixes": [
+    {
+      "area": "Product Description",
+      "issue": "The crawled page renders almost zero product-specific copy — the body is dominated by nav menus, collection links, and policy text. Shoppers land on a PDP and get no benefit statements, no material story, no sizing guidance.",
+      "fix": "Add a dedicated product description block above the fold with 2–3 benefit-led sentences, a materials callout, and a bullet list of key features. This is the single highest-impact fix."
+    },
+    {
+      "area": "Page Title / SEO",
+      "issue": "The title tag is the generic sitewide default (\"Allbirds: Comfortable, Sustainable Shoes & Apparel\") instead of a product-specific title. Hurts both CTR in search results and on-page clarity.",
+      "fix": "Set a unique title tag: \"Men's Tree Runners — Lightweight Everyday Sneakers | Allbirds\". Include the product name, a benefit keyword, and the brand."
+    },
+    {
+      "area": "Shipping Expectation",
+      "issue": "A prominent banner warns \"orders may take up to 2 weeks to ship\" — this is a conversion killer placed at the very top of the page, framing the entire experience negatively before the shopper even sees the product.",
+      "fix": "If the delay is temporary, move it to the cart/checkout flow where intent is already established. If permanent, reframe: \"Handpicked & shipped within 10–14 business days\" and pair it with a tracking-available reassurance."
+    },
+    {
+      "area": "Social Proof",
+      "issue": "No visible reviews, ratings, star count, or customer testimonials in the crawled content. The product is labeled a \"Customer Favorite\" but there is no evidence to back the claim.",
+      "fix": "Add a star rating and review count directly below the product title (e.g., ★★★★★ 4,200+ reviews). Integrate a review widget (Okendo, Yotpo, Judge.me) with photo reviews and fit feedback."
+    },
+    {
+      "area": "Hero Content / Above the Fold",
+      "issue": "The above-the-fold area is consumed by mega-menu navigation and promotional banners rather than product imagery, price, and a clear Add to Cart path.",
+      "fix": "Ensure the first viewport on the PDP shows: product image, product name, price, color/size selectors, and the Add to Cart button. Navigation should collapse on scroll or sit in a slim header."
+    },
+    {
+      "area": "Benefit Communication",
+      "issue": "\"Wildly Comfortable. Super Natural.\" is a tagline, not a product argument. There are no specifics about what Tree Runners are made of, why they are comfortable, or who they are for.",
+      "fix": "Translate the tagline into concrete proof: name the tree-fiber material, mention breathability, state the weight, and describe the intended use case. Specificity converts; vague comfort claims do not."
+    },
+    {
+      "area": "Cross-Sell / Upsell",
+      "issue": "Multiple collections and categories are linked (NZ, Varsity, Dasher) but there is no structured \"Complete the Look\" or \"You Might Also Like\" module on the PDP itself.",
+      "fix": "Add a curated cross-sell rail below the main product section — socks, apparel, or the Cruiser as an alternative silhouette — to increase AOV."
+    },
+    {
+      "area": "Urgency / Scarcity",
+      "issue": "No stock indicators, no urgency cues. The only time-sensitive element is the negative shipping delay banner.",
+      "fix": "Show real-time low-stock alerts per size/color when inventory is genuinely low. For new summer colors, add a \"Just Dropped\" badge to create recency urgency without manufacturing false scarcity."
+    },
+    {
+      "area": "Mobile Navigation Weight",
+      "issue": "The crawled HTML is overwhelmingly navigation markup — menus are duplicated multiple times (Men's, Women's, Sale categories appear 3–4x). This bloats page weight and pushes product content below the fold, especially on mobile.",
+      "fix": "Audit and deduplicate nav markup. Use a single mobile drawer with lazy-loaded sub-menus. Every kilobyte of nav HTML above the product content is a conversion tax on mobile."
+    },
+    {
+      "area": "Value Proposition Hierarchy",
+      "issue": "Free shipping over $100 is buried in a top banner alongside the negative delay message. No mention of returns policy, warranty, or any risk-reversal on the PDP.",
+      "fix": "Add a \"Why Allbirds\" strip below Add to Cart: free shipping icon, free returns icon, 30-day guarantee (if applicable). Stack value props visually so they are scannable at decision time."
+    }
+  ],
+  "trustRecommendations": [
+    "Add a verified-review widget with star ratings, review count, and photo reviews directly on the PDP — the \"Customer Favorite\" label needs proof",
+    "Display a \"30-Day Comfort Guarantee\" or equivalent returns policy badge next to the Add to Cart button to reduce purchase anxiety",
+    "Add a \"Sustainably Made\" trust badge with a one-line explanation linking to Allbirds' materials or sustainability page",
+    "Show real customer photos (UGC) in a gallery or carousel below the product images to build authenticity",
+    "Include a fit-and-sizing confidence tool (true-to-size meter sourced from review data) to reduce size-related return anxiety",
+    "Feature an \"As Seen In\" press strip if Allbirds has earned media mentions for the Tree Runner specifically",
+    "Add a \"Free Shipping & Free Returns\" combined badge in the buy box — split the positive (free shipping) from the negative (delay) messaging",
+    "Display total number of pairs sold or a \"Join 1M+ in the flock\" community proof point if Allbirds can substantiate it from real data"
+  ],
+  "topActions": [
+    "Write an actual product description — the PDP currently has near-zero product copy, which is the single biggest conversion gap",
+    "Add star ratings and a review widget with photo reviews to substantiate the \"Customer Favorite\" claim",
+    "Fix the page title tag from the generic sitewide default to a product-specific, keyword-rich title",
+    "Reframe or relocate the 2-week shipping delay banner so it does not anchor the entire shopping experience negatively",
+    "Add a risk-reversal strip (free shipping, free returns, guarantee) in the buy box to close hesitant buyers"
+  ]
+}

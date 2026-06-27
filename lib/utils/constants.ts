@@ -1,15 +1,12 @@
-export const SITE_URL =
-  process.env['NEXT_PUBLIC_SITE_URL'] ?? 'https://digitribe.world'
+export const SITE_URL = process.env['NEXT_PUBLIC_SITE_URL'] ?? 'https://digitribe.world'
 
 export const SITE_NAME = 'Digitribe'
 export const SITE_TAGLINE = 'Code, content, conversions — under one roof.'
 
 export const CAL_URL =
-  process.env['NEXT_PUBLIC_CAL_URL'] ??
-  'https://cal.com/digitribe-audit/30min'
+  process.env['NEXT_PUBLIC_CAL_URL'] ?? 'https://cal.com/nishant-chaudhary-aapusa/free-audit'
 
-export const PLAUSIBLE_DOMAIN =
-  process.env['NEXT_PUBLIC_PLAUSIBLE_DOMAIN'] ?? 'digitribe.world'
+export const PLAUSIBLE_DOMAIN = process.env['NEXT_PUBLIC_PLAUSIBLE_DOMAIN'] ?? 'digitribe.world'
 
 export const CONTACT_EMAIL = 'hello@digitribe.world'
 

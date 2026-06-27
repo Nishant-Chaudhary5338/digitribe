@@ -12,7 +12,7 @@ import { auditFaqs } from '@/lib/data/faqs'
 import { generatePageMetadata } from '@/lib/seo/metadata'
 
 export const metadata: Metadata = generatePageMetadata({
-  title: 'Free 30-minute audit',
+  title: 'Free 15-minute audit',
   description:
     "We audit your site, ads, and funnel — then tell you exactly what we'd change. You walk away with a punch list. Whether you hire us or not.",
   path: '/audit',
@@ -25,14 +25,14 @@ const auditVirtualService = {
   category: 'grow' as const,
   oneLiner: 'A no-pitch audit of your site, ads, and funnel.',
   description:
-    'We review your site, your paid ads, and your conversion funnel in a focused 30-minute session. You receive a prioritized punch list within 24 hours of the call.',
+    'We review your site, your paid ads, and your conversion funnel in a focused 15-minute session. You receive a prioritized punch list within 24 hours of the call.',
   scope: [
     'Website performance and conversion review',
     'Paid ads structure and efficiency review',
     'Funnel gap analysis',
     'Prioritized punch list delivered within 24 hours',
   ],
-  timeline: '30 minutes',
+  timeline: '15 minutes',
   startingPriceEur: 0,
   startingPriceUsd: 0,
   recurring: false,
@@ -45,7 +45,7 @@ export default function AuditPage() {
   return (
     <>
       <HeroPage
-        eyebrow="Free · 30 minutes · No pitch"
+        eyebrow="Free · 15 minutes · No pitch"
         headline="We'll audit your site, your ads, and your funnel — and tell you exactly what we'd change."
         sub="You walk away with a punch list. Whether you hire us or not."
         cta={{ label: 'Book the free audit', href: '#book' }}

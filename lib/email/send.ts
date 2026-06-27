@@ -3,6 +3,7 @@ import { render } from '@react-email/render'
 import { ContactNotificationEmail } from './templates/contact-notification'
 import { ContactConfirmationEmail } from './templates/contact-confirmation'
 import { WorkshopInterestEmail } from './templates/workshop-interest'
+import { AuditConfirmationEmail } from './templates/audit-confirmation'
 import type { ContactInput } from '@/lib/validation/contact-schema'
 
 const FROM = process.env['CONTACT_FROM_EMAIL'] ?? 'hello@digitribe.world'
@@ -42,4 +43,26 @@ export async function sendWorkshopInterestEmail(email: string): Promise<void> {
     subject: `[Workshop interest] ${email}`,
     html,
   })
+}
+
+export async function sendAuditConfirmationEmail(data: {
+  name: string
+  email: string
+  bookingTime: string
+}): Promise<void> {
+  const confirmationHtml = await render(AuditConfirmationEmail(data))
+  const notifyHtml = `<p>New audit booked.</p><p><strong>${data.name}</strong> (${data.email})<br/>${data.bookingTime}</p>`
+
+  await Promise.all([
+    sendEmail({
+      to: data.email,
+      subject: 'Your Digitribe audit is booked',
+      html: confirmationHtml,
+    }),
+    sendEmail({
+      to: TO_FOUNDERS,
+      subject: `[Audit booked] ${data.name} — ${data.bookingTime}`,
+      html: notifyHtml,
+    }),
+  ])
 }

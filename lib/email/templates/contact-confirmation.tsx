@@ -62,7 +62,7 @@ export function ContactConfirmationEmail({ name }: Props) {
               2. We come back with a straight answer: whether we're a fit and what we'd do.
             </Text>
             <Text style={{ color: '#c8c4b8', fontSize: 15, lineHeight: 1.7, margin: 0 }}>
-              3. If you want to move faster, book a free 30-min audit below.
+              3. If you want to move faster, book a free 15-min audit below.
             </Text>
           </Section>
 
@@ -79,7 +79,7 @@ export function ContactConfirmationEmail({ name }: Props) {
               display: 'inline-block',
             }}
           >
-            Book a free 30-min audit
+            Book a free 15-min audit
           </Button>
 
           <Hr style={{ borderColor: '#2a2e4a', marginTop: 40, marginBottom: 24 }} />

@@ -8,7 +8,7 @@ import { CONTACT_EMAIL } from '@/lib/utils/constants'
 export const metadata: Metadata = {
   title: 'Contact — start a project',
   description:
-    'Three ways to start working with Digitribe: book a free 30-minute audit, fill a project brief, or just say hello. We reply within one business day.',
+    'Three ways to start working with Digitribe: book a free 15-minute audit, fill a project brief, or just say hello. We reply within one business day.',
   alternates: { canonical: 'https://digitribe.world/dtc/contact' },
   openGraph: {
     title: 'Contact Digitribe — for DTC founders',
@@ -35,7 +35,7 @@ const MailIcon = () => (
 )
 
 const paths = [
-  { icon: <CalendarIcon />, title: 'Free 30-min audit', body: "We'll review your site, your ads, and your funnel — and tell you exactly what we'd change. You walk away with a punch list whether you hire us or not.", cta: 'Book the audit', href: '/dtc/audit', external: false },
+  { icon: <CalendarIcon />, title: 'Free 15-min audit', body: "We'll review your site, your ads, and your funnel — and tell you exactly what we'd change. You walk away with a punch list whether you hire us or not.", cta: 'Book the audit', href: '/dtc/audit', external: false },
   { icon: <FileIcon />, title: 'Scoped project quote', body: "Know what you want to build or launch? Fill the brief below and we'll come back with a fixed-scope proposal within 2 business days.", cta: 'Fill the brief', href: '#brief', external: false },
   { icon: <MailIcon />, title: 'Just exploring', body: "Not ready to book? That's fine. Drop us a line and we'll have a quick no-agenda chat to see if there's a fit worth pursuing.", cta: 'Say hello', href: `mailto:${CONTACT_EMAIL}`, external: true },
 ]

@@ -1,0 +1,52 @@
+{
+  "product": "An AI code-review tool that runs in CI and posts inline PR comments",
+  "category": "Developer Tools / Code Quality Automation",
+  "angles": [
+    {
+      "audience": "dtc",
+      "valueProp": "Ship cleaner code without waiting on reviewers — an AI reviewer that catches bugs, style violations, and security issues in every PR before a human ever looks at it.",
+      "headlines": [
+        "Stop Waiting on Code Reviews. Start Shipping.",
+        "Your Always-On Code Reviewer That Never Takes PTO",
+        "Catch Bugs Before Your Team Does",
+        "Code Review in Minutes, Not Days",
+        "Every PR Reviewed Before You Finish Your Coffee",
+        "AI-Powered Code Review, Right in Your Pull Request"
+      ],
+      "icp": "Individual developers, freelancers, and small-team leads (2–10 engineers) who feel the pain of slow or inconsistent code reviews, ship to production frequently, and want a lightweight tool they can install in minutes without org-wide procurement.",
+      "messageHierarchy": [
+        "Speed: Get actionable, inline feedback on every PR within minutes of opening it — no more waiting hours or days for a teammate to review.",
+        "Quality: Catch real bugs, security issues, and style inconsistencies that slip through tired human eyes, especially on Friday-afternoon merges.",
+        "Zero friction: Runs inside your existing CI pipeline and posts comments directly on the PR — nothing new to learn, no context-switching.",
+        "Always available: Works nights, weekends, and across time zones so async teams and solo devs are never blocked.",
+        "Consistency: Applies the same rigor to every PR regardless of who wrote it or when it was submitted."
+      ]
+    },
+    {
+      "audience": "saas",
+      "valueProp": "Reduce code-review bottlenecks across your engineering org by embedding an AI reviewer into every CI pipeline — standardizing quality, accelerating cycle time, and freeing senior engineers to focus on architecture instead of nitpicking style.",
+      "headlines": [
+        "Cut PR Cycle Time Without Cutting Corners",
+        "Scale Code Review Without Scaling Headcount",
+        "Automated Code Review That Fits Your CI, Not the Other Way Around",
+        "Turn Code Review From a Bottleneck Into a Baseline",
+        "Free Your Senior Engineers From Line-by-Line Reviews",
+        "Enterprise Code Quality on Autopilot"
+      ],
+      "icp": "Engineering directors and platform-team leads at mid-market to enterprise software companies (50–500+ engineers) who are tracking cycle time and DORA metrics, struggling with review bottlenecks as the team scales, and need a solution that integrates into existing CI infrastructure with org-level controls.",
+      "messageHierarchy": [
+        "Cycle-time reduction: Inline AI feedback on every PR means fewer review round-trips, shorter time-to-merge, and faster delivery against sprint commitments.",
+        "Engineering leverage: Senior engineers stop burning hours on style nits and obvious bug catches — they review higher-order design decisions instead.",
+        "Consistency at scale: Every team, repo, and PR gets the same quality bar applied automatically, eliminating the variance between a thorough reviewer and a rubber-stamper.",
+        "CI-native integration: Deploys as a step in your existing CI pipeline — no new dashboards, no separate login, no vendor lock-in on workflow.",
+        "Org-level governance: Centralized configuration lets platform teams set and enforce review standards across hundreds of repos without chasing individual teams.",
+        "Security surface reduction: Flags common vulnerability patterns inline before code reaches main, supporting shift-left security goals without a separate SAST procurement cycle.",
+        "Measurable ROI: Directly correlates to improvements in PR cycle time, review-round-trip count, and post-merge defect rate — metrics leadership already tracks."
+      ]
+    }
+  ],
+  "recommendation": {
+    "leadWith": "saas",
+    "why": "The core value of this product — automated, CI-integrated code review with inline PR comments — solves an organizational scaling problem more than a personal productivity one. Individual developers can already get fast reviews from a co-founder or a teammate; the acute pain lives in orgs where review bottlenecks compound across dozens of teams and hundreds of repos. A SaaS framing lets you sell on measurable engineering metrics (cycle time, review throughput, defect rate), commands higher contract values through org-wide seats, and positions the product as infrastructure rather than a nice-to-have individual tool. The DTC angle works well as a self-serve acquisition funnel that feeds bottom-up adoption, but the primary positioning and go-to-market narrative should lead with the org-level pain to anchor pricing power and strategic urgency."
+  }
+}

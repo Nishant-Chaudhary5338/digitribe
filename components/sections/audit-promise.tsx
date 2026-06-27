@@ -19,7 +19,7 @@ export function AuditPromise() {
           <div className="max-w-2xl mx-auto">
             <Eyebrow className="text-[#2d3748]">What you'll get</Eyebrow>
             <Headline as="h2" className="text-[#0a0e27] mt-4 mb-8">
-              Here's what 30 minutes gets you.
+              Here's what 15 minutes gets you.
             </Headline>
 
             <ul className="space-y-4">

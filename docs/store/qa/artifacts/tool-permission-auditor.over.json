@@ -1,0 +1,21 @@
+{
+  "score": 15,
+  "grade": "F",
+  "summary": "Two tools with severely over-broad grants. The 'db' tool has a wildcard scope granting unrestricted database access (read, write, drop, admin). The 'email' tool includes 'delete' which is destructive and rarely needed by agents, and 'send' which enables outbound action with abuse potential. Both should be scoped to the minimum operations the agent actually requires.",
+  "flags": [
+    {
+      "tool": "db",
+      "currentScope": "*",
+      "risk": "critical",
+      "recommendedScope": "read (specific tables/views only)",
+      "reason": "Wildcard scope grants full database access including write, drop, and admin operations. An agent should only have read access to the specific tables it needs. Unrestricted DB access risks data exfiltration, corruption, or destruction via injection or prompt manipulation."
+    },
+    {
+      "tool": "email",
+      "currentScope": "send, read, delete",
+      "risk": "high",
+      "recommendedScope": "read",
+      "reason": "'delete' enables irreversible mailbox destruction. 'send' enables outbound communication which can be abused for phishing, spam, or data exfiltration. Unless the agent's core function requires sending or deleting email, restrict to read-only. If send is required, add recipient allowlists and rate limits."
+    }
+  ]
+}

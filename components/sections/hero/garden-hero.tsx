@@ -242,7 +242,7 @@ export function GardenHero() {
                   textDecoration: 'none',
                 }}
               >
-                Book a 30-min audit
+                Book a 15-min audit
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                   <path
                     d="M3 8H13M13 8L8 3M13 8L8 13"

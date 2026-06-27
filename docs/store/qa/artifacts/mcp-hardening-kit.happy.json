@@ -1,0 +1,70 @@
+{
+  "summary": "Hardening kit for a TypeScript MCP server (@modelcontextprotocol/sdk) that exposes readFile, writeFile, and execShell with no auth. Adds JWT bearer-token auth middleware, least-privilege scope enforcement, path-traversal and command-injection input sanitization, and origin-check guards. All three tools are tightened from unrestricted to scoped defaults.",
+  "files": [
+    {
+      "path": "src/middleware/auth.ts",
+      "language": "typescript",
+      "contents": "import type { Request } from '@modelcontextprotocol/sdk/types.js';\nimport jwt from 'jsonwebtoken';\n\nexport interface AuthContext {\n  sub: string;\n  scopes: string[];\n}\n\nconst JWT_SECRET = process.env.MCP_JWT_SECRET;\n\nif (!JWT_SECRET) {\n  throw new Error('MCP_JWT_SECRET environment variable is required');\n}\n\nexport function verifyAuth(rawToken: string | undefined): AuthContext {\n  if (!rawToken) {\n    throw new Error('Authentication required: no token provided');\n  }\n\n  const token = rawToken.startsWith('Bearer ')\n    ? rawToken.slice(7)\n    : rawToken;\n\n  try {\n    const payload = jwt.verify(token, JWT_SECRET!) as jwt.JwtPayload;\n\n    if (!payload.sub || !Array.isArray(payload.scopes)) {\n      throw new Error('Token must include sub and scopes claims');\n    }\n\n    return {\n      sub: payload.sub,\n      scopes: payload.scopes as string[],\n    };\n  } catch (err) {\n    if (err instanceof jwt.TokenExpiredError) {\n      throw new Error('Authentication failed: token expired');\n    }\n    if (err instanceof jwt.JsonWebTokenError) {\n      throw new Error('Authentication failed: invalid token');\n    }\n    throw err;\n  }\n}\n\nexport function requireScope(auth: AuthContext, scope: string): void {\n  if (!auth.scopes.includes(scope)) {\n    throw new Error(\n      `Forbidden: scope '${scope}' is required but caller has [${auth.scopes.join(', ')}]`\n    );\n  }\n}\n"
+    },
+    {
+      "path": "src/middleware/origin-check.ts",
+      "language": "typescript",
+      "contents": "const ALLOWED_ORIGINS: ReadonlySet<string> = new Set(\n  (process.env.MCP_ALLOWED_ORIGINS ?? '').split(',').filter(Boolean)\n);\n\nexport function checkOrigin(origin: string | undefined): void {\n  if (ALLOWED_ORIGINS.size === 0) {\n    // No allowlist configured — deny all remote origins (local-only mode)\n    if (origin) {\n      throw new Error(\n        'Origin header present but MCP_ALLOWED_ORIGINS is not configured; rejecting.'\n      );\n    }\n    return;\n  }\n\n  if (!origin) {\n    throw new Error('Missing Origin header; cannot verify caller.');\n  }\n\n  if (!ALLOWED_ORIGINS.has(origin)) {\n    throw new Error(`Origin '${origin}' is not in the allowlist.`);\n  }\n}\n"
+    },
+    {
+      "path": "src/middleware/input-sanitizer.ts",
+      "language": "typescript",
+      "contents": "import path from 'node:path';\n\n// ---------- Path sanitization ----------\n\nconst SANDBOX_ROOT = process.env.MCP_SANDBOX_ROOT ?? process.cwd();\n\nexport function sanitizePath(raw: string): string {\n  if (!raw || typeof raw !== 'string') {\n    throw new Error('Path must be a non-empty string');\n  }\n\n  // Reject null bytes\n  if (raw.includes('\\0')) {\n    throw new Error('Path must not contain null bytes');\n  }\n\n  const resolved = path.resolve(SANDBOX_ROOT, raw);\n\n  if (!resolved.startsWith(SANDBOX_ROOT)) {\n    throw new Error(\n      `Path traversal blocked: resolved path '${resolved}' escapes sandbox '${SANDBOX_ROOT}'`\n    );\n  }\n\n  return resolved;\n}\n\n// ---------- Shell-command sanitization ----------\n\nconst BLOCKED_PATTERNS: readonly RegExp[] = [\n  /\\|/,                   // pipes\n  /;/,                    // command chaining\n  /&&/,                   // logical AND chaining\n  /\\|\\|/,                 // logical OR chaining\n  /`/,                    // backtick subshell\n  /\\$\\(/,                 // $() subshell\n  />/,                    // output redirection\n  /</,                    // input redirection\n  /\\bsudo\\b/i,            // privilege escalation\n  /\\brm\\s+-rf?\\b/i,       // destructive rm\n  /\\bchmod\\b/i,           // permission changes\n  /\\bchown\\b/i,           // ownership changes\n  /\\bcurl\\b/i,            // network exfiltration\n  /\\bwget\\b/i,            // network exfiltration\n  /\\bnc\\b/i,              // netcat\n  /\\bdd\\b/i,              // raw disk ops\n  /\\.\\.\\/|\\.\\.\\\\/ ,       // relative path traversal in commands\n];\n\nconst ALLOWED_COMMANDS: ReadonlySet<string> = new Set(\n  (process.env.MCP_ALLOWED_COMMANDS ?? 'ls,cat,echo,pwd,date,whoami,head,tail,wc,grep,find')\n    .split(',')\n    .map((c) => c.trim())\n    .filter(Boolean)\n);\n\nexport function sanitizeCommand(raw: string): string {\n  if (!raw || typeof raw !== 'string') {\n    throw new Error('Command must be a non-empty string');\n  }\n\n  if (raw.includes('\\0')) {\n    throw new Error('Command must not contain null bytes');\n  }\n\n  for (const pattern of BLOCKED_PATTERNS) {\n    if (pattern.test(raw)) {\n      throw new Error(\n        `Command blocked by pattern ${pattern}: potential injection detected`\n      );\n    }\n  }\n\n  const base = raw.trim().split(/\\s+/)[0];\n\n  if (!ALLOWED_COMMANDS.has(base)) {\n    throw new Error(\n      `Command '${base}' is not in the allowlist [${[...ALLOWED_COMMANDS].join(', ')}]`\n    );\n  }\n\n  return raw;\n}\n"
+    },
+    {
+      "path": "src/middleware/index.ts",
+      "language": "typescript",
+      "contents": "export { verifyAuth, requireScope, type AuthContext } from './auth.js';\nexport { checkOrigin } from './origin-check.js';\nexport { sanitizePath, sanitizeCommand } from './input-sanitizer.js';\n"
+    },
+    {
+      "path": "src/server.ts",
+      "language": "typescript",
+      "contents": "import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';\nimport { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';\nimport { z } from 'zod';\nimport fs from 'node:fs/promises';\nimport { execFile } from 'node:child_process';\nimport { promisify } from 'node:util';\nimport {\n  verifyAuth,\n  requireScope,\n  checkOrigin,\n  sanitizePath,\n  sanitizeCommand,\n} from './middleware/index.js';\n\nconst execFileAsync = promisify(execFile);\n\nconst server = new McpServer({\n  name: 'hardened-file-shell-server',\n  version: '1.0.0',\n});\n\n// ── readFile ────────────────────────────────────────────────\nserver.tool(\n  'readFile',\n  'Read a file from the sandboxed directory',\n  {\n    path: z.string().min(1).describe('Relative path inside the sandbox'),\n    _token: z.string().optional().describe('Bearer JWT token'),\n    _origin: z.string().optional().describe('Origin header value'),\n  },\n  async ({ path: rawPath, _token, _origin }) => {\n    checkOrigin(_origin);\n    const auth = verifyAuth(_token);\n    requireScope(auth, 'file:read');\n\n    const safePath = sanitizePath(rawPath);\n    const content = await fs.readFile(safePath, 'utf-8');\n\n    return { content: [{ type: 'text' as const, text: content }] };\n  }\n);\n\n// ── writeFile ───────────────────────────────────────────────\nserver.tool(\n  'writeFile',\n  'Write a file inside the sandboxed directory',\n  {\n    path: z.string().min(1).describe('Relative path inside the sandbox'),\n    contents: z\n      .string()\n      .max(1_000_000, 'Contents must be <= 1 MB')\n      .describe('File contents to write'),\n    _token: z.string().optional().describe('Bearer JWT token'),\n    _origin: z.string().optional().describe('Origin header value'),\n  },\n  async ({ path: rawPath, contents, _token, _origin }) => {\n    checkOrigin(_origin);\n    const auth = verifyAuth(_token);\n    requireScope(auth, 'file:write');\n\n    const safePath = sanitizePath(rawPath);\n    await fs.writeFile(safePath, contents, 'utf-8');\n\n    return {\n      content: [{ type: 'text' as const, text: `Wrote ${contents.length} bytes to ${safePath}` }],\n    };\n  }\n);\n\n// ── execShell ───────────────────────────────────────────────\nserver.tool(\n  'execShell',\n  'Run an allow-listed command in the sandbox',\n  {\n    cmd: z.string().min(1).max(500).describe('Command to execute'),\n    _token: z.string().optional().describe('Bearer JWT token'),\n    _origin: z.string().optional().describe('Origin header value'),\n  },\n  async ({ cmd, _token, _origin }) => {\n    checkOrigin(_origin);\n    const auth = verifyAuth(_token);\n    requireScope(auth, 'shell:exec');\n\n    const safeCmd = sanitizeCommand(cmd);\n    const parts = safeCmd.trim().split(/\\s+/);\n    const bin = parts[0];\n    const args = parts.slice(1);\n\n    const { stdout, stderr } = await execFileAsync(bin, args, {\n      cwd: process.env.MCP_SANDBOX_ROOT ?? process.cwd(),\n      timeout: 10_000,\n      maxBuffer: 1_024 * 1_024,\n    });\n\n    const output = [stdout, stderr].filter(Boolean).join('\\n---stderr---\\n');\n\n    return { content: [{ type: 'text' as const, text: output || '(no output)' }] };\n  }\n);\n\n// ── Start ───────────────────────────────────────────────────\nasync function main(): Promise<void> {\n  const transport = new StdioServerTransport();\n  await server.connect(transport);\n}\n\nmain().catch((err) => {\n  console.error('Fatal:', err);\n  process.exit(1);\n});\n"
+    },
+    {
+      "path": "HARDENING-CHECKLIST.md",
+      "language": "markdown",
+      "contents": "# MCP Server Hardening Checklist\\n\\n## Authentication & Authorization\\n- [ ] Set `MCP_JWT_SECRET` to a cryptographically random value (>=256 bits)\\n- [ ] Issue JWTs with minimal `scopes` per client (file:read, file:write, shell:exec)\\n- [ ] Set short token TTLs (<=15 min) and implement refresh flow\\n- [ ] Rotate JWT secret on a schedule and after any suspected compromise\\n\\n## Network & Origin\\n- [ ] Set `MCP_ALLOWED_ORIGINS` to the exact set of permitted caller origins\\n- [ ] Run behind a reverse proxy that terminates TLS (never expose stdio transport raw)\\n- [ ] Bind to localhost only unless remote access is explicitly required\\n\\n## Input & Filesystem\\n- [ ] Set `MCP_SANDBOX_ROOT` to the narrowest directory the server needs\\n- [ ] Ensure the server process runs as a dedicated low-privilege OS user\\n- [ ] Mount the sandbox with `noexec` and `nosuid` flags where possible\\n- [ ] Set `MCP_ALLOWED_COMMANDS` to only the commands clients actually need\\n\\n## Runtime\\n- [ ] Enable structured logging for every tool invocation (caller sub, tool, params, result status)\\n- [ ] Set resource limits: `ulimit -v`, container memory cap, request-rate limiting\\n- [ ] Pin dependency versions and audit with `npm audit` in CI\\n- [ ] Run the server in a container or VM with no outbound network by default\\n"
+    }
+  ],
+  "scopeChanges": [
+    {
+      "tool": "readFile",
+      "from": "Any absolute or relative path on the host filesystem, no authentication",
+      "to": "Paths resolved within MCP_SANDBOX_ROOT only; requires valid JWT with file:read scope",
+      "reason": "Unrestricted file read allows exfiltration of /etc/shadow, SSH keys, environment files, and application secrets"
+    },
+    {
+      "tool": "writeFile",
+      "from": "Any path on the host filesystem, unlimited size, no authentication",
+      "to": "Paths within MCP_SANDBOX_ROOT only, 1 MB max payload, requires JWT with file:write scope",
+      "reason": "Unrestricted write enables planting of cron jobs, SSH authorized_keys, webshells, and overwriting system binaries"
+    },
+    {
+      "tool": "execShell",
+      "from": "Arbitrary shell command execution with no authentication or filtering",
+      "to": "Allow-listed commands only (ls, cat, echo, etc.), no pipes/redirects/chaining, requires JWT with shell:exec scope, 10 s timeout",
+      "reason": "Unrestricted shell exec is full RCE — an attacker can exfiltrate data, install backdoors, pivot laterally, or destroy the host"
+    }
+  ],
+  "checklist": [
+    "Set MCP_JWT_SECRET env var to a cryptographically random value (>= 256 bits) before starting the server",
+    "Issue JWTs with the minimum scopes each client needs (file:read, file:write, shell:exec) — never grant all three by default",
+    "Set MCP_SANDBOX_ROOT to the narrowest directory the server needs access to",
+    "Set MCP_ALLOWED_ORIGINS to the exact list of permitted caller origins (comma-separated)",
+    "Set MCP_ALLOWED_COMMANDS to only the shell commands clients actually require",
+    "Run the server process as a dedicated low-privilege OS user, never as root",
+    "Mount the sandbox directory with noexec and nosuid flags where the OS supports it",
+    "Set short JWT TTLs (<= 15 minutes) and implement token refresh",
+    "Enable structured audit logging for every tool invocation including caller identity",
+    "Pin all dependency versions and run npm audit in CI on every merge",
+    "Run the server in a container or VM with no outbound network access by default",
+    "Rate-limit tool calls per authenticated caller to prevent abuse",
+    "Review and rotate the JWT signing secret on a defined schedule"
+  ]
+}

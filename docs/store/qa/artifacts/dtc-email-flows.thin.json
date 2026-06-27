@@ -1,0 +1,85 @@
+{
+  "sequences": [
+    {
+      "name": "welcome",
+      "emails": [
+        {
+          "subject": "Welcome to X — here's what we're about",
+          "preview": "You just joined a brand that takes stuff seriously.",
+          "delayHours": 0,
+          "goal": "Introduce the brand, set expectations for email cadence, and drive a first site visit.",
+          "body": "Hey there,\n\nWelcome to X.\n\nWe make stuff — and we're particular about it. Every product we put out exists because we thought the options out there weren't good enough. That's the whole philosophy.\n\nOver the next few emails, we'll show you what we mean. You'll hear about how we build our products, what our customers actually think, and why people tend to stick around once they find us.\n\nFor now, take a look around the site if you haven't already. Everything we sell is up there with full details — no fine print, no gimmicks.\n\nTalk soon,\nThe X Team"
+        },
+        {
+          "subject": "Why we started X",
+          "preview": "The short version: we couldn't find stuff we actually liked.",
+          "delayHours": 24,
+          "goal": "Build brand affinity through origin story and values. Deepen emotional connection.",
+          "body": "We started X for a simple reason.\n\nWe were tired of settling. The stuff on the market was either overpriced and overhyped, or cheap and disposable. Neither felt right.\n\nSo we built what we wanted to buy. Products that work the way they should, last the way they should, and don't cost more than they should.\n\nThat's still the standard we hold ourselves to. Every product, every decision, every detail.\n\nIf that sounds like your kind of brand, you're in the right place.\n\n— The X Team"
+        },
+        {
+          "subject": "What our customers say (in their own words)",
+          "preview": "We'll let them do the talking.",
+          "delayHours": 72,
+          "goal": "Provide social proof and reduce purchase anxiety through customer validation.",
+          "body": "We could tell you why our stuff is worth it.\n\nBut honestly, it means more coming from the people who actually use it every day.\n\nHere's what we hear from customers:\n\n\"I wish I'd found X sooner. I've tried a lot of alternatives and nothing compares.\"\n\n\"The quality is immediately obvious. You can just tell this was made by people who care.\"\n\n\"I've recommended X to everyone I know. Not because anyone asked me to — because the stuff is genuinely that good.\"\n\nWe don't cherry-pick reviews. We don't edit them. What you see on our site is what people actually think.\n\nSee for yourself — check out our full collection and read the reviews on any product page.\n\n— The X Team"
+        },
+        {
+          "subject": "Still browsing? Here's a good place to start",
+          "preview": "Our most popular products, all in one place.",
+          "delayHours": 120,
+          "goal": "Drive first purchase by highlighting bestsellers and reducing decision paralysis.",
+          "body": "If you haven't pulled the trigger yet, we get it. There's a lot to look at.\n\nSo here's the shortcut: start with what everyone else starts with.\n\nOur bestsellers are bestsellers for a reason. They're the products that turned first-time buyers into repeat customers. The ones people come back and reorder. The ones with hundreds of reviews.\n\nHead to the site and check out our most popular stuff. That's the fastest way to see what X is all about.\n\nAnd if you have any questions — about products, sizing, shipping, whatever — just reply to this email. A real person will get back to you.\n\n— The X Team"
+        }
+      ]
+    },
+    {
+      "name": "abandoned_cart",
+      "emails": [
+        {
+          "subject": "You left something behind",
+          "preview": "Your cart's still here. Just wanted you to know.",
+          "delayHours": 1,
+          "goal": "Recover the sale with a low-pressure reminder while the purchase intent is still fresh.",
+          "body": "Hey,\n\nLooks like you added something to your cart but didn't finish checking out.\n\nNo pressure — we just wanted to make sure nothing went wrong on our end. Sometimes pages time out, payments glitch, life happens.\n\nYour cart is saved and ready whenever you are. Just click back in and pick up where you left off.\n\nIf you had a question about the product that stopped you, reply here. We're happy to help.\n\n— The X Team"
+        },
+        {
+          "subject": "Your cart is still waiting",
+          "preview": "Quick reminder before we move on.",
+          "delayHours": 24,
+          "goal": "Create gentle urgency and address common objections that prevent checkout completion.",
+          "body": "Just circling back.\n\nThe stuff you picked out is still in your cart, but we can't hold it forever. Popular products move fast, and we don't do oversized inventory runs.\n\nA few things that might help you decide:\n\n- We stand behind everything we sell. If it's not right, we'll make it right.\n- Shipping is straightforward — no hidden fees at checkout.\n- Real customer reviews are on every product page. Don't take our word for it.\n\nIf something specific held you back — price, fit, timing — just tell us. We'd rather help you make the right call than push you into the wrong one.\n\nFinish your order whenever you're ready.\n\n— The X Team"
+        },
+        {
+          "subject": "Last call on your cart",
+          "preview": "After this, we'll stop bugging you. Promise.",
+          "delayHours": 72,
+          "goal": "Final conversion attempt with direct tone and a clear closing of the loop.",
+          "body": "This is the last email we'll send about your cart. We don't believe in badgering people.\n\nHere's where things stand: the stuff you picked out is still available, and your cart is still saved. If you want it, it's yours.\n\nIf you've moved on, no hard feelings. Seriously. We'll still be here if you come back later.\n\nBut if there's something we can do — answer a question, help you pick the right option, anything — just reply. That's what we're here for.\n\nEither way, thanks for checking us out.\n\n— The X Team"
+        }
+      ]
+    }
+  ],
+  "subjectLineBank": [
+    "Welcome to X — here's what we're about",
+    "You left something behind",
+    "Why we started X",
+    "Your cart is still waiting",
+    "Last call on your cart",
+    "Still thinking it over?",
+    "X: built for people who are done settling",
+    "Real reviews from real customers",
+    "Here's what people say after buying from X",
+    "The stuff you were looking at is going fast",
+    "Your cart isn't going to wait forever",
+    "We made this for people like you",
+    "Not sure yet? We can help",
+    "One quick question about your order",
+    "What makes X different (short version)",
+    "The most popular stuff on our site right now",
+    "You've got good taste — finish what you started",
+    "No gimmicks, no hype — just good stuff",
+    "A better option exists (you already found it)",
+    "Here's why people come back to X"
+  ]
+}
