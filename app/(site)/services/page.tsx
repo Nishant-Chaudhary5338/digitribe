@@ -12,10 +12,9 @@ export const metadata: Metadata = {
   title: 'Services — what we build and grow',
   description:
     'Build, Grow, and AI & Automation — three bundled packages and productized services, including custom AI agents and MCP servers. Fixed scope, fixed price, no surprises. Starting from €1,500.',
-  alternates: { canonical: 'https://digitribe.world/dtc/services' },
+  alternates: { canonical: 'https://digitribe.world/services' },
   openGraph: {
     title: 'Digitribe Services — for DTC founders',
-    images: [{ url: '/og/dtc-services.png', width: 1200, height: 630 }],
   },
 }
 
@@ -100,7 +99,7 @@ export default function DTCServicesPage() {
       {/* CTA to audit */}
       <div className="flex justify-center py-4" style={{ background: 'var(--color-bg-card-alt)' }}>
         <Link
-          href="/dtc/audit"
+          href="/audit"
           className="btn-primary inline-flex items-center gap-2 px-7 py-4 text-sm font-bold"
           style={{
             background: 'var(--color-accent)',

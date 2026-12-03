@@ -248,7 +248,7 @@ export function StudioHero() {
           <motion.div variants={item} className="mb-20 flex flex-col gap-4 sm:flex-row">
             {/* Primary: pink + navy border + blue offset shadow */}
             <Link
-              href="/dtc/audit"
+              href="/audit"
               className="btn-primary inline-flex items-center gap-3 px-7 py-[18px] text-[15px] font-bold"
               style={{
                 background: 'var(--color-accent)',
@@ -271,7 +271,7 @@ export function StudioHero() {
 
             {/* Secondary: mono, curly braces, bordered */}
             <Link
-              href="/dtc/services"
+              href="/services"
               className="inline-flex items-center px-7 py-[16px] text-sm font-medium transition-colors duration-150"
               style={{
                 fontFamily: 'var(--font-mono)',

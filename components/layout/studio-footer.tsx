@@ -4,15 +4,15 @@ const NAV_COLS = [
   {
     heading: 'WORK',
     links: [
-      { label: 'Services', href: '/dtc/services' },
-      { label: 'About', href: '/dtc/about' },
-      { label: 'Free Audit', href: '/dtc/audit' },
+      { label: 'Services', href: '/services' },
+      { label: 'About', href: '/about' },
+      { label: 'Free Audit', href: '/audit' },
     ],
   },
   {
     heading: 'TRIBE',
     links: [
-      { label: 'Contact', href: '/dtc/contact' },
+      { label: 'Contact', href: '/contact' },
       { label: 'Workshop', href: '/workshop' },
       { label: 'Privacy', href: '/privacy' },
       { label: 'Terms', href: '/terms' },
@@ -80,13 +80,6 @@ export function StudioFooter() {
               // the assistant in the corner? we built it the way we&apos;d build yours — the AI
               SDK, real guardrails, real evals. ask it anything.
             </p>
-            <Link
-              href="/saas"
-              className="text-xs tracking-[0.1em] uppercase opacity-50 transition-opacity hover:opacity-80"
-              style={{ fontFamily: 'var(--font-mono)', color: 'var(--color-text-on-inverse)' }}
-            >
-              Switch view → SaaS
-            </Link>
           </div>
 
           {/* Nav columns */}

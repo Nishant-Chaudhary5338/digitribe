@@ -6,13 +6,12 @@ import { personSchema } from '@/lib/schema/person'
 import { founders } from '@/lib/data/founders'
 
 export const metadata: Metadata = {
-  title: 'About — the studio behind Digitribe',
+  title: 'About — the tribe behind Digitribe',
   description:
-    'Two senior practitioners — one engineer, one paid acquisition specialist — who got tired of watching agencies over-charge and under-deliver. We built a better model.',
-  alternates: { canonical: 'https://digitribe.world/saas/about' },
+    'Two senior operators — one engineer, one paid acquisition specialist — who got tired of watching agencies over-charge and under-deliver. We built a better model.',
+  alternates: { canonical: 'https://digitribe.world/about' },
   openGraph: {
-    title: 'About Digitribe — for SaaS founders',
-    images: [{ url: '/og/saas-about.png', width: 1200, height: 630 }],
+    title: 'About Digitribe — for DTC founders',
   },
 }
 
@@ -39,13 +38,13 @@ const notForUs = [
   "We don't bill hourly.",
 ]
 
-export default function SaaSAboutPage() {
+export default function DTCAboutPage() {
   const personSchemas = founders.map((f) => personSchema(f))
 
   return (
     <>
       <HeroPage
-        eyebrow="A small studio"
+        eyebrow="The tribe"
         headline="Two founders. One agency model that doesn't suck."
         sub="We started Digitribe because we kept watching agencies overcharge for under-delivery."
       />
@@ -91,11 +90,7 @@ export default function SaaSAboutPage() {
       <FoundersGrid variant="full" />
 
       {/* Not for everyone */}
-      <section
-        id="not-for-everyone"
-        className="py-24"
-        style={{ background: 'var(--color-bg-card-alt)' }}
-      >
+      <section className="py-24" style={{ background: 'var(--color-bg-card-alt)' }}>
         <div className="mx-auto max-w-3xl px-6">
           <h2
             className="mb-4 text-3xl font-bold"

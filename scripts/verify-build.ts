@@ -16,17 +16,17 @@ const checks: { name: string; fn: () => void }[] = [
     fn: () => {
       const required = [
         'app/layout.tsx',
-        'app/page.tsx',
-        'app/audit/page.tsx',
-        'app/contact/page.tsx',
-        'app/services/page.tsx',
+        'app/(site)/page.tsx',
+        'app/(site)/audit/page.tsx',
+        'app/(site)/contact/page.tsx',
+        'app/(site)/services/page.tsx',
         'lib/data/company.ts',
         'lib/data/founders.ts',
         'lib/data/services.ts',
         'components/sections/hero-home.tsx',
         'components/sections/audit-cal-embed.tsx',
         'components/forms/contact-form.tsx',
-        'app/contact/_actions.ts',
+        'app/(site)/contact/_actions.ts',
       ]
       for (const f of required) {
         if (!existsSync(f)) throw new Error(`Missing required file: ${f}`)

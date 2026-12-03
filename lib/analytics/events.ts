@@ -1,4 +1,5 @@
 import { trackGa4Event } from '@/lib/analytics/ga4-consent'
+import { track as trackVercelEvent } from '@vercel/analytics'
 
 export type Theme = 'studio' | 'garden' | 'neutral'
 
@@ -27,6 +28,7 @@ function track(event: string, props?: Record<string, string>) {
     window.plausible(event, props ? { props } : undefined)
   }
   trackGa4Event(event, props)
+  trackVercelEvent(event, props)
 }
 
 export const analytics = {

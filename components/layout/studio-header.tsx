@@ -6,9 +6,9 @@ import { Menu, X } from 'lucide-react'
 import { cn } from '@/lib/utils/cn'
 
 const NAV = [
-  { label: '// services', href: '/dtc/services' },
-  { label: '// about', href: '/dtc/about' },
-  { label: '// contact', href: '/dtc/contact' },
+  { label: '// services', href: '/services' },
+  { label: '// about', href: '/about' },
+  { label: '// contact', href: '/contact' },
   { label: '// notes', href: '/workshop' },
 ] as const
 
@@ -29,7 +29,7 @@ export function StudioHeader() {
           <div className="flex items-center justify-between h-16 lg:h-[72px]">
             {/* Logo */}
             <Link
-              href="/dtc"
+              href="/"
               className="flex items-baseline gap-0 shrink-0"
               style={{
                 fontFamily: 'var(--font-display)',
@@ -72,7 +72,7 @@ export function StudioHeader() {
 
               {/* CTA: navy bg, yellow offset shadow */}
               <Link
-                href="/dtc/audit"
+                href="/audit"
                 className="relative inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold transition-all duration-150"
                 style={{
                   background: 'var(--color-text-primary)',
@@ -151,7 +151,7 @@ export function StudioHeader() {
           </nav>
           <div className="mt-auto">
             <Link
-              href="/dtc/audit"
+              href="/audit"
               onClick={() => setMobileOpen(false)}
               className="inline-flex items-center gap-2 px-6 py-4 text-sm font-semibold w-full justify-center"
               style={{

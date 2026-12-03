@@ -5,7 +5,7 @@ import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Loader2, CheckCircle2 } from 'lucide-react'
 import { contactSchema, type ContactInput } from '@/lib/validation/contact-schema'
-import { submitContact } from '@/app/(neutral)/contact/_actions'
+import { submitContact } from '@/app/(site)/contact/_actions'
 
 // ---------------------------------------------------------------------------
 // Label map helpers

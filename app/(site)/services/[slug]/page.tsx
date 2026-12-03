@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${service.name}`,
     description: service.oneLiner,
-    alternates: { canonical: `https://digitribe.world/saas/services/${service.slug}` },
+    alternates: { canonical: `https://digitribe.world/services/${service.slug}` },
     openGraph: {
       title: `${service.name} — ${SITE_NAME}`,
       description: service.oneLiner,
@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-export default async function SaaSServiceDetailPage({ params }: Props) {
+export default async function DTCServiceDetailPage({ params }: Props) {
   const { slug } = await params
   const service = getServiceBySlug(slug)
   if (!service) notFound()
@@ -39,8 +39,8 @@ export default async function SaaSServiceDetailPage({ params }: Props) {
     .slice(0, 3)
 
   const breadcrumbItems = [
-    { label: 'Services', href: '/saas/services' },
-    { label: service.name, href: `/saas/services/${service.slug}` },
+    { label: 'Services', href: '/services' },
+    { label: service.name, href: `/services/${service.slug}` },
   ]
 
   const priceDisplay = service.ceilingPriceEur
@@ -92,8 +92,7 @@ export default async function SaaSServiceDetailPage({ params }: Props) {
                 className="p-8"
                 style={{
                   background: 'var(--color-bg-card)',
-                  backdropFilter: 'blur(2px)',
-                  borderRadius: 'var(--radius-theme-lg, 24px)',
+                  borderRadius: 'var(--radius-theme-lg, 12px)',
                   boxShadow: 'var(--shadow-card)',
                   border: '1px solid var(--color-border)',
                 }}
@@ -114,12 +113,12 @@ export default async function SaaSServiceDetailPage({ params }: Props) {
                   </p>
                 </div>
                 <Link
-                  href={`/saas/audit?service=${service.slug}`}
+                  href={`/audit?service=${service.slug}`}
                   className="btn-primary block w-full px-6 py-3 text-center text-sm font-semibold"
                   style={{
                     background: 'var(--color-accent)',
-                    color: '#F8F1DC',
-                    fontFamily: 'var(--font-body)',
+                    color: 'var(--color-text-primary)',
+                    fontFamily: 'var(--font-display)',
                     textDecoration: 'none',
                   }}
                 >
@@ -145,16 +144,14 @@ export default async function SaaSServiceDetailPage({ params }: Props) {
               {related.map((r) => (
                 <Link
                   key={r.slug}
-                  href={`/saas/services/${r.slug}`}
-                  className="group flex flex-col p-6"
+                  href={`/services/${r.slug}`}
+                  className="group flex flex-col p-6 transition-shadow hover:shadow-md"
                   style={{
                     background: 'var(--color-bg-card)',
-                    backdropFilter: 'blur(2px)',
-                    borderRadius: 'var(--radius-theme-lg, 24px)',
+                    borderRadius: 'var(--radius-theme-lg, 12px)',
                     boxShadow: 'var(--shadow-card)',
                     border: '1px solid var(--color-border)',
                     textDecoration: 'none',
-                    transition: 'transform 250ms ease, box-shadow 250ms ease',
                   }}
                 >
                   <p className="text-xs font-medium uppercase tracking-widest mb-2" style={{ color: 'var(--color-accent)' }}>

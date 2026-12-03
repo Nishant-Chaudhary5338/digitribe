@@ -11,6 +11,7 @@ import './globals.css'
 import { PlausibleScript } from '@/components/analytics/plausible'
 import { Ga4Script } from '@/components/analytics/ga4-script'
 import { Ga4Client } from '@/components/analytics/ga4-client'
+import { Analytics } from '@vercel/analytics/next'
 import { CookieBanner } from '@/components/consent/cookie-banner'
 import { organizationSchema } from '@/lib/schema/organization'
 import { SITE_URL } from '@/lib/utils/constants'
@@ -97,6 +98,7 @@ export default function RootLayout({
         <Ga4Script />
         <PlausibleScript />
         <Ga4Client />
+        <Analytics />
         {children}
         <CookieBanner />
         <ChatWidget />

@@ -8,12 +8,11 @@ const outDir = process.argv[3] ?? '/tmp/digitribe-shots'
 mkdirSync(outDir, { recursive: true })
 
 const routes = [
-  ['splash', '/'],
-  ['dtc-home', '/dtc'],
-  ['saas-home', '/saas'],
+  ['home', '/'],
   ['services', '/services'],
-  ['dtc-services', '/dtc/services'],
-  ['about', '/dtc/about'],
+  ['audit', '/audit'],
+  ['about', '/about'],
+  ['contact', '/contact'],
 ]
 
 const viewports = [

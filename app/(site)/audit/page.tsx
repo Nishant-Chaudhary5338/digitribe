@@ -14,10 +14,9 @@ export const metadata: Metadata = {
   title: 'Free 15-min audit — for DTC founders',
   description:
     "We audit your site, ads, and funnel — then tell you exactly what we'd change. Built for DTC brands $5M–$20M ARR.",
-  alternates: { canonical: 'https://digitribe.world/dtc/audit' },
+  alternates: { canonical: 'https://digitribe.world/audit' },
   openGraph: {
     title: 'Free 15-min audit — for DTC founders',
-    images: [{ url: '/og/dtc-audit.png', width: 1200, height: 630 }],
   },
 }
 
