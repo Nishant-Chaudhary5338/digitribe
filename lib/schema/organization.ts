@@ -9,15 +9,11 @@ export function organizationSchema(): WithContext<Organization> {
     url: company.url,
     logo: `${company.url}/brand/logo.svg`,
     description:
-      'A senior 2-person digital agency — frontend engineering, AI agents, and paid acquisition under one roof — building and growing DTC and SaaS brands in the EU and US.',
+      'A design, build and growth studio for brands that sell online: websites, Shopify stores, paid ads, SEO and AI agents, run by one senior team.',
     email: company.email,
     foundingDate: String(company.foundedYear),
-    areaServed: ['EU', 'US', 'UK'],
-    founder: [
-      { '@type': 'Person', name: 'Nishant Chaudhary' },
-      { '@type': 'Person', name: 'Manu' },
-    ],
-    sameAs: [company.social.linkedin, company.social.twitter],
+    areaServed: ['EU', 'GB', 'US', 'IN'],
+    founder: [{ '@type': 'Person', name: 'Nishant Chaudhary' }],
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'Sales',

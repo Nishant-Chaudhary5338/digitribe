@@ -13,11 +13,11 @@ export function serviceSchema(service: Service): WithContext<SchemaService> {
       name: 'Digitribe',
       url: company.url,
     },
-    areaServed: ['EU', 'US'],
+    areaServed: ['EU', 'GB', 'US', 'IN'],
     offers: {
       '@type': 'Offer',
-      price: String(service.startingPriceEur),
-      priceCurrency: 'EUR',
+      price: String(service.startingPriceUsd),
+      priceCurrency: 'USD',
       availability: 'https://schema.org/InStock',
     },
   }
