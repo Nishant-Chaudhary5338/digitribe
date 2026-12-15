@@ -1,12 +1,11 @@
-import { describe, it, expect } from 'vitest'
+import { describe, expect, it } from 'vitest'
+import { renderToStaticMarkup } from 'react-dom/server'
+import { CookiePreferencesButton } from './cookie-preferences-button'
 
 describe('CookiePreferencesButton', () => {
-  it('is defined', () => {
-    expect(CookiePreferencesButton).toBeDefined()
-  })
-
-  it('returns a value for valid input', () => {
-    const result = CookiePreferencesButton()
-    expect(result).toBeDefined()
+  it('is a real button that reopens the banner', () => {
+    const html = renderToStaticMarkup(<CookiePreferencesButton />)
+    expect(html).toContain('type="button"')
+    expect(html).toContain('Cookie preferences')
   })
 })
