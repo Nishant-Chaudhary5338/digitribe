@@ -8,14 +8,15 @@ import { cn } from '@/lib/utils/cn'
  * steps through them (and the particles change current with each). One shade scrolls normally.
  */
 const SHADES: Record<string, string[]> = {
-  build: ['#1f6f86', '#1d5a96', '#253f86'],
-  grow: ['#173a63'],
-  ai: ['#0b2038'],
+  // all from Aqua Splash (#85ced1): the same hue, stepping deeper so white type stays readable
+  build: ['#3a9ea3', '#2a8287', '#1b676b'],
+  grow: ['#145559'],
+  ai: ['#0c3436'],
 }
 
 /** One full-screen stage of the Dive, set in the hero's type. */
 export function DiveStage({ s }: { s: StageData }) {
-  const shades = SHADES[s.key] ?? ['#173a63']
+  const shades = SHADES[s.key] ?? ['#145559']
   const pinned = shades.length > 1
   return (
     <section
@@ -39,10 +40,10 @@ export function DiveStage({ s }: { s: StageData }) {
               <span className="block font-normal">{s.light}</span>
               <span className="block font-extrabold">
                 {s.bold.replace(/\.$/, '')}
-                <span className="text-aqua">.</span>
+                <span className="text-[#ff7a59]">.</span>
               </span>
             </h2>
-            <p className="mt-8 max-w-[46ch] text-lg text-white/90">{s.body}</p>
+            <p className="mt-8 max-w-[46ch] text-lg font-medium text-white">{s.body}</p>
             {s.link ? (
               <Link
                 href={s.link.href}
