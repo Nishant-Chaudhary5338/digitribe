@@ -14,7 +14,23 @@ function trackProgress(track: HTMLElement) {
   return clamp(-r.top / Math.max(1, r.height - innerHeight))
 }
 
+/** A soft round glow, so points render as light rather than hard squares. */
+function glowTexture(T: SceneCtx['T']) {
+  const c = document.createElement('canvas')
+  c.width = c.height = 64
+  const x = c.getContext('2d')!
+  const g = x.createRadialGradient(32, 32, 0, 32, 32, 32)
+  g.addColorStop(0, 'rgba(255,255,255,1)')
+  g.addColorStop(0.25, 'rgba(255,255,255,0.85)')
+  g.addColorStop(0.6, 'rgba(255,255,255,0.18)')
+  g.addColorStop(1, 'rgba(255,255,255,0)')
+  x.fillStyle = g
+  x.fillRect(0, 0, 64, 64)
+  return new T.CanvasTexture(c)
+}
+
 function build({ T, scene, camera, el, small }: SceneCtx) {
+  const glow = glowTexture(T)
   const track = (el.closest('[data-dive-track]') as HTMLElement) ?? el
   const dark = () => document.documentElement.getAttribute('data-mode') === 'dark'
 
@@ -47,7 +63,7 @@ function build({ T, scene, camera, el, small }: SceneCtx) {
   scene.add(blob)
 
   // Plankton: each particle has a drifting home, a position and a velocity
-  const N = small ? 1800 : 4200
+  const N = small ? 1100 : 2400
   const home = new Float32Array(N * 3)
   const pos = new Float32Array(N * 3)
   const vel = new Float32Array(N * 3)
@@ -63,31 +79,58 @@ function build({ T, scene, camera, el, small }: SceneCtx) {
   const pGeo = new T.BufferGeometry()
   pGeo.setAttribute('position', new T.BufferAttribute(pos, 3))
   const pMat = new T.PointsMaterial({
-    color: 0x2a8d92,
-    size: small ? 0.05 : 0.04,
+    color: 0xd6f4f5,
+    map: glow,
+    size: small ? 0.07 : 0.055,
     transparent: true,
     opacity: 0,
     depthWrite: false,
+    blending: T.AdditiveBlending,
   })
   scene.add(new T.Points(pGeo, pMat))
 
   // Constellation for the AI stage
   const nodes: InstanceType<typeof T.Vector3>[] = []
-  for (let i = 0; i < 42; i++)
+  for (let i = 0; i < 48; i++)
     nodes.push(
-      new T.Vector3((Math.random() - 0.5) * 7, (Math.random() - 0.5) * 4, (Math.random() - 0.5) * 3)
+      new T.Vector3((Math.random() - 0.5) * 7.5, (Math.random() - 0.5) * 4.4, (Math.random() - 0.5) * 3)
     )
   const lp: number[] = []
   nodes.forEach((a, i) =>
-    nodes.forEach((b, j) => j > i && a.distanceTo(b) < 1.5 && lp.push(a.x, a.y, a.z, b.x, b.y, b.z))
+    nodes.forEach((b, j) => j > i && a.distanceTo(b) < 1.6 && lp.push(a.x, a.y, a.z, b.x, b.y, b.z))
   )
   const lGeo = new T.BufferGeometry()
   lGeo.setAttribute('position', new T.Float32BufferAttribute(lp, 3))
-  const lMat = new T.LineBasicMaterial({ color: 0x85ced1, transparent: true, opacity: 0 })
-  const nMat = new T.PointsMaterial({ color: 0xe6fbfb, size: 0.12, transparent: true, opacity: 0 })
+  const lMat = new T.LineBasicMaterial({
+    color: 0xb4f1f3,
+    transparent: true,
+    opacity: 0,
+    blending: T.AdditiveBlending,
+  })
+  const nMat = new T.PointsMaterial({
+    color: 0xffffff,
+    map: glow,
+    size: 0.22,
+    transparent: true,
+    opacity: 0,
+    depthWrite: false,
+    blending: T.AdditiveBlending,
+  })
+  // wide soft halo under each star
+  const haloMat = new T.PointsMaterial({
+    color: 0x85ced1,
+    map: glow,
+    size: 0.9,
+    transparent: true,
+    opacity: 0,
+    depthWrite: false,
+    blending: T.AdditiveBlending,
+  })
   const net = new T.Group()
   net.add(new T.LineSegments(lGeo, lMat))
-  net.add(new T.Points(new T.BufferGeometry().setFromPoints(nodes), nMat))
+  const nGeo = new T.BufferGeometry().setFromPoints(nodes)
+  net.add(new T.Points(nGeo, haloMat))
+  net.add(new T.Points(nGeo, nMat))
   scene.add(net)
 
   // Pointer in world space on the z=0 plane, for hover push and click scatter
@@ -147,28 +190,28 @@ function build({ T, scene, camera, el, small }: SceneCtx) {
       uT.value = t
       uAmp.value = 0.28 + burst * 0.35
       burst *= 0.94
-      uO.value = 1 - band(0.12, 0.3, p)
+      uO.value = 1 - band(0.1, 0.26, p)
       uD.value.set(deepMode ? '#0b3a3c' : '#3fa9ae')
       const wide = innerWidth > 900
       blob.position.set(
-        (wide ? 2.4 : 0) + pointer.sx * 0.3,
+        (wide ? 3.3 : 0) + pointer.sx * 0.3,
         (wide ? 0 : -2.6) - p * 7 + pointer.sy * 0.2,
         0
       )
-      blob.scale.setScalar(wide ? 1 : 0.75)
+      blob.scale.setScalar(wide ? 0.85 : 0.7)
       blob.rotation.set(t * 0.08 + pointer.sy * 0.3, t * 0.12 + pointer.sx * 0.4, 0)
       blob.visible = uO.value > 0.01
 
       // plankton
-      pMat.opacity = band(0.1, 0.28, p) * 0.9
-      pMat.color.set(p < 0.32 && !deepMode ? 0x2a8d92 : 0xbfeff0)
-      const rise = band(0.82, 1, p)
+      pMat.opacity = band(0.12, 0.3, p) * (1 - band(0.52, 0.64, p)) * 0.85
+      const drift = 0.006 - band(0.3, 0.45, p) * 0.022
       const hover = toWorld(((pointer.x + 1) / 2) * innerWidth, ((1 - pointer.y) / 2) * innerHeight)
       if (hover && pMat.opacity > 0.05) push(hover, 1.1, 0.012)
       for (let i = 0; i < N; i++) {
         const k = i * 3
-        let hy = home[k + 1]! + (0.002 + rise * 0.05) * speed[i]!
+        let hy = home[k + 1]! + drift * speed[i]!
         if (hy > 5) hy = -5
+        if (hy < -5) hy = 5
         home[k + 1] = hy
         home[k] = home[k]! + Math.sin(t * 0.3 + i) * 0.0015
         for (let a = 0; a < 3; a++) {
@@ -180,9 +223,11 @@ function build({ T, scene, camera, el, small }: SceneCtx) {
       pGeo.attributes.position!.needsUpdate = true
 
       // constellation in the deep
-      const on = band(0.55, 0.7, p)
-      lMat.opacity = on * 0.35
+      const on = band(0.6, 0.74, p)
+      lMat.opacity = on * 0.75
       nMat.opacity = on
+      nMat.size = 0.22 + Math.sin(t * 2.1) * 0.03
+      haloMat.opacity = on * (0.32 + Math.sin(t * 1.3) * 0.08)
       net.rotation.y = t * 0.07 + pointer.sx * 0.3
       net.position.x = wide ? 2 : 0
       net.visible = on > 0.01
