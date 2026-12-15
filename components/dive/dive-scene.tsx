@@ -1,17 +1,8 @@
 'use client'
 
-import { useThreeScene, pointer, type SceneCtx } from '@/components/scene/use-three-scene'
-
-const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v))
-const band = (a: number, b: number, v: number) => {
-  const t = clamp((v - a) / (b - a))
-  return t * t * (3 - 2 * t)
-}
-
-function trackProgress(track: HTMLElement) {
-  const r = track.getBoundingClientRect()
-  return clamp(-r.top / Math.max(1, r.height - innerHeight))
-}
+import { useThreeScene, type SceneCtx } from '@/components/scene/use-three-scene'
+import { activeStage, phaseWeights } from './dive-phase'
+import { FLOWS } from './particle-flows'
 
 /** A soft round glow, so points render as light rather than hard squares. */
 function glowTexture(T: SceneCtx['T']) {
@@ -39,6 +30,8 @@ function build({ T, scene, camera, el, small }: SceneCtx) {
   const pos = new Float32Array(N * 3)
   const vel = new Float32Array(N * 3)
   const speed = new Float32Array(N)
+  const drift = new Float32Array(N * 2)
+  const stages = [...track.querySelectorAll<HTMLElement>('[data-stage]')]
   for (let i = 0; i < N; i++) {
     const x = (Math.random() - 0.5) * 16
     const y = (Math.random() - 0.5) * 10
@@ -50,9 +43,9 @@ function build({ T, scene, camera, el, small }: SceneCtx) {
   const pGeo = new T.BufferGeometry()
   pGeo.setAttribute('position', new T.BufferAttribute(pos, 3))
   const pMat = new T.PointsMaterial({
-    color: 0xd6f4f5,
+    color: 0xe6fbff,
     map: glow,
-    size: small ? 0.07 : 0.055,
+    size: small ? 0.1 : 0.085,
     transparent: true,
     opacity: 0,
     depthWrite: false,
@@ -153,36 +146,57 @@ function build({ T, scene, camera, el, small }: SceneCtx) {
 
   return {
     update(t: number) {
-      const p = trackProgress(track)
       const wide = innerWidth > 900
 
-      // plankton
-      pMat.opacity = band(0.12, 0.3, p) * (1 - band(0.52, 0.64, p)) * 0.85
-      const drift = 0.006 - band(0.3, 0.45, p) * 0.022
-      const hover = toWorld(((pointer.x + 1) / 2) * innerWidth, ((1 - pointer.y) / 2) * innerHeight)
-      if (hover && pMat.opacity > 0.05) push(hover, 1.1, 0.012)
+      // plankton: follow the current of the stage in view, easing into each new one
+      const vh = innerHeight
+      const { index, sp } = activeStage(stages)
+      const key = stages[Math.max(0, index)]?.dataset.stage ?? 'build'
+      const flows = FLOWS[key] ?? FLOWS.build!
+      const w = flows.length === 3 ? phaseWeights(sp) : [1, 0, 0]
+      const first = stages[0]?.getBoundingClientRect().top ?? vh
+      const enter = Math.min(1, Math.max(0, (vh - first) / vh))
+      const ai = key === 'ai' && index >= 0
+      const aiTop = ai ? stages[index]!.getBoundingClientRect().top : vh
+      const on = ai ? Math.min(1, Math.max(0, (vh * 0.75 - aiTop) / (vh * 0.5))) : 0
+      pMat.opacity = enter * (1 - on * 0.55)
       for (let i = 0; i < N; i++) {
         const k = i * 3
-        let hy = home[k + 1]! + drift * speed[i]!
-        if (hy > 5) hy = -5
-        if (hy < -5) hy = 5
+        const x = home[k]!,
+          y = home[k + 1]!
+        let tx = 0,
+          ty = 0
+        for (let f = 0; f < flows.length; f++) {
+          if (w[f]! < 0.001) continue
+          const [vx, vy] = flows[f]!(x, y, t + i * 0.01)
+          tx += vx * w[f]!
+          ty += vy * w[f]!
+        }
+        const d = i * 2
+        drift[d] = drift[d]! + (tx * speed[i]! - drift[d]!) * 0.04
+        drift[d + 1] = drift[d + 1]! + (ty * speed[i]! - drift[d + 1]!) * 0.04
+        let hx = x + drift[d]!,
+          hy = y + drift[d + 1]!
+        if (hx > 8.5) hx = -8.5
+        if (hx < -8.5) hx = 8.5
+        if (hy > 5.5) hy = -5.5
+        if (hy < -5.5) hy = 5.5
+        home[k] = hx
         home[k + 1] = hy
-        home[k] = home[k]! + Math.sin(t * 0.3 + i) * 0.0015
         for (let a = 0; a < 3; a++) {
           const v = vel[k + a]! * 0.9
           vel[k + a] = v
-          pos[k + a] = pos[k + a]! + v + (home[k + a]! - pos[k + a]!) * 0.02
+          pos[k + a] = pos[k + a]! + v + (home[k + a]! - pos[k + a]!) * 0.05
         }
       }
       pGeo.attributes.position!.needsUpdate = true
 
-      // constellation in the deep
-      const on = band(0.6, 0.74, p)
+      // constellation forms in the AI stage
       lMat.opacity = on * 0.75
       nMat.opacity = on
       nMat.size = 0.22 + Math.sin(t * 2.1) * 0.03
       haloMat.opacity = on * (0.32 + Math.sin(t * 1.3) * 0.08)
-      net.rotation.y = t * 0.07 + pointer.sx * 0.3
+      net.rotation.y = t * 0.07
       net.position.x = wide ? 2 : 0
       net.visible = on > 0.01
 

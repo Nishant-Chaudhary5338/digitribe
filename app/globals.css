@@ -222,20 +222,6 @@ body {
     linear-gradient(180deg, #2f6f72, #0c3436 85%, #237a7e);
 }
 
-/* Dive stage glows: three soft lights that drift and cross-fade as the stage scrolls.
-   --sp (0 to 1) and the weights --w1..--w3 come from DiveColor; edges fade into the water. */
-.stage-glow {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  mix-blend-mode: screen;
-  background:
-    radial-gradient(62% 68% at calc(12% + var(--sp, 0) * 30%) calc(28% + var(--sp, 0) * 18%), color-mix(in oklab, var(--g1) var(--w1, 0%), transparent), transparent 72%),
-    radial-gradient(56% 64% at calc(88% - var(--sp, 0) * 26%) calc(62% - var(--sp, 0) * 20%), color-mix(in oklab, var(--g2) var(--w2, 0%), transparent), transparent 72%),
-    radial-gradient(66% 64% at calc(38% + var(--sp, 0) * 34%) calc(92% - var(--sp, 0) * 30%), color-mix(in oklab, var(--g3) var(--w3, 0%), transparent), transparent 72%);
-  mask-image: linear-gradient(180deg, transparent, #000 18%, #000 82%, transparent);
-}
-
 /* Bindu mark: coral, the opposite of the water, so it stands out without being aqua */
 .bindu-mark { stroke: var(--brand-mark, currentColor); }
 .bindu-dot { fill: var(--brand-mark, currentColor); }
