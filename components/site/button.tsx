@@ -1,0 +1,57 @@
+import Link from 'next/link'
+import { cn } from '@/lib/utils/cn'
+
+type Variant = 'aqua' | 'ink' | 'line'
+
+const BASE = 'group inline-flex items-stretch gap-[3px] text-sm font-semibold'
+const FACE: Record<Exclude<Variant, 'line'>, string> = {
+  aqua: 'bg-aqua text-night group-hover:bg-[#a6dfe1]',
+  ink: 'bg-ink text-bg group-hover:bg-deep group-hover:text-white',
+}
+
+export interface ButtonProps {
+  href: string
+  children: React.ReactNode
+  variant?: Variant
+  className?: string
+  external?: boolean
+}
+
+/** The site's one button: a label block plus an arrow block that swaps on hover. */
+export function Button({ href, children, variant = 'aqua', className, external }: ButtonProps) {
+  const ext = external ? { target: '_blank', rel: 'noopener noreferrer' } : {}
+  if (variant === 'line') {
+    return (
+      <Link
+        href={href}
+        {...ext}
+        className={cn(
+          'text-ink inline-flex items-center gap-1.5 border-b-[1.5px] border-current pb-0.5 text-sm font-semibold transition-[gap] hover:gap-2.5',
+          className
+        )}
+      >
+        {children}
+        <span aria-hidden="true">→</span>
+      </Link>
+    )
+  }
+  const face = FACE[variant]
+  return (
+    <Link href={href} {...ext} className={cn(BASE, className)}>
+      <span className={cn('rounded-md px-4 py-3 transition-colors duration-200', face)}>
+        {children}
+      </span>
+      <span
+        aria-hidden="true"
+        className={cn('relative grid w-11 place-items-center overflow-hidden rounded-md', face)}
+      >
+        <span className="transition-transform duration-300 ease-out group-hover:translate-x-5 group-hover:-translate-y-5">
+          ↗
+        </span>
+        <span className="absolute -translate-x-5 translate-y-5 transition-transform duration-300 ease-out group-hover:translate-x-0 group-hover:translate-y-0">
+          ↗
+        </span>
+      </span>
+    </Link>
+  )
+}
