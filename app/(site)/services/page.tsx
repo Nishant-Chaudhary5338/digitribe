@@ -1,120 +1,53 @@
 import type { Metadata } from 'next'
 import { generatePageMetadata } from '@/lib/seo/metadata'
-import Link from 'next/link'
-import { HeroPage } from '@/components/sections/hero-page'
-import { PricingTable } from '@/components/sections/pricing-table'
-import { AIPracticeBoard } from '@/components/sections/ai-practice-board'
-import { PackagesGrid } from '@/components/sections/packages-grid'
-import { FinalCTA } from '@/components/sections/final-cta'
-import { serviceSchema } from '@/lib/schema/service'
+import { Faq, FinalCall } from '@/components/home/faq-and-cta'
+import { OverviewHero } from '@/components/services/overview-hero'
+import { LaneSection, toRow, type LaneRow } from '@/components/services/lane-rows'
+import { PackagesSection } from '@/components/services/packages-section'
+import { PricingSection } from '@/components/services/pricing-section'
+import { AI_ONLY_SERVICES, SERVICES_FAQS, laneOf, type Lane } from '@/lib/content/services'
 import { services } from '@/lib/data/services'
+import { faqPageSchema } from '@/lib/schema/faq-page'
+import { breadcrumbSchema } from '@/lib/schema/breadcrumb'
 
 export const metadata: Metadata = generatePageMetadata({
-  title: 'Services — what we build and grow',
+  title: 'Services: build, grow and AI',
   description:
-    'Shopify and web builds, paid ads, SEO and AI agents for DTC brands. Fixed scope, fixed price, 50/50 milestones. Builds from $2,000.',
+    'Websites, Shopify stores, ads, SEO and AI agents for brands that sell online. Fixed scope, fixed price, two milestones. From $1,700.',
   path: '/services',
 })
 
-const pricingPrinciples = [
-  {
-    title: 'No hourly billing.',
-    body: "Every engagement has a fixed price agreed before we start. You know exactly what you're paying. We know exactly what we're building.",
-  },
-  {
-    title: '50/50 milestone payments.',
-    body: '50% to start, 50% on delivery. No net-30 invoices chasing. No full payment upfront. Milestones align incentives on both sides.',
-  },
-  {
-    title: 'Out-of-scope is honest, not punitive.',
-    body: "If something outside original scope comes up, we tell you what it costs and you decide. We don't bill surprise hours or hold launches hostage.",
-  },
-]
+function rowsFor(lane: Lane): LaneRow[] {
+  const rows = services.filter((s) => laneOf(s) === lane).map(toRow)
+  if (lane !== 'ai') return rows
+  return [
+    ...rows,
+    ...AI_ONLY_SERVICES.map((a) => ({
+      name: a.name,
+      oneLiner: a.oneLiner,
+      price: 'Price on request',
+    })),
+  ]
+}
 
-export default function DTCServicesPage() {
-  const serviceSchemas = services.map((s) => serviceSchema(s))
-
+export default function ServicesPage() {
+  const schema = [
+    faqPageSchema(SERVICES_FAQS),
+    breadcrumbSchema([{ label: 'Services', href: '/services' }]),
+  ]
   return (
     <>
-      <HeroPage
-        eyebrow="What we do"
-        headline="Build, grow, automate. Three packages. One outcome: growth you can measure."
-        sub="Productized engagements with fixed scope and transparent pricing."
-      />
-
-      <section id="build">
-        <PricingTable category="build" theme="sand" />
-      </section>
-
-      <section id="grow">
-        <PricingTable category="grow" theme="ink" />
-      </section>
-
-      <section id="automate">
-        <AIPracticeBoard theme="sand" />
-      </section>
-
-      <section id="packages">
-        <PackagesGrid />
-      </section>
-
-      {/* Pricing principles */}
-      <section className="py-24" style={{ background: 'var(--color-bg-card-alt)' }}>
-        <div className="mx-auto max-w-5xl px-6">
-          <h2
-            className="mb-12 text-center text-3xl font-bold"
-            style={{ fontFamily: 'var(--font-display)', color: 'var(--color-text-primary)' }}
-          >
-            How we price things.
-          </h2>
-          <div className="grid gap-8 sm:grid-cols-3">
-            {pricingPrinciples.map((p) => (
-              <div
-                key={p.title}
-                className="p-8"
-                style={{
-                  background: 'var(--color-bg-card)',
-                  borderRadius: 'var(--radius-theme-lg, 12px)',
-                  boxShadow: 'var(--shadow-card)',
-                  border: '1px solid var(--color-border)',
-                }}
-              >
-                <h3
-                  className="mb-3 text-lg font-bold"
-                  style={{ fontFamily: 'var(--font-display)', color: 'var(--color-text-primary)' }}
-                >
-                  {p.title}
-                </h3>
-                <p className="text-sm leading-relaxed" style={{ color: 'var(--color-text-muted)' }}>
-                  {p.body}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA to audit */}
-      <div className="flex justify-center py-4" style={{ background: 'var(--color-bg-card-alt)' }}>
-        <Link
-          href="/audit"
-          className="btn-primary inline-flex items-center gap-2 px-7 py-4 text-sm font-bold"
-          style={{
-            background: 'var(--color-accent)',
-            color: 'var(--color-text-primary)',
-            fontFamily: 'var(--font-display)',
-            textDecoration: 'none',
-          }}
-        >
-          Book the free audit →
-        </Link>
-      </div>
-
-      <FinalCTA />
-
+      <OverviewHero />
+      <LaneSection lane="build" rows={rowsFor('build')} depth={0} />
+      <LaneSection lane="grow" rows={rowsFor('grow')} depth={2} />
+      <LaneSection lane="ai" rows={rowsFor('ai')} depth={4} />
+      <PackagesSection />
+      <PricingSection />
+      <Faq items={SERVICES_FAQS} depth={0} />
+      <FinalCall />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchemas) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
     </>
   )
