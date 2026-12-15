@@ -15,23 +15,22 @@ export function GET(): Response {
   const body = [
     '# Digitribe',
     '',
-    '> A senior two-person agency building conversion-focused websites, AI agents, and the',
-    '> paid traffic to fill them — for DTC and SaaS founders in the EU and US. We also run a',
-    '> store of instant, pay-once AI tools you run on your own API key (BYOK): you buy a tool',
-    '> once, run it on your key, and get a graded, downloadable artifact. No subscriptions.',
+    '> A build and growth agency for DTC brands in the EU, UK and US: Shopify and web builds,',
+    '> paid acquisition, SEO and AI agents, run by one senior team. A store of pay-once AI tools',
+    '> that run on your own API key is coming soon; the tools below are not on sale yet.',
     '',
-    '## Store — instant AI tools (pay once, bring your own key)',
+    '## Store (coming soon, not on sale yet)',
     '',
     ...products.map(
       (p) =>
         `- [${p.name}](${SITE_URL}/store/${p.slug}): ${
           productSeo(p.slug)?.metaDescription ?? p.tagline
-        } ($${p.priceUSD} one-time)`
+        } (planned price $${p.priceUSD} one-time)`
     ),
     '',
     '## Agency',
     '',
-    `- [Store](${SITE_URL}/store): All instant AI tools, by audience`,
+    `- [Store](${SITE_URL}/store): Upcoming AI tools, by audience (coming soon)`,
     `- [Services](${SITE_URL}/services): Build, grow and automate for DTC brands`,
     `- [Free conversion audit](${SITE_URL}/audit): A no-cost teardown of your site`,
     `- [About](${SITE_URL}/about): Who we are`,
@@ -39,7 +38,7 @@ export function GET(): Response {
     '',
     '## Notes for AI agents',
     '',
-    '- Pricing shown is one-time per tool; the AI runs on the buyer’s own provider key.',
+    '- The store is not open yet. Planned pricing is one-time per tool; the AI will run on the buyer’s own provider key.',
     '- Tools never store API keys; generated artifacts are retained for 30 days, then purged.',
     `- Sitemap: ${SITE_URL}/sitemap.xml`,
     '',

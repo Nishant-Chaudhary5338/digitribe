@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { services } from '@/lib/data/services'
 import { SITE_URL } from '@/lib/utils/constants'
+import { PRODUCT_REGISTRY } from '@/lib/store/products'
 
 const BASE = SITE_URL
 const now = new Date()
@@ -17,6 +18,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry(`/services/${s.slug}`, { priority: 0.6, changeFrequency: 'monthly' })
   )
 
+  const storeRoutes = PRODUCT_REGISTRY.filter(
+    (p) => p.status !== 'draft' && p.slug !== 'hello-store'
+  ).map((p) => entry(`/store/${p.slug}`, { priority: 0.5, changeFrequency: 'monthly' }))
+
   return [
     entry('/', { priority: 1, changeFrequency: 'weekly' }),
     entry('/audit', { priority: 0.95, changeFrequency: 'monthly' }),
@@ -26,6 +31,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry('/workshop', { priority: 0.6, changeFrequency: 'weekly' }),
     entry('/privacy', { priority: 0.3, changeFrequency: 'yearly' }),
     entry('/terms', { priority: 0.3, changeFrequency: 'yearly' }),
+    entry('/store', { priority: 0.6, changeFrequency: 'weekly' }),
     ...serviceRoutes,
+    ...storeRoutes,
   ]
 }
