@@ -104,7 +104,7 @@ export default function StorePage() {
           <div className="mt-10 flex flex-wrap items-center gap-6">
             <Link
               href="/contact"
-              className="inline-flex items-center gap-3 rounded-full bg-[var(--color-accent-text)] px-7 py-4 text-sm font-semibold text-white transition-[gap,opacity] hover:gap-4 hover:opacity-90"
+              className="press inline-flex items-center gap-3 rounded-full bg-[var(--color-accent-text)] px-7 py-4 text-sm font-semibold text-white transition-[gap,opacity] hover:gap-4 hover:opacity-90"
             >
               {live ? 'Talk to us' : 'Ask about early access'}{' '}
               <ArrowRight className="size-4" aria-hidden="true" />
@@ -126,7 +126,7 @@ export default function StorePage() {
             <a
               key={a.id}
               href={`#${a.id}`}
-              className="group flex flex-col justify-between gap-10 rounded-3xl bg-[var(--color-bg-page)] p-8 shadow-[var(--shadow-card)] transition-transform hover:-translate-y-1 sm:p-10"
+              className="press group flex flex-col justify-between gap-10 rounded-3xl bg-[var(--color-bg-page)] p-8 shadow-[var(--shadow-card)] transition-[transform,box-shadow] duration-500 ease-[var(--ease-spring)] hover:-translate-y-1.5 hover:shadow-[0_28px_56px_-28px_rgba(12,52,54,0.4)] sm:p-10"
             >
               <span>
                 <span className={label}>{group(a.audience).length} tools</span>

@@ -3,7 +3,7 @@ import { Button } from '@/components/site/button'
 import { BinduLockup } from '@/components/site/logo'
 import { AUDIT_HREF } from '@/lib/content/nav'
 
-const LINK = 'rounded-sm text-[13.5px] text-white/75 transition-colors hover:text-white'
+const LINK = 'nav-line rounded-sm text-[13.5px] text-white/75 transition-colors hover:text-white'
 
 /** Store top chrome in the site's look: the Bindu logo, a way back to the main site, one audit action. */
 export function StoreNav() {

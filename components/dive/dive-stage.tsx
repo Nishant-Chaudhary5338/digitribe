@@ -93,7 +93,7 @@ export function DiveStage({ s }: { s: StageData }) {
                 <Link
                   href={s.link.href}
                   className={cn(
-                    'mt-9 inline-flex items-center gap-3 rounded-full px-6 py-3 text-sm font-semibold shadow-[0_10px_30px_-10px_rgba(4,24,26,0.5)] transition-[gap,opacity] hover:gap-4 hover:opacity-90',
+                    'press mt-9 inline-flex items-center gap-3 rounded-full px-6 py-3 text-sm font-semibold shadow-[0_10px_30px_-10px_rgba(4,24,26,0.5)] transition-[gap,opacity] hover:gap-4 hover:opacity-90',
                     onPage ? 'bg-[var(--aqua-text)] text-[var(--bg)]' : 'bg-white text-[#0c3436]'
                   )}
                 >

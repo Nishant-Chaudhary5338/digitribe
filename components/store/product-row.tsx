@@ -21,7 +21,7 @@ export function ProductRow({
         href={`/store/${slug}`}
         className="group grid grid-cols-[auto_1fr_auto] items-center gap-5 border-b border-[var(--color-border)] py-6 transition-colors hover:bg-[var(--color-accent-soft)] sm:gap-7 sm:px-4"
       >
-        <span className="grid size-12 place-items-center rounded-2xl bg-[var(--color-accent-soft)] text-[var(--color-accent-text)] transition-colors group-hover:bg-white">
+        <span className="grid size-12 place-items-center rounded-2xl bg-[var(--color-accent-soft)] text-[var(--color-accent-text)] transition-[transform,background-color] duration-500 ease-[var(--ease-spring)] group-hover:scale-110 group-hover:-rotate-6 group-hover:bg-white">
           <Icon className="size-[22px]" strokeWidth={1.7} aria-hidden="true" />
         </span>
         <span className="min-w-0">

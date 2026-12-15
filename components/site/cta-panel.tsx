@@ -59,7 +59,7 @@ export function CtaPanel({
             <div className="mt-10 flex flex-wrap items-center gap-6">
               <Link
                 href={AUDIT_HREF}
-                className="inline-flex items-center gap-3 rounded-full bg-white px-7 py-4 text-sm font-semibold text-[#0c3436] transition-[gap,background-color] hover:gap-4 hover:bg-[#e8f7f7]"
+                className="press inline-flex items-center gap-3 rounded-full bg-white px-7 py-4 text-sm font-semibold text-[#0c3436] transition-[gap,background-color] hover:gap-4 hover:bg-[#e8f7f7]"
               >
                 Book my free audit <ArrowRight className="size-4" aria-hidden="true" />
               </Link>
