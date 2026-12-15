@@ -3,7 +3,12 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { MessageCircle, X } from 'lucide-react'
-import { ChatWindow } from './chat-window'
+import dynamic from 'next/dynamic'
+
+// The chat UI pulls in the AI SDK and its schemas; load it only when someone opens the chat.
+const ChatWindow = dynamic(() => import('./chat-window').then((m) => m.ChatWindow), {
+  ssr: false,
+})
 
 export function ChatWidget() {
   const [open, setOpen] = useState(false)
@@ -14,6 +19,8 @@ export function ChatWidget() {
 
       <motion.button
         onClick={() => setOpen((v) => !v)}
+        onPointerEnter={() => void import('./chat-window')}
+        onFocus={() => void import('./chat-window')}
         aria-label={open ? 'Close chat' : 'Open chat'}
         aria-expanded={open}
         whileHover={{ scale: 1.08 }}
