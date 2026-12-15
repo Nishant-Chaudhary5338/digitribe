@@ -194,11 +194,11 @@ function build({ T, scene, camera, el, small }: SceneCtx) {
       uD.value.set(deepMode ? '#0b3a3c' : '#3fa9ae')
       const wide = innerWidth > 900
       blob.position.set(
-        (wide ? 3.3 : 0) + pointer.sx * 0.3,
-        (wide ? 0 : -2.6) - p * 7 + pointer.sy * 0.2,
+        (wide ? 1.95 : 0) + pointer.sx * 0.3,
+        (wide ? 0.25 : 1.55) - p * 7 + pointer.sy * 0.2,
         0
       )
-      blob.scale.setScalar(wide ? 0.85 : 0.7)
+      blob.scale.setScalar(wide ? 0.82 : 0.5)
       blob.rotation.set(t * 0.08 + pointer.sy * 0.3, t * 0.12 + pointer.sx * 0.4, 0)
       blob.visible = uO.value > 0.01
 

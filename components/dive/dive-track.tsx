@@ -14,12 +14,12 @@ function Stage({ s, first }: { s: DiveStage; first: boolean }) {
     <section
       aria-label={s.label}
       className={cn(
-        'relative flex min-h-[100svh] items-center',
-        first && 'pt-16 lg:pt-[72px]'
+        'relative flex min-h-[100svh]',
+        first ? 'items-end pt-16 pb-[11vh] lg:pt-[72px]' : 'items-center'
       )}
     >
       <Container>
-        <div data-reveal className={first ? 'max-w-none' : 'max-w-[720px]'}>
+        <div data-reveal className="max-w-[720px]">
           <p
             className={cn(
               'mb-5 font-mono text-xs tracking-[0.06em] uppercase',
@@ -30,15 +30,16 @@ function Stage({ s, first }: { s: DiveStage; first: boolean }) {
           </p>
           <Heading
             className={cn(
-              first ? 'text-[clamp(2.1rem,7vw,6.25rem)]' : 'text-[length:var(--display-md)]',
+              first ? 'text-[clamp(2.75rem,6vw,5.5rem)]' : 'text-[length:var(--display-md)]',
               'leading-[0.95] tracking-[-0.03em] text-balance',
               ink
             )}
           >
             <span className="block font-normal">{s.light}</span>
             {first ? (
-              <span className="block bg-gradient-to-r from-[#c43a22] via-[#b02a2c] to-[#7d1d3a] bg-clip-text pb-[0.08em] font-extrabold text-transparent">
-                {s.bold}
+              <span className="block font-bold">
+                <span className="water-shimmer">{s.bold.replace(/\.$/, '')}</span>
+                <span className="text-[var(--brand-mark)]">.</span>
               </span>
             ) : (
               <span className="block font-bold">
