@@ -125,14 +125,14 @@ type Placed = { c: Constellation; x: number; y: number; s: number }
 export const SKIES: { wide: Placed[][]; small: Placed[][] } = {
   wide: [
     [
-      { c: BIG_DIPPER, x: 2.15, y: -0.95, s: 2.4 },
-      { c: LITTLE_DIPPER, x: 1.55, y: 0.75, s: 1.6 },
-      { c: CASSIOPEIA, x: 2.95, y: 1.42, s: 1.3 },
+      { c: BIG_DIPPER, x: 2.15, y: -1.1, s: 2.4 },
+      { c: LITTLE_DIPPER, x: 1.55, y: 0.5, s: 1.6 },
+      { c: CASSIOPEIA, x: 2.95, y: 1.12, s: 1.3 },
     ],
     [
-      { c: ORION, x: 2.25, y: 0.35, s: 2.7 },
-      { c: CANIS_MAJOR, x: 0.95, y: -1.45, s: 1.35 },
-      { c: TAURUS, x: 3.2, y: 1.25, s: 0.9 },
+      { c: ORION, x: 2.25, y: 0.0, s: 2.6 },
+      { c: CANIS_MAJOR, x: 0.95, y: -1.6, s: 1.3 },
+      { c: TAURUS, x: 3.2, y: 0.95, s: 0.9 },
     ],
   ],
   small: [

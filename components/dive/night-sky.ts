@@ -39,7 +39,7 @@ export function createNightSky(
 
   // starfield: three twinkle groups so the sky shimmers unevenly
   const field = [0, 1, 2].map((g) => {
-    const n = small ? 1000 : 2400
+    const n = small ? 1300 : 3200
     const pos = new Float32Array(n * 3)
     const col = new Float32Array(n * 3)
     for (let i = 0; i < n; i++) {
@@ -47,11 +47,11 @@ export function createNightSky(
         [(Math.random() - 0.5) * 18, (Math.random() - 0.5) * 11, -1.5 - Math.random() * 2],
         i * 3
       )
-      const b = 0.25 + 0.75 * Math.pow(Math.random(), 3)
+      const b = 0.4 + 0.6 * Math.pow(Math.random(), 2.4)
       const cool = Math.random() < 0.3
       col.set(cool ? [b * 0.78, b * 0.95, b] : [b, b, b * 0.96], i * 3)
     }
-    return points(pos, col, [0.04, 0.058, 0.085][g]!)
+    return points(pos, col, [0.045, 0.064, 0.095][g]!)
   })
 
   const phases = SKIES[small ? 'small' : 'wide'].map((region) => {
@@ -92,7 +92,7 @@ export function createNightSky(
     /** weights: one per phase; on: how present the night is (0 to 1). */
     update(weights: number[], on: number, t: number) {
       field.forEach((m, g) => {
-        m.opacity = on * (0.75 + 0.25 * Math.sin(t * (0.9 + g * 0.6) + g * 2.1))
+        m.opacity = on * (0.85 + 0.15 * Math.sin(t * (0.9 + g * 0.6) + g * 2.1))
       })
       phases.forEach((p, i) => {
         const w = (weights[i] ?? 0) * on
