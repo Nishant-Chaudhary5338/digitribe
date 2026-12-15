@@ -6,7 +6,7 @@
   --display-md: clamp(2.6rem, 1.4rem + 4.6vw, 4.75rem);
   --display-lg: clamp(3.2rem, 1.4rem + 7vw, 7.5rem);
 
-  --tracking-display: -0.03em;
+  --tracking-display: -0.04em;
   --tracking-tight: -0.025em;
   --leading-display: 0.95;
   --leading-body: 1.6;
@@ -28,7 +28,7 @@
 
   --font-sans: var(--font-instrument, 'Instrument Sans', system-ui, sans-serif);
   --font-mono: var(--font-geist-mono, ui-monospace, monospace);
-  --font-display: var(--font-syne, 'Syne', var(--font-instrument), system-ui, sans-serif);
+  --font-display: var(--font-bricolage), var(--font-instrument), system-ui, sans-serif;
 }
 
 /* Mode-dependent colours are plain variables; utilities read them through @theme inline. */
