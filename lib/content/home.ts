@@ -1,5 +1,6 @@
 import { services } from '@/lib/data/services'
 import { priceText } from '@/components/services/format'
+import { SERVICE_ICONS } from './service-icons'
 
 export type DiveStage = {
   key: string
@@ -50,24 +51,52 @@ export const DIVE_STAGES: DiveStage[] = [
   },
 ]
 
-const REEL_SERVICES: [string, string][] = [
-  ['custom-web-app', 'Custom Web App'],
-  ['shopify-build', 'Shopify Store'],
-  ['marketing-site', 'Marketing Site'],
-  ['landing-page-sprint', 'Landing Pages'],
-  ['meta-ads', 'Meta Ads'],
-  ['google-ads', 'Google Ads'],
-  ['content-calendar', 'Social Media and Content'],
-  ['seo-audit', 'SEO'],
-  ['ai-agent-build', 'AI Agents'],
-  ['automation-workflow', 'Automation'],
-  ['mcp-server-build', 'MCP Servers'],
-  ['design-sprint', 'Design Sprint'],
+type ReelKind = 'build' | 'grow' | 'ai'
+
+const REEL_SERVICES: [string, string, ReelKind][] = [
+  ['custom-web-app', 'Custom Web App', 'build'],
+  ['shopify-build', 'Shopify Store', 'build'],
+  ['meta-ads', 'Meta Ads', 'grow'],
+  ['ai-agent-build', 'AI Agents', 'ai'],
+  ['marketing-site', 'Marketing Site', 'build'],
+  ['google-ads', 'Google Ads', 'grow'],
+  ['automation-workflow', 'Automation', 'ai'],
+  ['landing-page-sprint', 'Landing Pages', 'build'],
+  ['content-calendar', 'Social Media and Content', 'grow'],
+  ['mcp-server-build', 'MCP Servers', 'ai'],
+  ['design-sprint', 'Design Sprint', 'build'],
+  ['seo-audit', 'SEO', 'grow'],
 ]
 
-export type ServiceCard = { label: string; href: string; line: string; meta: string }
+/** One accent per kind of work, so the reel reads as three families at a glance. */
+export const KIND = {
+  build: { tag: 'Build', accent: '#85ced1' },
+  grow: { tag: 'Grow', accent: '#ff8a6b' },
+  ai: { tag: 'AI', accent: '#ffd36e' },
+} as const
 
-export const SERVICE_CARDS: ServiceCard[] = REEL_SERVICES.flatMap(([slug, label]) => {
+export type ServiceCard = {
+  label: string
+  href: string
+  line: string
+  meta: string
+  tag: string
+  accent: string
+  icon: string
+}
+
+export const SERVICE_CARDS: ServiceCard[] = REEL_SERVICES.flatMap(([slug, label, kind]) => {
   const s = services.find((x) => x.slug === slug)
-  return s ? [{ label, href: `/services/${slug}`, line: s.oneLiner, meta: priceText(s) }] : []
+  return s
+    ? [
+        {
+          label,
+          href: `/services/${slug}`,
+          line: s.oneLiner,
+          meta: priceText(s),
+          ...KIND[kind],
+          icon: SERVICE_ICONS[slug] ?? '',
+        },
+      ]
+    : []
 })

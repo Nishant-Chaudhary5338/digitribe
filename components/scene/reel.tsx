@@ -6,63 +6,18 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useThreeScene, pointer, type SceneCtx } from './use-three-scene'
 import { cn } from '@/lib/utils/cn'
+import { drawCard, type CardInfo } from './draw-card'
 
 export type ReelFrame = {
   label: string
   href: string
   src?: string
-  card?: { line: string; meta: string }
+  card?: Omit<CardInfo, 'label'>
 }
 
 const R = 5.2
 const W = 2.3
 const H = 1.44
-
-/** Draw a service card texture: deep water, the service name, one line and its price. */
-function drawCard(f: ReelFrame) {
-  const c = document.createElement('canvas')
-  c.width = 1024
-  c.height = 640
-  const x = c.getContext('2d')!
-  const g = x.createLinearGradient(0, 0, 1024, 640)
-  g.addColorStop(0, '#133f42')
-  g.addColorStop(1, '#0a2324')
-  x.fillStyle = g
-  x.fillRect(0, 0, 1024, 640)
-  const glow = x.createRadialGradient(860, 120, 10, 860, 120, 420)
-  glow.addColorStop(0, 'rgba(133,206,209,0.45)')
-  glow.addColorStop(1, 'rgba(133,206,209,0)')
-  x.fillStyle = glow
-  x.fillRect(0, 0, 1024, 640)
-  const font = getComputedStyle(document.body).fontFamily || 'sans-serif'
-  x.fillStyle = '#85ced1'
-  x.font = `500 30px ${font}`
-  x.fillText(f.card?.meta ?? '', 64, 96)
-  x.fillStyle = '#ffffff'
-  x.font = `700 84px ${font}`
-  const words = f.label.split(' ')
-  let line = ''
-  let y = 330
-  const lines: string[] = []
-  for (const w of words) {
-    const test = line ? `${line} ${w}` : w
-    if (x.measureText(test).width > 880 && line) {
-      lines.push(line)
-      line = w
-    } else line = test
-  }
-  lines.push(line)
-  y -= (lines.length - 1) * 46
-  lines.forEach((l, i) => x.fillText(l, 64, y + i * 92))
-  x.fillStyle = 'rgba(255,255,255,0.8)'
-  x.font = `400 30px ${font}`
-  const desc = (f.card?.line ?? '').slice(0, 64)
-  x.fillText(desc, 64, 520)
-  x.fillStyle = '#85ced1'
-  x.font = `600 28px ${font}`
-  x.fillText('View service  →', 64, 580)
-  return c
-}
 
 export function Reel({ frames, hint }: { frames: ReelFrame[]; hint: string }) {
   const spin = useRef({ drag: 0, vel: 0, moved: 0 })
@@ -85,11 +40,14 @@ export function Reel({ frames, hint }: { frames: ReelFrame[]; hint: string }) {
             mat.needsUpdate = true
           })
         } else {
-          const tx = new T.CanvasTexture(drawCard(f))
-          tx.colorSpace = T.SRGBColorSpace
-          mat.map = tx
-          mat.color.set(0xffffff)
-          mat.needsUpdate = true
+          void drawCard({ label: f.label, line: '', meta: '', ...f.card }).then((cv) => {
+            const tx = new T.CanvasTexture(cv)
+            tx.colorSpace = T.SRGBColorSpace
+            tx.anisotropy = 4
+            mat.map = tx
+            mat.color.set(0xffffff)
+            mat.needsUpdate = true
+          })
         }
       })
     list.forEach((f, i) => {
@@ -102,7 +60,7 @@ export function Reel({ frames, hint }: { frames: ReelFrame[]; hint: string }) {
       }
       const mat = new T.MeshBasicMaterial({
         color: 0x1b4a4d,
-        side: T.DoubleSide,
+        side: T.FrontSide,
         transparent: true,
       })
       const m = new T.Mesh(geo, mat)
@@ -201,6 +159,19 @@ export function Reel({ frames, hint }: { frames: ReelFrame[]; hint: string }) {
                 />
               ) : (
                 <span className="block p-5">
+                  {f.card?.icon ? (
+                    <svg
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                      fill="none"
+                      stroke={f.card.accent ?? 'currentColor'}
+                      strokeWidth={1.6}
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="mb-4 size-8"
+                      dangerouslySetInnerHTML={{ __html: f.card.icon }}
+                    />
+                  ) : null}
                   <span className="text-aqua block font-mono text-xs">{f.card?.meta}</span>
                   <span className="mt-6 block text-2xl font-bold tracking-[-0.03em]">
                     {f.label}
