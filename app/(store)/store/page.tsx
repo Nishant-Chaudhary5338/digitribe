@@ -1,14 +1,14 @@
 /**
- * Storefront, editorial showcase, not a flat grid (doc 03 §1). Two audience
- * segments, each card carries a real artifact preview. Lists the 15 ready
- * products (the internal demo is excluded). Future products: see
- * docs/store/handoff-redesign/FUTURE-PRODUCTS-PLAN.md.
+ * Storefront: one idea at a time. A hero, two doors (businesses, builders), a calm list of
+ * tools per audience, three steps and one trust line. The detail lives on each tool's page.
+ * Lists the ready products (the internal demo is excluded).
  */
 import type { Metadata } from 'next'
-import { Lock } from 'lucide-react'
+import Link from 'next/link'
+import { ArrowDown, ArrowRight, ClipboardPaste, FileCheck2, KeyRound, Lock } from 'lucide-react'
 import { PRODUCT_REGISTRY } from '../../../lib/store/products'
-import { audienceForSegment, previewFor, type Audience } from '../../../lib/store/previews'
-import { ProductCard } from '../../../components/store/product-card'
+import { audienceForSegment, type Audience } from '../../../lib/store/previews'
+import { ProductRow } from '../../../components/store/product-row'
 import { SITE_URL, SITE_NAME } from '../../../lib/utils/constants'
 import { storeIsLive } from '../../../lib/store/launch'
 
@@ -45,52 +45,34 @@ export const metadata: Metadata = {
 
 const READY = PRODUCT_REGISTRY.filter((p) => p.status !== 'draft' && p.slug !== 'hello-store')
 
-function group(audience: Audience) {
-  return READY.filter((p) => audienceForSegment(p.segment) === audience)
-}
+const group = (audience: Audience) =>
+  READY.filter((p) => audienceForSegment(p.segment) === audience)
 
-function Segment({
-  index,
-  id,
-  title,
-  blurb,
-  audience,
-}: {
-  index: string
-  id: string
-  title: string
-  blurb: string
-  audience: Audience
-}) {
-  const products = group(audience)
-  return (
-    <section id={id} className="scroll-mt-20">
-      <div className="flex items-baseline gap-3.5 pt-14 pb-6">
-        <span className="font-mono text-[13px] text-[var(--color-text-faint)]">{index}</span>
-        <div>
-          <h2 className="text-2xl font-bold tracking-[-0.03em] text-[var(--color-text-primary)]">
-            {title}
-          </h2>
-          <p className="mt-1 text-[13px] text-[var(--color-text-muted)]">{blurb}</p>
-        </div>
-      </div>
-      <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
-        {products.map((p) => (
-          <ProductCard
-            key={p.slug}
-            slug={p.slug}
-            name={p.name}
-            tagline={p.tagline}
-            price={storeIsLive() ? `$${p.priceUSD}` : `Coming soon · $${p.priceUSD}`}
-            preview={previewFor(p.slug)}
-          />
-        ))}
-      </div>
-    </section>
-  )
-}
+const AUDIENCES = [
+  {
+    id: 'business',
+    audience: 'business' as const,
+    title: 'For businesses and founders',
+    line: 'Get found by AI assistants and convert the people who still click.',
+  },
+  {
+    id: 'builder',
+    audience: 'builder' as const,
+    title: 'For builders shipping agents',
+    line: 'Secure your MCP servers and trust your agents in production.',
+  },
+]
+
+const STEPS = [
+  { Icon: ClipboardPaste, title: 'Paste your input', line: 'A URL, a config or a prompt.' },
+  { Icon: KeyRound, title: 'Run on your key', line: 'Your own AI key, never stored.' },
+  { Icon: FileCheck2, title: 'Get the result', line: 'A graded, ready-to-send report.' },
+]
+
+const label = 'font-mono text-xs tracking-[0.08em] text-[var(--color-accent-text)] uppercase'
 
 export default function StorePage() {
+  const live = storeIsLive()
   const itemList = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
@@ -104,59 +86,117 @@ export default function StorePage() {
   }
 
   return (
-    <main className="mx-auto max-w-[1080px] px-7 pb-24">
+    <main>
       {/* hero */}
-      <div className="border-b border-[var(--color-hairline)] pt-16 pb-8">
-        <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] tracking-[0.14em] text-[var(--color-text-muted)] uppercase">
-          <span>{storeIsLive() ? 'Pay once' : 'Coming soon'}</span>
-          <span className="text-[var(--color-text-faint)]">/</span>
-          <span>Bring your own key</span>
-          <span className="text-[var(--color-text-faint)]">/</span>
-          <span>Run in your browser</span>
+      <section className="relative overflow-hidden bg-[radial-gradient(80%_70%_at_85%_0%,rgba(133,206,209,0.35),transparent_65%)]">
+        <div className="mx-auto max-w-[1180px] px-[var(--gutter)] pt-24 pb-20 sm:pt-32">
+          <p className={label}>{live ? 'Digitribe Store' : 'Digitribe Store · opening soon'}</p>
+          <h1 className="mt-6 max-w-[14ch] text-[clamp(3rem,7.4vw,7rem)] leading-[0.9] tracking-[-0.045em] text-balance text-[var(--color-text-primary)]">
+            <span className="block font-normal">AI tools that hand you</span>
+            <span className="block font-extrabold">
+              a finished result<span className="text-[var(--brand-mark)]">.</span>
+            </span>
+          </h1>
+          <p className="mt-8 max-w-[44ch] text-xl text-[var(--color-text-body)]">
+            Run a tool once on your own AI key and get a graded report you can send to your team.
+            Pay once, no subscription.
+          </p>
+          <div className="mt-10 flex flex-wrap items-center gap-6">
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-3 rounded-full bg-[var(--color-accent-text)] px-7 py-4 text-sm font-semibold text-white transition-[gap,opacity] hover:gap-4 hover:opacity-90"
+            >
+              {live ? 'Talk to us' : 'Ask about early access'}{' '}
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
+            <a
+              href="#tools"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--color-text-primary)] underline-offset-4 hover:underline"
+            >
+              See the {READY.length} tools <ArrowDown className="size-4" aria-hidden="true" />
+            </a>
+          </div>
         </div>
-        <h1 className="mt-5 max-w-[20ch] text-[length:var(--display-md)] leading-[var(--leading-display)] tracking-[var(--tracking-display)] text-balance text-[var(--color-text-primary)]">
-          <span className="block font-normal">Instant AI tools that</span>
-          <span className="block font-bold">hand you a finished artifact.</span>
-        </h1>
-        <p className="mt-5 max-w-[54ch] text-[16px] leading-relaxed text-[var(--color-text-muted)]">
-          {storeIsLive()
-            ? 'No chat blobs, no subscriptions, no humans in the loop. Buy a tool, run it on your own API key, and walk away with a graded, downloadable report you’d actually send to your team.'
-            : 'Opening soon. Each tool will run once on your own API key and hand you a graded, downloadable report you’d actually send to your team. Browse what each one does and a real sample of its output below.'}
-        </p>
-        <div className="mt-6 flex flex-wrap gap-x-6 gap-y-1 font-mono text-[12px] text-[var(--color-text-faint)]">
-          <span>
-            <span className="text-[var(--color-text-primary)]">{READY.length}</span> tools
-          </span>
-          <span>{storeIsLive() ? 'pay once' : 'not on sale yet: browse the examples'}</span>
-          <span>≈ $0.40 a run on your key</span>
+      </section>
+
+      {/* two doors */}
+      <section id="tools" className="scroll-mt-20 bg-[var(--color-bg-card-alt)]">
+        <div className="mx-auto grid max-w-[1180px] gap-5 px-[var(--gutter)] py-16 md:grid-cols-2">
+          {AUDIENCES.map((a) => (
+            <a
+              key={a.id}
+              href={`#${a.id}`}
+              className="group flex flex-col justify-between gap-10 rounded-3xl bg-[var(--color-bg-page)] p-8 shadow-[var(--shadow-card)] transition-transform hover:-translate-y-1 sm:p-10"
+            >
+              <span>
+                <span className={label}>{group(a.audience).length} tools</span>
+                <span className="mt-4 block font-[family-name:var(--font-display)] text-3xl font-bold tracking-[-0.03em] text-[var(--color-text-primary)] sm:text-4xl">
+                  {a.title}
+                </span>
+                <span className="mt-3 block text-lg text-[var(--color-text-muted)]">{a.line}</span>
+              </span>
+              <span className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--color-accent-text)]">
+                Browse{' '}
+                <ArrowDown
+                  className="size-4 transition-transform group-hover:translate-y-0.5"
+                  aria-hidden="true"
+                />
+              </span>
+            </a>
+          ))}
         </div>
-      </div>
+      </section>
 
-      <Segment
-        index="01"
-        id="business"
-        title="For businesses & founders"
-        blurb="Get recommended by AI assistants and convert the people who still click."
-        audience="business"
-      />
-      <Segment
-        index="02"
-        id="builder"
-        title="For builders shipping agents"
-        blurb="Secure your MCP servers and trust your agents in production. Scans, tests, hardening."
-        audience="builder"
-      />
+      {/* the tools, one calm list per audience */}
+      {AUDIENCES.map((a) => (
+        <section key={a.id} id={a.id} className="scroll-mt-20">
+          <div className="mx-auto max-w-[1180px] px-[var(--gutter)] pt-20 pb-6">
+            <p className={label}>{a.title}</p>
+            <h2 className="mt-4 max-w-[22ch] text-[clamp(2rem,4vw,3.25rem)] leading-[0.95] font-bold tracking-[-0.035em] text-[var(--color-text-primary)]">
+              {a.line}
+            </h2>
+            <ul className="mt-10 border-t border-[var(--color-border)]">
+              {group(a.audience).map((p) => (
+                <ProductRow
+                  key={p.slug}
+                  slug={p.slug}
+                  name={p.name}
+                  tagline={p.tagline}
+                  price={p.priceUSD}
+                />
+              ))}
+            </ul>
+          </div>
+        </section>
+      ))}
 
-      {/* trust strip */}
-      <div className="mt-16 flex flex-wrap items-center justify-center gap-4 border-t border-[var(--color-hairline)] pt-10 font-mono text-[12px] tracking-[0.04em] text-[var(--color-text-muted)]">
-        <span className="inline-flex items-center gap-2">
-          <Lock className="size-3.5" aria-hidden /> We never store your API key
-        </span>
-        <span className="text-[var(--color-text-faint)]">·</span>
-        <span>Built by the Digitribe team</span>
-        <span className="text-[var(--color-text-faint)]">·</span>
-        <span>Artifacts kept 30 days, then purged</span>
-      </div>
+      {/* how it works */}
+      <section className="mt-20 bg-[var(--color-bg-card-alt)]">
+        <div className="mx-auto max-w-[1180px] px-[var(--gutter)] py-20">
+          <p className={label}>How it works</p>
+          <ol className="mt-10 grid gap-8 md:grid-cols-3">
+            {STEPS.map(({ Icon, title, line }) => (
+              <li key={title} className="flex items-start gap-5">
+                <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-[var(--color-bg-page)] text-[var(--color-accent-text)] shadow-[var(--shadow-card)]">
+                  <Icon className="size-[22px]" strokeWidth={1.7} aria-hidden="true" />
+                </span>
+                <span>
+                  <span className="block font-[family-name:var(--font-display)] text-xl font-bold tracking-[-0.02em] text-[var(--color-text-primary)]">
+                    {title}
+                  </span>
+                  <span className="mt-1 block text-[15px] text-[var(--color-text-muted)]">
+                    {line}
+                  </span>
+                </span>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-14 inline-flex items-center gap-2 text-sm text-[var(--color-text-muted)]">
+            <Lock className="size-4" aria-hidden="true" /> We never store your API key. Results are
+            kept for 30 days, then deleted.
+          </p>
+        </div>
+      </section>
 
       <script
         type="application/ld+json"

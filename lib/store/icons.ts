@@ -1,0 +1,37 @@
+import {
+  Bot,
+  ClipboardCheck,
+  Database,
+  FlaskConical,
+  Gauge,
+  KeyRound,
+  Mail,
+  Megaphone,
+  Radar,
+  ShieldCheck,
+  ShieldAlert,
+  ShoppingBag,
+  Sparkles,
+  Tags,
+  Target,
+  type LucideIcon,
+} from 'lucide-react'
+
+/** One icon per store tool, so each row says what the tool does at a glance. */
+export const PRODUCT_ICONS: Record<string, LucideIcon> = {
+  'agent-ready-kit': Bot,
+  'conversion-teardown': Gauge,
+  'ad-hook-generator': Megaphone,
+  'saas-pricing-teardown': Tags,
+  'positioning-generator': Target,
+  'dtc-email-flows': Mail,
+  'shopify-pdp-optimizer': ShoppingBag,
+  'prompt-eval-suite': FlaskConical,
+  'grade-my-agent': ClipboardCheck,
+  'golden-dataset-generator': Database,
+  'regression-guard': ShieldCheck,
+  'scan-my-mcp': Radar,
+  'mcp-hardening-kit': ShieldAlert,
+  'agent-injection-suite': Sparkles,
+  'tool-permission-auditor': KeyRound,
+}
