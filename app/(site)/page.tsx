@@ -1,52 +1,39 @@
 import type { Metadata } from 'next'
 import { generatePageMetadata } from '@/lib/seo/metadata'
-import { HeroHome } from '@/components/sections/hero-home'
-import { TrustStrip } from '@/components/sections/trust-strip'
-import { ProblemStatement } from '@/components/sections/problem-statement'
-import { TwoAnchors } from '@/components/sections/two-anchors'
-import { ProcessSteps } from '@/components/sections/process-steps'
-import { FoundersGrid } from '@/components/sections/founders-grid'
-import { AICallout } from '@/components/sections/ai-callout'
-import { Seam } from '@/components/decor/seam'
-import { FinalCTA } from '@/components/sections/final-cta'
-import { organizationSchema } from '@/lib/schema/organization'
+import { HomeHero } from '@/components/home/hero'
+import { HomeWork } from '@/components/home/work'
+import { HomeServices, HomeWhy } from '@/components/home/services'
+import { HomeAI, HomeProcess } from '@/components/home/ai-and-process'
+import { HomeFaq, FinalCall } from '@/components/home/faq-and-cta'
 import { faqPageSchema } from '@/lib/schema/faq-page'
-import { auditFaqs } from '@/lib/data/faqs'
+import { HOME_FAQS } from '@/lib/content/home'
+import { SITE_URL } from '@/lib/utils/constants'
 
 export const metadata: Metadata = generatePageMetadata({
-  title: 'Build + grow agency for DTC founders',
+  title: 'Websites, stores and growth for brands that sell online',
   description:
-    'A senior 2-person studio building conversion-focused websites and running the paid traffic to fill them. For DTC brands $5M–$20M ARR.',
+    'We design and build websites and online stores, then run the ads, search and AI that bring buyers. One senior team. Book a free 15-minute audit.',
   path: '',
 })
 
-export default function DTCHomePage() {
-  const orgSchema = organizationSchema()
-  const faqSchema = faqPageSchema(auditFaqs)
-
-  const websiteSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    name: 'Digitribe',
-    url: 'https://digitribe.world',
-  }
-
+export default function HomePage() {
+  const schema = [
+    faqPageSchema(HOME_FAQS),
+    { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Digitribe', url: SITE_URL },
+  ]
   return (
     <>
-      <Seam />
-      <HeroHome />
-      <TrustStrip />
-      <TwoAnchors />
-      <ProblemStatement />
-      <AICallout />
-      <ProcessSteps />
-      <FoundersGrid variant="compact" />
-      <FinalCTA />
+      <HomeHero />
+      <HomeWork />
+      <HomeServices />
+      <HomeWhy />
+      <HomeAI />
+      <HomeProcess />
+      <HomeFaq />
+      <FinalCall />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify([orgSchema, faqSchema, websiteSchema]),
-        }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
     </>
   )
