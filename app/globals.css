@@ -59,6 +59,7 @@
   --mute: #4e5a58; /* 7.2:1 on white */
   --line: rgba(11, 13, 14, 0.12);
   --aqua-text: #1f7378; /* aqua for text on light: 5.6:1 */
+  --brand: #6138c5; /* logo violet (iris), never aqua */
   --focus: #1f7378;
 
   /* Depth scale for the Dive: surface to deep */
@@ -86,6 +87,7 @@
   --line: rgba(255, 255, 255, 0.12);
   --aqua-text: #85ced1;
   --focus: #85ced1;
+  --brand: #b79aff;
 
   --depth-0: #0b0d0e;
   --depth-1: #0f1819;
@@ -146,6 +148,7 @@
   --color-text-faint: #87999a;
   --color-text-on-inverse: #eef4f4;
   --color-text-on-accent: #0b0d0e;
+  --brand: #b79aff;
   --color-accent: #85ced1;
   --color-accent-text: #85ced1;
   --color-accent-soft: rgba(133, 206, 209, 0.16);

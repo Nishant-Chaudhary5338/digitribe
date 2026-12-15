@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { Button } from './button'
+import { BinduLockup } from './logo'
 import { ModeSwitch } from './mode-switch'
 import { FOOTER_LINKS, AUDIT_HREF } from '@/lib/content/nav'
 import { company } from '@/lib/data/company'
@@ -42,12 +43,7 @@ export function SiteFooter() {
             ))}
           </div>
         </div>
-        <p
-          aria-hidden="true"
-          className="mt-20 text-[clamp(4.5rem,17vw,15rem)] leading-[0.8] font-bold tracking-[-0.07em] text-white select-none"
-        >
-          digitribe<span className="text-aqua">.</span>
-        </p>
+        <BinduLockup className="mt-20 h-auto w-full max-w-[1100px] text-[#b79aff]" />
         <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-[#9fb0b0]">
           <span>© {year} Digitribe. Based in India, working European, UK and US hours.</span>
           <ModeSwitch className="border-white/20 text-white hover:bg-white/10" />

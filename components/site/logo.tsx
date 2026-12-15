@@ -1,15 +1,35 @@
 import Link from 'next/link'
+import { LOCKUP, MARK } from './bindu-paths'
 import { cn } from '@/lib/utils/cn'
 
-/** Wordmark. Swapped for the final Bindu mark once the identity is signed off. */
+/** The Bindu identity, drawn inline so it takes the brand colour of the current mode. */
+export function BinduLockup({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox={LOCKUP.viewBox}
+      role="img"
+      aria-label="Digitribe"
+      className={cn('h-7 w-auto text-[var(--brand)]', className)}
+      dangerouslySetInnerHTML={{ __html: LOCKUP.body }}
+    />
+  )
+}
+
+export function BinduMark({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox={MARK.viewBox}
+      aria-hidden="true"
+      className={cn('size-8 text-[var(--brand)]', className)}
+      dangerouslySetInnerHTML={{ __html: MARK.body }}
+    />
+  )
+}
+
 export function Logo({ className }: { className?: string }) {
   return (
-    <Link
-      href="/"
-      aria-label="Digitribe home"
-      className={cn('text-ink text-[1.35rem] font-bold tracking-[-0.05em]', className)}
-    >
-      digitribe<span className="text-aqua">.</span>
+    <Link href="/" aria-label="Digitribe home" className={cn('inline-flex items-center', className)}>
+      <BinduLockup className="h-[26px] lg:h-7" />
     </Link>
   )
 }
