@@ -273,35 +273,13 @@ body {
 
 
 /* The Dive: one tall gradient so the water deepens as you scroll, with or without JS. */
+/* The Dive: five water shades from the surface down, the same in both modes.
+   JS blends one solid colour between them as you scroll; this gradient is the no-JS fallback. */
 .dive-track {
-  background: linear-gradient(
-    180deg,
-    var(--depth-0) 0%,
-    var(--depth-0) 14%,
-    var(--depth-1) 24%,
-    var(--depth-3) 40%,
-    var(--depth-4) 54%,
-    var(--depth-5) 74%,
-    var(--depth-5) 100%
-  );
-}
-[data-mode='dark'] .dive-track {
-  background: linear-gradient(
-    180deg,
-    #0b0d0e 0%,
-    #0b0d0e 12%,
-    #0f2224 30%,
-    #0d3436 52%,
-    #0a2a2c 70%,
-    #060a0b 90%,
-    #060a0b 100%
-  );
+  background: linear-gradient(180deg, #85ced1 0%, #85ced1 12%, #237a7e 37%, #0c3436 63%, #061618 88%, #061618 100%);
 }
 .dive-deep {
-  background: var(--depth-5);
-}
-[data-mode='dark'] .dive-deep {
-  background: #060a0b;
+  background: #0c3436;
 }
 
 /* Reveal: content is always visible; motion only adds a gentle rise when JS is present. */

@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { DiveScene } from './dive-scene'
+import { DiveColor } from './dive-color'
 import { Button } from '@/components/site/button'
 import { Container } from '@/components/site/section'
 import { DIVE_STAGES, type DiveStage } from '@/lib/content/home'
@@ -8,44 +9,52 @@ import { cn } from '@/lib/utils/cn'
 
 function Stage({ s, first }: { s: DiveStage; first: boolean }) {
   const Heading = first ? 'h1' : 'h2'
-  const ink = s.deep ? 'text-white' : 'text-ink'
+  const ink = s.deep ? 'text-white' : 'text-night'
   return (
     <section
       aria-label={s.label}
       className={cn(
         'relative flex min-h-[100svh] items-center',
-        first && '-mt-16 pt-16 lg:-mt-[72px] lg:pt-[72px]'
+        first && 'pt-16 lg:pt-[72px]'
       )}
     >
       <Container>
-        <div data-reveal className="max-w-[720px]">
+        <div data-reveal className={first ? 'max-w-none' : 'max-w-[720px]'}>
           <p
             className={cn(
               'mb-5 font-mono text-xs tracking-[0.06em] uppercase',
-              s.deep ? 'text-white/80' : 'text-mute'
+              s.deep ? 'text-white/80' : 'text-night/70'
             )}
           >
             {s.label}
           </p>
           <Heading
             className={cn(
-              first ? 'text-[length:var(--display-lg)]' : 'text-[length:var(--display-md)]',
-              'leading-[0.92] tracking-[-0.055em] text-balance',
+              first ? 'text-[clamp(2.1rem,7vw,6.25rem)]' : 'text-[length:var(--display-md)]',
+              'leading-[0.95] tracking-[-0.03em] text-balance',
               ink
             )}
           >
             <span className="block font-normal">{s.light}</span>
-            <span className="block font-bold">
-              {s.bold.replace(/\.$/, '')}
-              <span className={s.deep ? 'text-aqua' : 'text-[var(--aqua-text)]'}>.</span>
-            </span>
+            {first ? (
+              <span className="block bg-gradient-to-r from-[#c43a22] via-[#b02a2c] to-[#7d1d3a] bg-clip-text pb-[0.08em] font-extrabold text-transparent">
+                {s.bold}
+              </span>
+            ) : (
+              <span className="block font-bold">
+                {s.bold.replace(/\.$/, '')}
+                <span className="text-aqua">.</span>
+              </span>
+            )}
           </Heading>
-          <p className={cn('mt-7 max-w-[46ch] text-lg', s.deep ? 'text-white' : 'text-body')}>
+          <p className={cn('mt-7 max-w-[46ch] text-lg', s.deep ? 'text-white' : 'text-night')}>
             {s.body}
           </p>
           {first ? (
             <div className="mt-9 flex flex-wrap items-center gap-6">
-              <Button href={AUDIT_HREF}>Book a free audit</Button>
+              <Button href={AUDIT_HREF} variant="ink">
+                Book a free audit
+              </Button>
               <Button href="/work" variant="line">
                 See our work
               </Button>
@@ -75,7 +84,8 @@ function Stage({ s, first }: { s: DiveStage; first: boolean }) {
 /** Home page: four full-screen stages over one living 3D backdrop, from the surface down to the deep. */
 export function DiveTrack() {
   return (
-    <div data-dive-track className="dive-track relative">
+    <div data-dive-track className="dive-track relative -mt-16 lg:-mt-[72px]">
+      <DiveColor />
       <div className="pointer-events-none sticky top-0 -mb-[100svh] h-[100svh] overflow-hidden">
         <DiveScene />
       </div>

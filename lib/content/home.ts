@@ -28,7 +28,7 @@ export const DIVE_STAGES: DiveStage[] = [
     bold: 'that sell.',
     body: 'Shopify stores, marketing sites and custom web apps, fast to load and made to convert.',
     link: { label: 'Build services', href: '/services' },
-    deep: false,
+    deep: true,
   },
   {
     key: 'grow',
