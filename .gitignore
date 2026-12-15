@@ -46,3 +46,6 @@ next-env.d.ts
 
 # code-graph-indexer generated snapshot
 .code-graph/
+
+# design workspace for the mascot agent
+/docs/rebrand-2026-12/mascot/astra.log
