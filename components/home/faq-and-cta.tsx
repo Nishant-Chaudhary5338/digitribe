@@ -1,6 +1,5 @@
-import { Button } from '@/components/site/button'
+import { CtaPanel } from '@/components/site/cta-panel'
 import { Container, Headline, Label, Section } from '@/components/site/section'
-import { AUDIT_HREF } from '@/lib/content/nav'
 
 export function Faq({
   items,
@@ -42,34 +41,13 @@ export function Faq({
   )
 }
 
-
 export function FinalCall() {
   return (
-    <Section depth={3} label="Next step" className="overflow-hidden">
-      <Container>
-        <div data-reveal>
-          <Label>Next step</Label>
-          <h2 className="text-[length:var(--display-lg)] leading-[0.92] tracking-[-0.055em]">
-            <span className="block font-normal">Start with a</span>
-            <span className="block font-bold">free audit.</span>
-          </h2>
-          <p className="mt-8 max-w-[48ch] text-lg">
-            Fifteen minutes on your site, ads and search. A short list of fixes within 24 hours,
-            whether you hire us or not.
-          </p>
-          <div className="mt-9 flex flex-wrap items-center gap-6">
-            <Button href={AUDIT_HREF} variant="ink">
-              Book my free audit
-            </Button>
-            <Button href="/contact" variant="line">
-              Send a project brief
-            </Button>
-          </div>
-          <p className="mt-6 text-sm">
-            We reply within one business day. No spam, no sales sequence.
-          </p>
-        </div>
-      </Container>
-    </Section>
+    <CtaPanel
+      light="Start with a"
+      bold="free audit."
+      line="Fifteen minutes on your site, ads and search. A short list of fixes within 24 hours, whether you hire us or not."
+      note="We reply within one business day. No spam, no sales sequence."
+    />
   )
 }
