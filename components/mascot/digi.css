@@ -1,0 +1,36 @@
+/* Digi's habitat. Scoped to .digi-stage; colours come from the site tokens, the owl keeps its own artwork. */
+.digi-stage { position: relative; isolation: isolate; overflow: hidden; height: 13rem; color: var(--deep, #0c3436); background: linear-gradient(var(--bg-2), var(--depth-2) 60%, var(--color-aqua)); }
+.digi-stage[data-season='christmas'] { background: linear-gradient(#edf6fa, #bddee6 65%, #77bac6); color: #0c3436; }
+.digi-stage[data-season='newyear'], .digi-stage[data-season='night'] { background: linear-gradient(#172a49, #255168 60%, #498f9b); color: #fff; }
+.digi-stage[data-season='diwali'] { background: linear-gradient(#f5eafa, #eed4c9 65%, #d9a787); color: #0c3436; }
+.digi-stage[data-season='holi'] { background: linear-gradient(125deg, #e1f2f2, #eee2fa 50%, #f8d8dd); color: #0c3436; }
+.dark .digi-stage:not([data-season='night']):not([data-season='newyear']) { color: #eef4f4; }
+.digi-slot { position: absolute; inset: 0; display: grid; place-items: end center; padding-bottom: 2.1rem; }
+.digi-owl { display: block; width: 9.25rem; padding: 0; border: 0; border-radius: 45%; background: none; cursor: pointer; touch-action: pan-y; -webkit-tap-highlight-color: transparent; }
+.digi-owl svg { display: block; width: 100%; overflow: visible; }
+.digi-owl .owl-rig, .digi-owl .head, .digi-owl .wing, .digi-owl .tuft, .digi-owl .eye, .digi-owl .brow, .digi-owl .feather { transform-box: fill-box; transform-origin: center; }
+.digi-owl [data-part='action'] { transform-origin: 200px 300px; transform-box: view-box; }
+.digi-owl .eye { transition: transform 0.38s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.digi-owl .brow { transition: transform 0.35s; }
+.digi-owl[data-mood='shy'] .eye { transform: scaleY(0.72); }
+.digi-owl[data-mood='sleepy'] .eye { transform: scaleY(0.16); }
+.digi-owl[data-mood='happy'] .eye { transform: scaleY(0.88); }
+.digi-owl[data-mood='excited'] .eye { transform: scale(1.06); }
+.digi-owl[data-mood='confused'] .eye.left { transform: scaleY(0.65); }
+.digi-owl[data-mood='thinking'] .eye.right { transform: scaleY(0.7); }
+.digi-owl[data-mood='proud'] .eye { transform: scaleY(0.8); }
+.digi-owl[data-mood='curious'] .brow.right { transform: translateY(-7px) rotate(-9deg); }
+.digi-owl.blink .eye { transform: scaleY(0.08) !important; }
+.digi-owl.wink .eye.right { transform: scaleY(0.08) !important; }
+.digi-owl:focus-visible, .digi-pebble:focus-visible { outline: 3px solid #6138c5; outline-offset: 3px; }
+.digi-pebble { position: absolute; left: 76%; bottom: 2.4rem; z-index: 3; display: grid; width: 2rem; height: 1.7rem; place-items: center; padding: 0; border: 1px solid #ffffff70; border-radius: 50% 45% 40% 50%; color: #fff; font-size: 0.95rem; background: linear-gradient(135deg, #b79aff, #6138c5); box-shadow: 0 6px 8px #0c343620; touch-action: none; cursor: grab; }
+.digi-effects { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.digi-particle { position: absolute; left: var(--x); top: var(--y); font-size: var(--size); color: var(--fx-color, #fff); opacity: 0.65; animation: digi-drift 7s ease-in-out infinite alternate; animation-delay: var(--delay); }
+.digi-paused .digi-particle { animation-play-state: paused; }
+@keyframes digi-drift { from { transform: translateY(-12px) rotate(-12deg); } to { transform: translateY(24px) rotate(18deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .digi-stage *, .digi-stage *::before, .digi-stage *::after { animation: none !important; transition: none !important; }
+}
+.digi-speech { position: absolute; top: 0.6rem; left: 1.25rem; right: 4.5rem; z-index: 2; margin: 0; font-size: 0.8125rem; line-height: 1.35; min-height: 2.2rem; }
+.digi-pause { position: absolute; top: 0.5rem; right: 0.5rem; z-index: 4; padding: 0.25rem 0.6rem; border: 1px solid color-mix(in oklab, currentColor 30%, transparent); border-radius: 9999px; color: inherit; font-size: 0.8125rem; line-height: 1.2; background: color-mix(in oklab, var(--surface) 45%, transparent); cursor: pointer; }
+.digi-pause:focus-visible { outline: 3px solid #6138c5; outline-offset: 2px; }
