@@ -1,5 +1,6 @@
 import { kv } from '@/lib/kv/store'
 import { resend } from '@/lib/email/resend-client'
+import { cleanHeader, escapeHtml } from '@/lib/security/escape'
 import type { ChatLead } from './types'
 
 const FROM = process.env['CONTACT_FROM_EMAIL'] ?? 'hello@digitribe.world'
@@ -12,7 +13,7 @@ export async function saveChatLead(lead: ChatLead): Promise<void> {
 
 async function notifyTeam(lead: ChatLead): Promise<void> {
   if (!resend) {
-    console.log('[Email mock] Chat lead captured', lead)
+    console.log('[Email mock] Chat lead captured (details withheld)')
     return
   }
 
@@ -28,7 +29,7 @@ async function notifyTeam(lead: ChatLead): Promise<void> {
     .filter(([, v]) => v)
     .map(
       ([k, v]) =>
-        `<tr><td style="padding:6px 12px;color:#6b7280;font-size:13px;white-space:nowrap">${k}</td><td style="padding:6px 12px;font-size:13px">${v}</td></tr>`,
+        `<tr><td style="padding:6px 12px;color:#6b7280;font-size:13px;white-space:nowrap">${k}</td><td style="padding:6px 12px;font-size:13px">${escapeHtml(v)}</td></tr>`,
     )
     .join('')
 
@@ -38,7 +39,9 @@ async function notifyTeam(lead: ChatLead): Promise<void> {
   <table style="width:100%;border-collapse:collapse">${rows}</table>
 </div></body></html>`
 
-  const subject = `[Chat lead] ${lead.company ?? lead.email ?? 'Unknown'} — ${lead.need ?? 'inquiry'}`
+  const subject = cleanHeader(
+    `[Chat lead] ${lead.company ?? lead.email ?? 'Unknown'} — ${lead.need ?? 'inquiry'}`
+  )
 
   await resend.emails.send({ from: FROM, to: TO, subject, html })
 }
