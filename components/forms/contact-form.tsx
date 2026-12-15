@@ -5,6 +5,7 @@ import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Loader2, CheckCircle2 } from 'lucide-react'
 import { contactSchema, type ContactInput } from '@/lib/validation/contact-schema'
+import { Button } from '@/components/site/button'
 import { submitContact } from '@/app/(site)/contact/_actions'
 
 // ---------------------------------------------------------------------------
@@ -44,11 +45,11 @@ const TIMELINE_OPTIONS: { value: ContactInput['timeline']; label: string }[] = [
 // ---------------------------------------------------------------------------
 
 const inputBase =
-  'w-full rounded-md border border-sand-200 bg-white px-4 py-3 text-sm text-ink placeholder-sand-400 outline-none transition focus:border-ink focus:ring-2 focus:ring-ink/10'
+  'bg-bg border-line text-ink placeholder:text-mute focus:border-aqua-text w-full rounded-[var(--radius-md)] border px-4 py-3 text-base transition-colors'
 
-const labelBase = 'mb-1.5 block text-sm font-medium text-ink'
+const labelBase = 'text-ink mb-1.5 block text-sm font-medium'
 
-const errorBase = 'mt-1.5 text-xs text-red-600'
+const errorBase = 'text-ink mt-1.5 border-l-2 border-[var(--color-error)] pl-2 text-sm'
 
 // ---------------------------------------------------------------------------
 // Field wrapper
@@ -67,26 +68,19 @@ function FieldError({ message }: { message?: string }) {
 // Success state
 // ---------------------------------------------------------------------------
 
-function SuccessState() {
+function SuccessState({ name }: { name: string }) {
   return (
     <div className="flex flex-col items-center gap-6 py-16 text-center">
       <CheckCircle2
-        className="h-16 w-16 animate-pulse text-emerald-500"
+        className="h-16 w-16 animate-pulse text-aqua-text"
         strokeWidth={1.5}
         aria-hidden="true"
       />
       <div>
-        <p className="text-xl font-semibold text-ink">Got it.</p>
-        <p className="mt-2 text-sm text-sand-600">
-          One of us will reply within 24 hours.
-        </p>
+        <p className="text-ink text-xl font-semibold">Thanks, {name}.</p>
+        <p className="text-body mt-2 text-sm">We&apos;ll reply within one business day.</p>
       </div>
-      <a
-        href="/audit"
-        className="mt-2 inline-flex items-center rounded-md bg-ink px-6 py-3 text-sm font-medium text-sand-50 transition hover:bg-ink/90"
-      >
-        Book a free 15-min audit
-      </a>
+      <Button href="/audit">Book a free audit</Button>
     </div>
   )
 }
@@ -138,7 +132,7 @@ export function ContactForm() {
       : null
 
   if (serverState?.success) {
-    return <SuccessState />
+    return <SuccessState name={getValues('name')} />
   }
 
   return (
@@ -219,7 +213,7 @@ export function ContactForm() {
         <div>
           <label htmlFor="websiteUrl" className={labelBase}>
             Website{' '}
-            <span className="font-normal text-sand-400">(optional)</span>
+            <span className="font-normal text-mute">(optional)</span>
           </label>
           <input
             {...register('websiteUrl')}
@@ -249,10 +243,10 @@ export function ContactForm() {
                 <label
                   key={opt.value}
                   className={[
-                    'flex cursor-pointer items-center gap-2 rounded-md border px-3 py-2.5 text-sm transition select-none',
+                    'flex cursor-pointer items-center gap-2 rounded-[var(--radius-md)] border px-3 py-2.5 text-sm transition select-none',
                     checked
-                      ? 'border-ink bg-ink text-sand-50'
-                      : 'border-sand-200 bg-white text-ink hover:border-ink/40',
+                      ? 'border-ink bg-ink text-bg'
+                      : 'border-line bg-bg text-ink hover:border-aqua-text',
                   ].join(' ')}
                 >
                   <input
@@ -288,7 +282,7 @@ export function ContactForm() {
       {/* Budget */}
       <div>
         <fieldset>
-          <legend className={labelBase}>Budget</legend>
+          <legend className={labelBase}>Budget range</legend>
           <div className="mt-2 flex flex-wrap gap-2">
             {BUDGET_OPTIONS.map((opt) => {
               const current = watch('budget')
@@ -299,8 +293,8 @@ export function ContactForm() {
                   className={[
                     'flex cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-sm transition select-none',
                     selected
-                      ? 'border-ink bg-ink text-sand-50'
-                      : 'border-sand-200 bg-white text-ink hover:border-ink/40',
+                      ? 'border-ink bg-ink text-bg'
+                      : 'border-line bg-bg text-ink hover:border-aqua-text',
                   ].join(' ')}
                 >
                   <input
@@ -333,7 +327,7 @@ export function ContactForm() {
       {/* Timeline */}
       <div>
         <label htmlFor="timeline" className={labelBase}>
-          Timeline
+          When do you want to start?
         </label>
         <select
           {...register('timeline')}
@@ -343,7 +337,7 @@ export function ContactForm() {
           defaultValue=""
         >
           <option value="" disabled>
-            Pick one...
+            Pick one
           </option>
           {TIMELINE_OPTIONS.map((opt) => (
             <option key={opt.value} value={opt.value}>
@@ -362,7 +356,7 @@ export function ContactForm() {
       <div>
         <label htmlFor="notes" className={labelBase}>
           Anything else?{' '}
-          <span className="font-normal text-sand-400">(optional)</span>
+          <span className="font-normal text-mute">(optional)</span>
         </label>
         <textarea
           {...register('notes')}
@@ -382,7 +376,7 @@ export function ContactForm() {
 
       {/* Global server error */}
       {serverGlobalError && (
-        <p className="rounded-md bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">
+        <p className="text-ink border-l-2 border-[var(--color-error)] bg-bg-2 px-4 py-3 text-sm" role="alert">
           {serverGlobalError}
         </p>
       )}
@@ -396,7 +390,7 @@ export function ContactForm() {
           // Trigger client-side validation on manual submit click
           await trigger()
         }}
-        className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-ink px-8 py-4 text-sm font-semibold text-sand-50 transition hover:bg-ink/90 disabled:cursor-not-allowed disabled:opacity-60"
+        className="bg-aqua text-night inline-flex w-full items-center justify-center gap-2 rounded-[var(--radius-md)] px-8 py-4 text-sm font-semibold transition-colors hover:bg-[#a6dfe1] disabled:cursor-not-allowed disabled:opacity-60"
       >
         {isPending ? (
           <>
@@ -404,7 +398,7 @@ export function ContactForm() {
             Sending...
           </>
         ) : (
-          "Send message"
+          'Send brief'
         )}
       </button>
     </form>

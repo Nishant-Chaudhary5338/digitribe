@@ -1,29 +1,20 @@
-import type { ReactNode } from "react";
+import type { ReactNode } from 'react'
 
 interface FormFieldProps {
-  label: string;
-  error?: string;
-  required?: boolean;
-  children: ReactNode;
-  htmlFor?: string;
+  label: string
+  error?: string
+  required?: boolean
+  children: ReactNode
+  htmlFor?: string
 }
 
-export default function FormField({
-  label,
-  error,
-  required,
-  children,
-  htmlFor,
-}: FormFieldProps) {
+export default function FormField({ label, error, required, children, htmlFor }: FormFieldProps) {
   return (
     <div className="flex flex-col gap-1.5">
-      <label
-        htmlFor={htmlFor}
-        className="text-sm font-medium text-[#f0ede5]"
-      >
+      <label htmlFor={htmlFor} className="text-ink text-sm font-medium">
         {label}
         {required && (
-          <span aria-hidden className="text-[#ff5b3a] ml-0.5">
+          <span aria-hidden className="text-aqua-text ml-0.5">
             *
           </span>
         )}
@@ -32,10 +23,13 @@ export default function FormField({
       {children}
 
       {error && (
-        <p role="alert" className="text-[#b91c1c] text-sm mt-1">
+        <p
+          role="alert"
+          className="text-ink mt-1 border-l-2 border-[var(--color-error)] pl-2 text-sm"
+        >
           {error}
         </p>
       )}
     </div>
-  );
+  )
 }

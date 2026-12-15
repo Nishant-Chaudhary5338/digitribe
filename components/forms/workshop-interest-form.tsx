@@ -48,14 +48,12 @@ export default function WorkshopInterestForm() {
   if (state === "success") {
     return (
       <div
-        className="rounded-xl border border-[#ff5b3a] bg-[#1a1f3a] px-6 py-5"
+        className="bg-surface border-aqua-text rounded-[var(--radius-lg)] border px-6 py-5"
         role="status"
         aria-live="polite"
       >
-        <p className="text-[#f0ede5] font-medium">You're on the list.</p>
-        <p className="text-[#c4c1b8] text-sm mt-1">
-          We'll reach out when registration opens.
-        </p>
+        <p className="text-ink font-medium">You&apos;re on the list.</p>
+        <p className="text-body mt-1 text-sm">We&apos;ll reach out when registration opens.</p>
       </div>
     );
   }
@@ -77,15 +75,14 @@ export default function WorkshopInterestForm() {
           required
           disabled={state === "loading"}
           autoComplete="email"
-          className="rounded-lg border border-[#2d3748] bg-[#1a1f3a] text-[#f0ede5] placeholder-[#c4c1b8] px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#ff5b3a] focus:border-transparent disabled:opacity-50 transition"
+          className="bg-bg border-line text-ink placeholder:text-mute focus:border-aqua-text rounded-[var(--radius-md)] border px-4 py-3 text-base transition-colors disabled:opacity-50"
         />
       </FormField>
 
       <button
         type="submit"
         disabled={state === "loading"}
-        className="btn-primary self-start font-medium text-sm px-6 py-3 disabled:opacity-60 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-(--color-accent) focus-visible:ring-offset-2"
-        style={{ background: 'var(--color-accent)', color: 'var(--color-text-primary)', fontFamily: 'inherit' }}
+        className="bg-aqua text-night self-start rounded-[var(--radius-md)] px-6 py-3 text-sm font-semibold transition-colors hover:bg-[#a6dfe1] disabled:opacity-60"
       >
         {state === "loading" ? "Sending..." : "Notify me"}
       </button>
