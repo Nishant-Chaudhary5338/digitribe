@@ -1,7 +1,7 @@
 /**
- * /llms.txt — declares the site to LLMs and AI search (the llms.txt convention).
+ * /llms.txt, declares the site to LLMs and AI search (the llms.txt convention).
  * Generated from the product registry so it stays in sync with the storefront.
- * This is the same artifact our own Agent-Ready Kit produces — we ship it too.
+ * This is the same artifact our own Agent-Ready Kit produces, we ship it too.
  */
 import { PRODUCT_REGISTRY } from '@/lib/store/products'
 import { productSeo } from '@/lib/store/seo'

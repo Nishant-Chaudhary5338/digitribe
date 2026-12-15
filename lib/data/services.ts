@@ -22,7 +22,7 @@ export const services: Service[] = [
     category: 'build',
     oneLiner: 'A single high-converting page, designed and built in two weeks.',
     description:
-      'Ideal for product launches, campaign pages, or testing a new offer. We design and build from scratch — copy-ready, mobile-first, Lighthouse-clean.',
+      'Ideal for product launches, campaign pages, or testing a new offer. We design and build from scratch, copy-ready, mobile-first, Lighthouse-clean.',
     scope: [
       'One-page design (Figma) + full build',
       'Mobile-first, responsive at all breakpoints',
@@ -42,7 +42,7 @@ export const services: Service[] = [
     category: 'build',
     oneLiner: 'A 5–7 page site that converts. Built to perform, not just look good.',
     description:
-      'For brands that need a credibility-grade marketing presence. We handle design, copy architecture, build, and deployment — you get a site that loads fast and converts.',
+      'For brands that need a credibility-grade marketing presence. We handle design, copy architecture, build, and deployment, you get a site that loads fast and converts.',
     scope: [
       '5–7 pages (Home, About, Services, Contact, etc.)',
       'Full design in Figma before build',
@@ -62,7 +62,7 @@ export const services: Service[] = [
     slug: 'shopify-build',
     name: 'Shopify Build',
     category: 'build',
-    oneLiner: 'Product-grade Shopify builds — custom theme or Shopify Plus migration.',
+    oneLiner: 'Product-grade Shopify builds, custom theme or Shopify Plus migration.',
     description:
       "We build Shopify stores that perform. Whether it's a custom theme from scratch, a performance-focused rebuild, or a Shopify Plus migration, we handle the full SDLC.",
     scope: [
@@ -90,7 +90,7 @@ export const services: Service[] = [
       'For founders who need more than a marketing site. We design and build web apps with the same engineering standards we used inside large product organizations.',
     scope: [
       'Full-stack Next.js or React SPA',
-      'TypeScript strict — no shortcuts',
+      'TypeScript strict, no shortcuts',
       'Auth, database, and API design',
       'Component library setup',
       'CI/CD pipeline and deployment',
@@ -109,7 +109,7 @@ export const services: Service[] = [
     category: 'automate',
     oneLiner: 'AI-native automation workflows that save your team real hours every week.',
     description:
-      'We build the internal automations that agencies charge a premium for and then call "AI strategy." Weekly reporting, lead scoring, content pipelines, client comms — built and documented so your team can run them.',
+      'We build the internal automations that agencies charge a premium for and then call "AI strategy." Weekly reporting, lead scoring, content pipelines, client comms, built and documented so your team can run them.',
     scope: [
       'Automation audit (what to build first)',
       'Full workflow design and build',
@@ -128,9 +128,9 @@ export const services: Service[] = [
     slug: 'ai-readiness-sprint',
     name: 'AI Readiness Sprint',
     category: 'automate',
-    oneLiner: 'A focused audit of where AI agents and MCP create real ROI — with a build roadmap.',
+    oneLiner: 'A focused audit of where AI agents and MCP create real ROI, with a build roadmap.',
     description:
-      'One week to map where AI actually earns its keep in your business. We audit your tools, data, and workflows, then deliver a prioritized roadmap of agent and MCP opportunities scored by effort and impact — no hype, just what is worth building.',
+      'One week to map where AI actually earns its keep in your business. We audit your tools, data, and workflows, then deliver a prioritized roadmap of agent and MCP opportunities scored by effort and impact, no hype, just what is worth building.',
     scope: [
       'Workflow + tooling audit (where AI fits, where it does not)',
       'Agent + MCP opportunity map, scored by effort/impact',
@@ -148,12 +148,12 @@ export const services: Service[] = [
     name: 'AI Agent Development',
     category: 'automate',
     oneLiner:
-      'A task-specific AI agent — lead research, support triage, content ops — wired into your stack.',
+      'A task-specific AI agent, lead research, support triage, content ops, wired into your stack.',
     description:
-      'We design and build a production AI agent that does one job well: lead research, support triage, content operations, internal Q&A over your docs. Built on Claude and the AI SDK with proper evals, guardrails, and observability — not a brittle prompt in a Zapier step.',
+      'We design and build a production AI agent that does one job well: lead research, support triage, content operations, internal Q&A over your docs. Built on Claude and the AI SDK with proper evals, guardrails, and observability, not a brittle prompt in a Zapier step.',
     scope: [
       'Use-case scoping and success metrics',
-      'Agent design — tools, memory, guardrails',
+      'Agent design, tools, memory, guardrails',
       'Integration with your stack (CRM, docs, APIs)',
       'Evals and a test harness so quality is measurable',
       'Deployment, monitoring, and team handoff',
@@ -172,7 +172,7 @@ export const services: Service[] = [
     oneLiner:
       'A bespoke MCP server that connects your tools and data to Claude, Cursor, and any AI client.',
     description:
-      'We build a Model Context Protocol server that exposes your internal tools, data, and actions to any MCP-compatible AI client — Claude, Cursor, or your own agents. Typed tool definitions, auth done right, and a codebase your team can extend without reverse-engineering it.',
+      'We build a Model Context Protocol server that exposes your internal tools, data, and actions to any MCP-compatible AI client, Claude, Cursor, or your own agents. Typed tool definitions, auth done right, and a codebase your team can extend without reverse-engineering it.',
     scope: [
       'MCP server in Node + TypeScript (tools, resources, prompts)',
       'Auth and secrets handled to production standard',
@@ -193,7 +193,7 @@ export const services: Service[] = [
     category: 'grow',
     oneLiner: 'Paid social that pays for itself. Monthly management, weekly reporting.',
     description:
-      'We run Meta campaigns for DTC and SaaS brands. Strategy, creative briefs, audience architecture, testing frameworks, and weekly optimization — all managed by someone who does this at operator level, not as a managed service checkbox.',
+      'We run Meta campaigns for brands that sell online. Strategy, creative briefs, audience architecture, testing frameworks, and weekly optimization, all managed by someone who does this at operator level, not as a managed service checkbox.',
     scope: [
       'Campaign strategy and architecture',
       'Creative briefs (your team or ours)',
@@ -234,7 +234,7 @@ export const services: Service[] = [
     slug: 'seo-audit',
     name: 'SEO Audit + Optimization',
     category: 'grow',
-    oneLiner: 'A real SEO audit — technical, on-page, and content — with a fix plan.',
+    oneLiner: 'A real SEO audit, technical, on-page, and content, with a fix plan.',
     description:
       'We audit your site end-to-end: technical health, on-page signals, content gaps, and backlink profile. You get a prioritized punch list and the option to have us implement the fixes.',
     scope: [
@@ -253,9 +253,9 @@ export const services: Service[] = [
     slug: 'content-calendar',
     name: 'Content Calendar + Social',
     category: 'grow',
-    oneLiner: 'A monthly content operation — strategy, calendar, and distribution.',
+    oneLiner: 'A monthly content operation, strategy, calendar, and distribution.',
     description:
-      'We plan and manage a monthly content operation for LinkedIn, Twitter/X, and email. Strategy, calendar, copy briefs, and distribution — aligned with your paid acquisition so everything tells the same story.',
+      'We plan and manage a monthly content operation for LinkedIn, Twitter/X, and email. Strategy, calendar, copy briefs, and distribution, aligned with your paid acquisition so everything tells the same story.',
     scope: [
       'Content strategy and ICP messaging',
       'Monthly editorial calendar',
@@ -272,9 +272,9 @@ export const services: Service[] = [
     slug: 'design-sprint',
     name: 'Design Sprint',
     category: 'design',
-    oneLiner: 'Focused design work — brand refresh, UX audit, or visual system.',
+    oneLiner: 'Focused design work, brand refresh, UX audit, or visual system.',
     description:
-      "One to four weeks of focused design work. Whether it's a brand identity refresh, a UX audit of your product, a new visual system, or a suite of ad creatives — we lead it design-systems-first, research before pixels.",
+      "One to four weeks of focused design work. Whether it's a brand identity refresh, a UX audit of your product, a new visual system, or a suite of ad creatives, we lead it design-systems-first, research before pixels.",
     scope: [
       'Scope aligned to your need in kickoff',
       'Delivered in Figma with handoff-ready specs',

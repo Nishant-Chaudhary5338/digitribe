@@ -1,5 +1,5 @@
 /**
- * Storefront preview data — the "see quality before paying" lever (doc 03 §1).
+ * Storefront preview data, the "see quality before paying" lever (doc 03 §1).
  * Each product shows a real mini-artifact in its card. These are sanitized
  * sample shapes per product until live sample outputs are wired in.
  */
@@ -42,7 +42,7 @@ export const PREVIEWS: Record<string, Preview> = {
   'ad-hook-generator': {
     kind: 'list',
     items: [
-      'Stop scrolling — your skin barrier is begging',
+      'Stop scrolling, your skin barrier is begging',
       'We tested 1,200 hooks so you don’t have to',
       'The 3-second test 90% of ads fail',
     ],
@@ -60,9 +60,9 @@ export const PREVIEWS: Record<string, Preview> = {
   'positioning-generator': {
     kind: 'list',
     items: [
-      'Category — AI-native CRO',
-      'For — Series-A SaaS founders',
-      'Against — generic agencies',
+      'Category, AI-native CRO',
+      'For, Series-A SaaS founders',
+      'Against, generic agencies',
     ],
   },
   'dtc-email-flows': {
@@ -125,7 +125,7 @@ export const PREVIEWS: Record<string, Preview> = {
   },
 
   // ── In-progress products (backend in a parallel session). Slugs are the
-  //    handshake — keep these IN SYNC with PRODUCT_REGISTRY when it registers them.
+  //    handshake, keep these IN SYNC with PRODUCT_REGISTRY when it registers them.
   //    See FUTURE-PRODUCTS-PLAN.md / NEW-PRODUCTS-HANDSHAKE.md.
   'blast-radius-analyser': {
     kind: 'grade',

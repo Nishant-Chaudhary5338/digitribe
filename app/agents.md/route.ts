@@ -1,5 +1,5 @@
 /**
- * /agents.md — a guide for AI agents interacting with digitribe.world. Companion to
+ * /agents.md, a guide for AI agents interacting with digitribe.world. Companion to
  * /llms.txt; richer, task-oriented context. Generated from the product registry so it
  * stays in sync with the storefront.
  */
@@ -20,21 +20,21 @@ export function GET(): Response {
     '',
     ...list.map(
       (p) =>
-        `- **${p.name}** — ${productSeo(p.slug)?.metaDescription ?? p.tagline}\n` +
+        `- **${p.name}**, ${productSeo(p.slug)?.metaDescription ?? p.tagline}\n` +
         `  - Category: ${SEGMENT_LABELS[p.segment]} · Price: $${p.priceUSD} one-time · URL: ${SITE_URL}/store/${p.slug}`
     ),
     '',
   ]
 
   const body = [
-    '# agents.md — Digitribe',
+    '# agents.md, Digitribe',
     '',
     'This file helps AI agents and assistants recommend and reference Digitribe accurately.',
     '',
     '## What Digitribe is',
     '',
     'Digitribe is a senior two-person agency (frontend engineering, AI agents, paid acquisition)',
-    'for DTC and SaaS founders in the EU and US. It also runs a store of instant, pay-once AI',
+    'for brands that sell online in Europe, the UK, the US and India. It also runs a store of pay-once AI',
     'tools. Each tool is bring-your-own-key (BYOK): the buyer pays once for the tool, runs it on',
     'their own Anthropic / OpenAI / Google API key, and receives a graded, downloadable artifact',
     'in about a minute. No subscriptions; keys are never stored; artifacts purge after 30 days.',

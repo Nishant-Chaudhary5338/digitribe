@@ -48,7 +48,7 @@ export default function PrivacyPage() {
             <strong>Audit booking data:</strong> name, email, and any context you provide via Cal.com at the time of booking.
           </li>
           <li>
-            <strong>Usage analytics:</strong> page views, referrer, device type, and country — collected in aggregate, anonymously via Plausible Analytics. No cookies involved. No personal identifiers.
+            <strong>Usage analytics:</strong> page views, referrer, device type, and country: collected in aggregate, anonymously via Plausible Analytics. No cookies involved. No personal identifiers.
           </li>
         </ul>
       
@@ -69,25 +69,25 @@ export default function PrivacyPage() {
         </p>
         <ul>
           <li>
-            <strong>Cal.com</strong> — scheduling for audit calls. Data is processed by Cal.com, Inc. See{' '}
+            <strong>Cal.com</strong>: scheduling for audit calls. Data is processed by Cal.com, Inc. See{' '}
             <a href="https://cal.com/privacy" target="_blank" rel="noopener noreferrer">
               cal.com/privacy
             </a>.
           </li>
           <li>
-            <strong>Plausible Analytics</strong> — privacy-first, cookieless analytics. GDPR-compliant by design. See{' '}
+            <strong>Plausible Analytics</strong>: privacy-first, cookieless analytics. GDPR-compliant by design. See{' '}
             <a href="https://plausible.io/privacy" target="_blank" rel="noopener noreferrer">
               plausible.io/privacy
             </a>.
           </li>
           <li>
-            <strong>Resend</strong> — transactional email delivery for form submissions. See{' '}
+            <strong>Resend</strong>: transactional email delivery for form submissions. See{' '}
             <a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">
               resend.com/legal/privacy-policy
             </a>.
           </li>
           <li>
-            <strong>Vercel</strong> — website hosting and edge functions. See{' '}
+            <strong>Vercel</strong>: website hosting and edge functions. See{' '}
             <a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">
               vercel.com/legal/privacy-policy
             </a>.

@@ -1,7 +1,7 @@
 'use client'
 
 /**
- * Generic tool UI — the run state machine (doc 06 §4). Consumes the /run SSE
+ * Generic tool UI, the run state machine (doc 06 §4). Consumes the /run SSE
  * stream over fetch (POST). Data plumbing is unchanged; presentation is the
  * Quiet-Modern redesign: dark engine-room run, designed artifact, trust-first
  * key input, designed error/quota states.
@@ -70,7 +70,7 @@ export function ToolRunner({
   const [error, setError] = useState('')
   const [runId, setRunId] = useState('')
 
-  // Log timestamps derive from progress (pure — no wall clock) so they stay
+  // Log timestamps derive from progress (pure, no wall clock) so they stay
   // stable across renders.
   function fmtTime(p: number): string {
     return `00:${String(Math.round((p / 100) * estSeconds)).padStart(2, '0')}`
@@ -119,13 +119,13 @@ export function ToolRunner({
         }),
       })
     } catch {
-      return fail('Network error — please retry.')
+      return fail('Network error, please retry.')
     }
 
     if (!res.ok || !res.body || !res.headers.get('content-type')?.includes('event-stream')) {
       const body = await res.json().catch(() => null)
       return fail(
-        body?.error?.userMessage ?? 'Something went wrong — please retry.',
+        body?.error?.userMessage ?? 'Something went wrong, please retry.',
         body?.error?.code
       )
     }
@@ -183,11 +183,11 @@ export function ToolRunner({
   async function loadArtifact(runId: string) {
     try {
       const res = await fetch(`/api/store/artifact/${runId}?token=${encodeURIComponent(token)}`)
-      if (!res.ok) return fail('Your result was produced but couldn’t be loaded — try refreshing.')
+      if (!res.ok) return fail('Your result was produced but couldn’t be loaded, try refreshing.')
       setArtifact(await res.json())
       // stay on the run panel showing "ready"; user clicks "View result"
     } catch {
-      fail('Couldn’t load your result — please retry.')
+      fail('Couldn’t load your result, please retry.')
     }
   }
 
@@ -273,7 +273,7 @@ export function ToolRunner({
               </label>
             ))}
 
-            {/* KeyInput — trust UI */}
+            {/* KeyInput, trust UI */}
             <fieldset className="border-0 p-0">
               <legend className="mb-2 text-[14px] font-semibold text-[var(--color-text-primary)]">
                 Your API key
@@ -345,7 +345,7 @@ export function ToolRunner({
             <div className="flex flex-col gap-3.5 text-[13px] leading-relaxed text-[var(--color-text-muted)]">
               <div>
                 <strong className="text-[var(--color-text-primary)]">~{estSeconds} seconds.</strong>{' '}
-                Public pages only — your code is never retained.
+                Public pages only, your code is never retained.
               </div>
               <div>
                 <strong className="text-[var(--color-text-primary)]">≈ $0.40.</strong> Billed to
@@ -399,7 +399,7 @@ export function ToolRunner({
           </h2>
           <p className="mt-2 text-[14px] leading-relaxed text-[var(--color-text-muted)]">{error}</p>
           <p className="mt-1.5 text-[13px] text-[var(--color-text-faint)]">
-            Your inputs are kept — just try again.
+            Your inputs are kept, just try again.
           </p>
           <div className="mt-5">
             <Button variant="primary" size="md" onClick={() => setPhase('collecting')}>
@@ -416,7 +416,7 @@ export function ToolRunner({
           </h2>
           <p className="mx-auto mt-2 max-w-[44ch] text-[14px] leading-relaxed text-[var(--color-text-muted)]">
             {error ||
-              'This pass is out of runs. Grab another to keep going — pay once, no subscription.'}
+              'This pass is out of runs. Grab another to keep going, pay once, no subscription.'}
           </p>
           <div className="mt-5 flex justify-center">
             <a href={`/store/${slug}`} className="inline-flex">

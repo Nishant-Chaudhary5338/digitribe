@@ -1,5 +1,5 @@
 /**
- * Storefront — editorial showcase, not a flat grid (doc 03 §1). Two audience
+ * Storefront, editorial showcase, not a flat grid (doc 03 §1). Two audience
  * segments, each card carries a real artifact preview. Lists the 15 ready
  * products (the internal demo is excluded). Future products: see
  * docs/store/handoff-redesign/FUTURE-PRODUCTS-PLAN.md.
@@ -13,11 +13,11 @@ import { SITE_URL, SITE_NAME } from '../../../lib/utils/constants'
 import { storeIsLive } from '../../../lib/store/launch'
 
 const STORE_DESCRIPTION =
-  'Self-serve AI tools for founders and builders. Buy once, run on your own API key, and walk away with a graded, downloadable artifact — no subscriptions, no chat blobs.'
+  'Self-serve AI tools for founders and builders. Buy once, run on your own API key, and walk away with a graded, downloadable artifact, no subscriptions, no chat blobs.'
 
 export const metadata: Metadata = {
-  // `absolute` skips the root "%s — Digitribe" template (it already ends in the brand).
-  title: { absolute: 'Instant AI Tools You Run on Your Own Key — Digitribe Store' },
+  // `absolute` skips the root "%s, Digitribe" template (it already ends in the brand).
+  title: { absolute: 'Instant AI Tools You Run on Your Own Key, Digitribe Store' },
   description: STORE_DESCRIPTION,
   keywords: [
     'AI tools',
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: `${SITE_URL}/store` },
   openGraph: {
-    title: 'Digitribe Store — Instant AI Tools, Pay Once',
+    title: 'Digitribe Store, Instant AI Tools, Pay Once',
     description: STORE_DESCRIPTION,
     url: `${SITE_URL}/store`,
     siteName: SITE_NAME,
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Digitribe Store — Instant AI Tools, Pay Once',
+    title: 'Digitribe Store, Instant AI Tools, Pay Once',
     description: STORE_DESCRIPTION,
   },
 }
@@ -136,7 +136,7 @@ export default function StorePage() {
         index="01"
         id="business"
         title="For businesses & founders"
-        blurb="Get found by AI agents and convert the humans who still click. DTC and SaaS."
+        blurb="Get recommended by AI assistants and convert the people who still click."
         audience="business"
       />
       <Segment

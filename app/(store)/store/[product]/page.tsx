@@ -1,5 +1,5 @@
 /**
- * Product sales page (doc 03 §1/§7) — the "see quality before paying" surface.
+ * Product sales page (doc 03 §1/§7), the "see quality before paying" surface.
  * Generic over every ready product: outcome hero + artifact preview + how/FAQ +
  * cross-sell. Buy wires to the existing Polar checkout via BuyButton.
  */
@@ -40,7 +40,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { product } = await params
   const p = ready(product)
-  if (!p) return { title: 'Not found — Digitribe Store', robots: { index: false, follow: false } }
+  if (!p) return { title: 'Not found, Digitribe Store', robots: { index: false, follow: false } }
   return productMetadata(p)
 }
 
@@ -48,7 +48,7 @@ const HOW_STEPS = [
   {
     no: '01',
     title: 'Paste your input',
-    body: 'Drop in your URL, config or prompt. Public pages only — nothing private is retained.',
+    body: 'Drop in your URL, config or prompt. Public pages only, nothing private is retained.',
   },
   {
     no: '02',
@@ -58,7 +58,7 @@ const HOW_STEPS = [
   {
     no: '03',
     title: 'Get your artifact',
-    body: 'A graded, prioritized report with copy-ready files and a branded PDF — in about a minute.',
+    body: 'A graded, prioritized report with copy-ready files and a branded PDF, in about a minute.',
   },
 ]
 
@@ -70,7 +70,7 @@ function faqs(p: { priceUSD: number; runsPerPurchase: number }) {
     },
     {
       q: 'What does a run actually cost me?',
-      a: `The $${p.priceUSD} is one-time for the tool. The AI runs on your key — typically about $0.40 per run. We show the exact cost after each run.`,
+      a: `The $${p.priceUSD} is one-time for the tool. The AI runs on your key, typically about $0.40 per run. We show the exact cost after each run.`,
     },
     {
       q: 'Is this a subscription?',
@@ -78,7 +78,7 @@ function faqs(p: { priceUSD: number; runsPerPurchase: number }) {
     },
     {
       q: 'How is this different from asking ChatGPT?',
-      a: 'The output is a designed, graded artifact written against your real input — prioritized fixes and committable files, not a chat blob you reformat yourself.',
+      a: 'The output is a designed, graded artifact written against your real input, prioritized fixes and committable files, not a chat blob you reformat yourself.',
     },
   ]
 }

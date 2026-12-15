@@ -1,21 +1,21 @@
 /**
- * The product registry — the single source of truth for the storefront, pricing,
+ * The product registry, the single source of truth for the storefront, pricing,
  * routing, and Polar mapping. Canonical: contracts §3, platform-spec §3.
  *
  * Products register themselves here as they're built. The spine (checkout,
  * webhook, runner, storefront) reads only from this list + getProduct().
  *
- * Pricing note: `priceUSD` is DISPLAY ONLY — always charge against `polarProductId`.
+ * Pricing note: `priceUSD` is DISPLAY ONLY, always charge against `polarProductId`.
  */
 import type { ProductDef, ProductPipeline } from './types'
 
 export const PRODUCT_REGISTRY: ProductDef[] = [
-  // Demo product — the spine's end-to-end acceptance test (segment-0 S12).
+  // Demo product, the spine's end-to-end acceptance test (segment-0 S12).
   {
     slug: 'hello-store',
     name: 'Hello Store',
     segment: 1,
-    tagline: 'Paste text, get it restyled — the demo that proves the loop.',
+    tagline: 'Paste text, get it restyled, the demo that proves the loop.',
     priceUSD: 0,
     polarProductId: process.env['POLAR_HELLO_STORE_PRODUCT_ID'] ?? 'demo',
     model: 'byok-finite',
@@ -35,12 +35,12 @@ export const PRODUCT_REGISTRY: ProductDef[] = [
         unknown
       >,
   },
-  // Agent-Ready Kit — first real product (Segment 1).
+  // Agent-Ready Kit, first real product (Segment 1).
   {
     slug: 'agent-ready-kit',
     name: 'Agent-Ready Kit',
     segment: 1,
-    tagline: 'Paste a URL — get the llms.txt, agents.md, JSON-LD & MCP files AI agents need.',
+    tagline: 'Paste a URL, get the llms.txt, agents.md, JSON-LD & MCP files AI agents need.',
     priceUSD: 29,
     polarProductId: process.env['POLAR_AGENT_READY_KIT_PRODUCT_ID'] ?? 'agent-ready-kit',
     model: 'byok-finite',
@@ -58,12 +58,12 @@ export const PRODUCT_REGISTRY: ProductDef[] = [
       (await import('../../server/store/tools/agent-ready-kit'))
         .agentReadyPipeline as ProductPipeline<unknown, unknown>,
   },
-  // Conversion Teardown — Segment 6 (reuses the crawl spine; monetizes the free /audit).
+  // Conversion Teardown, Segment 6 (reuses the crawl spine; monetizes the free /audit).
   {
     slug: 'conversion-teardown',
     name: 'Conversion Teardown',
     segment: 6,
-    tagline: 'A senior CRO teardown of any landing page — prioritized, specific fixes.',
+    tagline: 'A senior CRO teardown of any landing page, prioritized, specific fixes.',
     priceUSD: 29,
     polarProductId: process.env['POLAR_CONVERSION_TEARDOWN_PRODUCT_ID'] ?? 'conversion-teardown',
     model: 'byok-finite',
@@ -81,7 +81,7 @@ export const PRODUCT_REGISTRY: ProductDef[] = [
       (await import('../../server/store/tools/conversion-teardown'))
         .conversionTeardownPipeline as ProductPipeline<unknown, unknown>,
   },
-  // Ad Hook Generator — Segment 6 (pure generation, no crawl; top-of-funnel tripwire).
+  // Ad Hook Generator, Segment 6 (pure generation, no crawl; top-of-funnel tripwire).
   {
     slug: 'ad-hook-generator',
     name: 'Ad Hook Generator',
@@ -104,7 +104,7 @@ export const PRODUCT_REGISTRY: ProductDef[] = [
       (await import('../../server/store/tools/ad-hook-generator'))
         .adHookPipeline as ProductPipeline<unknown, unknown>,
   },
-  // SaaS Pricing Teardown — Segment 6 (crawl-based).
+  // SaaS Pricing Teardown, Segment 6 (crawl-based).
   {
     slug: 'saas-pricing-teardown',
     name: 'SaaS Pricing-Page Teardown',
@@ -128,7 +128,7 @@ export const PRODUCT_REGISTRY: ProductDef[] = [
       (await import('../../server/store/tools/saas-pricing-teardown'))
         .saasPricingPipeline as ProductPipeline<unknown, unknown>,
   },
-  // Positioning Generator — Segment 6 (pure generation, dual DTC+SaaS).
+  // Positioning Generator, Segment 6 (pure generation, dual DTC+SaaS).
   {
     slug: 'positioning-generator',
     name: 'Positioning Generator',
@@ -152,7 +152,7 @@ export const PRODUCT_REGISTRY: ProductDef[] = [
       (await import('../../server/store/tools/positioning-generator'))
         .positioningPipeline as ProductPipeline<unknown, unknown>,
   },
-  // DTC Email-Flow Generator — Segment 6 (pure generation).
+  // DTC Email-Flow Generator, Segment 6 (pure generation).
   {
     slug: 'dtc-email-flows',
     name: 'DTC Email-Flow Generator',
@@ -175,7 +175,7 @@ export const PRODUCT_REGISTRY: ProductDef[] = [
       (await import('../../server/store/tools/dtc-email-flows'))
         .dtcEmailPipeline as ProductPipeline<unknown, unknown>,
   },
-  // Shopify Product-Page Optimizer — Segment 6 (crawl-based).
+  // Shopify Product-Page Optimizer, Segment 6 (crawl-based).
   {
     slug: 'shopify-pdp-optimizer',
     name: 'Shopify Product-Page Optimizer',
@@ -199,7 +199,7 @@ export const PRODUCT_REGISTRY: ProductDef[] = [
       (await import('../../server/store/tools/shopify-pdp-optimizer'))
         .shopifyPdpPipeline as ProductPipeline<unknown, unknown>,
   },
-  // Prompt → Eval Suite — Segment 4 (generation; produces downloadable files).
+  // Prompt → Eval Suite, Segment 4 (generation; produces downloadable files).
   {
     slug: 'prompt-eval-suite',
     name: 'Prompt → Eval Suite',
@@ -222,7 +222,7 @@ export const PRODUCT_REGISTRY: ProductDef[] = [
       (await import('../../server/store/tools/prompt-eval-suite'))
         .promptEvalPipeline as ProductPipeline<unknown, unknown>,
   },
-  // Grade My Agent — Segment 4 (generation; reliability scorecard).
+  // Grade My Agent, Segment 4 (generation; reliability scorecard).
   {
     slug: 'grade-my-agent',
     name: 'Grade My Agent',
@@ -245,7 +245,7 @@ export const PRODUCT_REGISTRY: ProductDef[] = [
       (await import('../../server/store/tools/grade-my-agent'))
         .gradeAgentPipeline as ProductPipeline<unknown, unknown>,
   },
-  // Golden-Dataset Generator — Segment 4 (generation; downloadable dataset).
+  // Golden-Dataset Generator, Segment 4 (generation; downloadable dataset).
   {
     slug: 'golden-dataset-generator',
     name: 'Golden-Dataset Generator',
@@ -268,7 +268,7 @@ export const PRODUCT_REGISTRY: ProductDef[] = [
       (await import('../../server/store/tools/golden-dataset-generator'))
         .goldenDatasetPipeline as ProductPipeline<unknown, unknown>,
   },
-  // Regression Guard — Segment 4 (generation; CI test file + workflow).
+  // Regression Guard, Segment 4 (generation; CI test file + workflow).
   {
     slug: 'regression-guard',
     name: 'Regression Guard',
@@ -291,13 +291,13 @@ export const PRODUCT_REGISTRY: ProductDef[] = [
       (await import('../../server/store/tools/regression-guard'))
         .regressionGuardPipeline as ProductPipeline<unknown, unknown>,
   },
-  // Scan My MCP Server — Segment 3 flagship (analysis over a pasted config).
+  // Scan My MCP Server, Segment 3 flagship (analysis over a pasted config).
   {
     slug: 'scan-my-mcp',
     name: 'Scan My MCP Server',
     segment: 3,
     tagline:
-      'Security scan of your MCP server: injection, tool-poisoning, over-privilege — with fixes.',
+      'Security scan of your MCP server: injection, tool-poisoning, over-privilege, with fixes.',
     priceUSD: 39,
     polarProductId: process.env['POLAR_SCAN_MY_MCP_PRODUCT_ID'] ?? 'scan-my-mcp',
     model: 'byok-finite',
@@ -316,7 +316,7 @@ export const PRODUCT_REGISTRY: ProductDef[] = [
         unknown
       >,
   },
-  // MCP Hardening Kit — Segment 3 (generation; middleware files).
+  // MCP Hardening Kit, Segment 3 (generation; middleware files).
   {
     slug: 'mcp-hardening-kit',
     name: 'MCP Hardening Kit',
@@ -339,7 +339,7 @@ export const PRODUCT_REGISTRY: ProductDef[] = [
       (await import('../../server/store/tools/mcp-hardening-kit'))
         .mcpHardeningPipeline as ProductPipeline<unknown, unknown>,
   },
-  // Agent Prompt-Injection Test Suite — Segment 3 (generation; attack corpus + harness).
+  // Agent Prompt-Injection Test Suite, Segment 3 (generation; attack corpus + harness).
   {
     slug: 'agent-injection-suite',
     name: 'Agent Prompt-Injection Test Suite',
@@ -363,7 +363,7 @@ export const PRODUCT_REGISTRY: ProductDef[] = [
       (await import('../../server/store/tools/agent-injection-suite'))
         .agentInjectionPipeline as ProductPipeline<unknown, unknown>,
   },
-  // Tool-Permission Auditor — Segment 3 (least-privilege analysis; cheaper default model).
+  // Tool-Permission Auditor, Segment 3 (least-privilege analysis; cheaper default model).
   {
     slug: 'tool-permission-auditor',
     name: 'Tool-Permission Auditor',

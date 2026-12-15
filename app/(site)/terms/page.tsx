@@ -31,7 +31,7 @@ export default function TermsPage() {
     <LegalLayout title="Terms of Service" updated={LAST_UPDATED} toc={TOC}>
       <LegalSection id="acceptance-of-terms" title="1. Acceptance of terms">
         <p>
-          By engaging Digitribe for any service — whether through our website, email, or verbal agreement — you confirm that you have read, understood, and agreed to these Terms of Service. If you do not agree to these terms, do not proceed with an engagement.
+          By engaging Digitribe for any service: whether through our website, email, or verbal agreement: you confirm that you have read, understood, and agreed to these Terms of Service. If you do not agree to these terms, do not proceed with an engagement.
         </p>
       
       </LegalSection>
@@ -98,7 +98,7 @@ export default function TermsPage() {
           Digitribe&apos;s total liability for any claim arising out of or related to an engagement is limited to the total fees paid by the client for that engagement.
         </p>
         <p>
-          Digitribe is not liable for indirect, incidental, consequential, or punitive damages — including lost revenue, lost data, or lost business opportunities — arising from our services or any delay in delivery.
+          Digitribe is not liable for indirect, incidental, consequential, or punitive damages: including lost revenue, lost data, or lost business opportunities: arising from our services or any delay in delivery.
         </p>
       
       </LegalSection>
