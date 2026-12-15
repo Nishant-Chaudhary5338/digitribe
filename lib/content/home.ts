@@ -11,8 +11,6 @@ export type DiveStage = {
   link?: { label: string; href: string }
   /** deep stages sit on teal and deep water, so their text is white */
   deep: boolean
-  /** Labels for a pinned stage's phases, in order. */
-  phases?: string[]
 }
 
 export const DIVE_STAGES: DiveStage[] = [
@@ -31,7 +29,6 @@ export const DIVE_STAGES: DiveStage[] = [
     bold: 'that sell.',
     body: 'Shopify stores, marketing sites and custom web apps, fast to load and made to convert.',
     link: { label: 'Build services', href: '/services' },
-    phases: ['Online stores', 'Websites'],
     deep: true,
   },
   {

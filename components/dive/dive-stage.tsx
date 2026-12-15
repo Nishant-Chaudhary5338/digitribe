@@ -15,29 +15,6 @@ const SHADES: Record<string, string[]> = {
   ai: ['#0c3436'],
 }
 
-/** Thin progress lines, one per phase; each fills as its phase plays (--fN from DiveColor). */
-function PhaseLines({ labels, className }: { labels: string[]; className: string }) {
-  return (
-    <ol className={cn('mt-10 grid max-w-[520px] grid-cols-2 gap-6', className)} aria-label="Phases">
-      {labels.map((label, i) => (
-        <li
-          key={label}
-          className="text-sm font-medium"
-          style={{ opacity: `calc(0.45 + var(--p${i + 1}, ${i === 0 ? 1 : 0}) * 0.55)` }}
-        >
-          <span className="block h-px overflow-hidden bg-current/25">
-            <span
-              className="block h-full origin-left bg-current"
-              style={{ transform: `scaleX(var(--f${i + 1}, 0))` }}
-            />
-          </span>
-          <span className="mt-3 block">{label}</span>
-        </li>
-      ))}
-    </ol>
-  )
-}
-
 /** One full-screen stage of the Dive, set in the hero's type. */
 export function DiveStage({ s }: { s: StageData }) {
   const shades = SHADES[s.key] ?? ['#145559']
@@ -103,7 +80,6 @@ export function DiveStage({ s }: { s: StageData }) {
               <p className={cn('mt-8 max-w-[40ch] text-xl font-medium lg:text-2xl', text)}>
                 {s.body}
               </p>
-              {pinned && s.phases ? <PhaseLines labels={s.phases} className={text} /> : null}
               {s.link ? (
                 <Link
                   href={s.link.href}

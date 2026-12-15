@@ -1,27 +1,38 @@
 import { FIGURE_ICONS } from './figure-icons'
 
-const RES = 128
+const SVG_NS = 'http://www.w3.org/2000/svg'
 
-/** Points along the strokes of one icon, in a unit square centred on 0 (y up). */
+/**
+ * Points spaced evenly along the real geometry of one icon (its paths, circles and rects),
+ * in a unit square centred on 0 with y up. Tracing the centre line keeps every shape exact.
+ */
 async function iconPoints(body: string, count: number) {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="${RES}" height="${RES}" fill="none" stroke="#000" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`
-  const img = new Image()
-  img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`
-  await img.decode()
-  const c = document.createElement('canvas')
-  c.width = c.height = RES
-  const x = c.getContext('2d', { willReadFrequently: true })!
-  x.drawImage(img, 0, 0)
-  const data = x.getImageData(0, 0, RES, RES).data
-  const ink: number[] = []
-  for (let py = 0; py < RES; py++)
-    for (let px = 0; px < RES; px++) if (data[(py * RES + px) * 4 + 3]! > 120) ink.push(px, py)
+  const svg = document.createElementNS(SVG_NS, 'svg')
+  svg.setAttribute('viewBox', '0 0 24 24')
+  svg.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden;visibility:hidden'
+  svg.innerHTML = body
+  document.body.appendChild(svg)
+  const shapes = [
+    ...svg.querySelectorAll<SVGGeometryElement>('path,circle,rect,line,polyline,polygon,ellipse'),
+  ]
+  const lengths = shapes.map((e) => e.getTotalLength())
+  const total = lengths.reduce((a, b) => a + b, 0) || 1
+  const pts: number[] = []
+  shapes.forEach((el, i) => {
+    const len = lengths[i]!
+    const n = Math.max(3, Math.round((count * len) / total))
+    for (let j = 0; j < n; j++) {
+      const p = el.getPointAtLength(((j + 0.5) / n) * len)
+      pts.push(p.x / 24 - 0.5, 0.5 - p.y / 24)
+    }
+  })
+  svg.remove()
   const out = new Float32Array(count * 2)
-  const n = ink.length / 2
+  const have = pts.length / 2
   for (let i = 0; i < count; i++) {
-    const k = Math.floor(Math.random() * n) * 2
-    out[i * 2] = ink[k]! / RES - 0.5
-    out[i * 2 + 1] = 0.5 - ink[k + 1]! / RES
+    const k = Math.floor((i * have) / count) * 2
+    out[i * 2] = pts[k]!
+    out[i * 2 + 1] = pts[k + 1]!
   }
   return out
 }

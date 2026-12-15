@@ -52,7 +52,7 @@ function build({ T, scene, camera, el, small }: SceneCtx) {
   // the first FIG motes also form the Build figures: give them full, even brightness
   const FIG = Math.round(N * 0.75)
   for (let i = 0; i < FIG; i++) {
-    glowTint.set([0.86, 1, 1], i * 3)
+    glowTint.set([0.92, 1, 1], i * 3)
     inkTint.set([0.07, 0.38, 0.4], i * 3)
   }
   tint.set(glowTint)
@@ -76,7 +76,17 @@ function build({ T, scene, camera, el, small }: SceneCtx) {
     depthWrite: false,
     blending: T.AdditiveBlending,
   })
+  pGeo.setDrawRange(FIG, N - FIG)
   scene.add(new T.Points(pGeo, pMat))
+  // the figure motes: same buffers, their own layer, so they can grow and brighten as they gather
+  const fGeo = new T.BufferGeometry()
+  fGeo.setAttribute('position', pGeo.attributes.position!)
+  fGeo.setAttribute('color', pGeo.attributes.color!)
+  fGeo.setDrawRange(0, FIG)
+  const fMat = pMat.clone()
+  scene.add(new T.Points(fGeo, fMat))
+  const baseSize = pMat.size
+  const figSize = small ? 0.11 : 0.095
 
   // Bokeh: a few large, faint, out-of-focus orbs close to the lens
   const B = small ? 8 : 14
@@ -220,10 +230,14 @@ function build({ T, scene, camera, el, small }: SceneCtx) {
         inkMode = ink
         tint.set(ink ? inkTint : glowTint)
         pGeo.attributes.color!.needsUpdate = true
-        pMat.blending = ink ? T.NormalBlending : T.AdditiveBlending
-        pMat.needsUpdate = true
+        for (const m of [pMat, fMat]) {
+          m.blending = ink ? T.NormalBlending : T.AdditiveBlending
+          m.needsUpdate = true
+        }
       }
-      pMat.opacity = (ink ? 1 : 0.9) * enter * (1 - on * 0.55)
+      pMat.opacity = (ink ? 0.85 : 0.8) * enter * (1 - on * 0.55)
+      fMat.opacity = Math.min(1, pMat.opacity + form * 0.4)
+      fMat.size = baseSize + (figSize - baseSize) * form
       bMat.opacity = ink ? 0 : 0.07 * enter * (1 - on)
       for (let i = 0; i < B; i++) {
         const k = i * 3
@@ -272,8 +286,8 @@ function build({ T, scene, camera, el, small }: SceneCtx) {
             fy += figs[p]![i * 2 + 1]! * fw[p]!
           }
           // a slight shimmer so a figure stays alive while it holds
-          fx += Math.sin(t * 1.3 + i) * 0.012
-          fy += Math.cos(t * 1.1 + i * 1.7) * 0.012
+          fx += Math.sin(t * 1.3 + i) * 0.004
+          fy += Math.cos(t * 1.1 + i * 1.7) * 0.004
           gx += (fx - gx) * form
           gy += (fy - gy) * form
           gz += (0.4 - gz) * form
