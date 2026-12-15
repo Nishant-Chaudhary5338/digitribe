@@ -30,7 +30,7 @@ float figure(vec2 q){
   vec2 f=(q+wob-uFigP.xy)/uFigP.w+.5;
   if(f.x<0.||f.y<0.||f.x>1.||f.y>1.)return 0.;
   return texture2D(uFig,vec2(f.x,1.-f.y)).a*env;}
-float height(vec2 q,out float tint){return field(q,tint)+ripple(q)+figure(q)*.16;}
+float height(vec2 q,out float tint){return field(q,tint)+ripple(q)+figure(q)*.3;}
 void main(){
   vec2 uv=gl_FragCoord.xy/uRes;float as=uRes.x/uRes.y;
   vec2 q=vec2(uv.x*as,uv.y)*1.4;
@@ -40,18 +40,20 @@ void main(){
   float vy=height(q+vec2(0.,e),t3);
   vec3 nrm=normalize(vec3((v-vx)/e*.09,(v-vy)/e*.09,1.));
   float fg=figure(q);
-  vec3 col=mix(DEEP,AQUA,smoothstep(.3,.72,v));
+  vec3 col=mix(DEEP,AQUA,smoothstep(.12,.55,v));
   col=mix(col,CORAL,smoothstep(.55,.82,tint)*.85);
-  col=mix(col,PALE,smoothstep(.78,1.,v)*.45);
-  col=mix(col,mix(PALE,CORAL,.35),fg*.55);
-  col=mix(col,DEEP,smoothstep(.55,0.,uv.y)*.5);
+  col=mix(col,PALE,smoothstep(.62,.95,v)*.55);
+  col=mix(col,DEEP,smoothstep(.45,0.,uv.y)*.25);
   vec2 lp=vec2(.5+.25*cos(uT*.11),.6+.2*sin(uT*.08));
   vec3 L=normalize(vec3(lp-.5,.75));
-  float dif=.5+.42*max(dot(nrm,L),0.);
+  float dif=.68+.4*max(dot(nrm,L),0.);
   float spec=pow(max(dot(reflect(-L,nrm),vec3(0,0,1)),0.),28.);
-  col=col*dif+vec3(1.,.98,.95)*spec*(.28+fg*.25);
-  col=mix(col,DEEP*.7,smoothstep(.75,0.,length((uv-vec2(.05,.1))*vec2(1.,1.3)))*.45);
+  col=col*dif+vec3(1.,.98,.95)*spec*.3;
+  // figures: bright pearl-white with a coral blush and a soft glow, so they pop off the liquid
+  float lit=max(dot(nrm,L),0.);
+  vec3 figCol=mix(vec3(1.,.97,.94),CORAL,.18+.2*(1.-lit))*(.5+.65*lit)+vec3(1.)*spec*.9;
+  col=mix(col,figCol,smoothstep(.05,.55,fg)*.88);
+  col=mix(col,DEEP*.75,smoothstep(.72,0.,length((uv-vec2(.08,.22))*vec2(.9,1.4)))*.6);
   col=mix(col,TEAL,smoothstep(.18,0.,uv.y));
-  col=mix(col,DEEP*.8,smoothstep(.84,1.,uv.y)*.45);
   gl_FragColor=vec4(col,1.);
 }`

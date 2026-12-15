@@ -1,5 +1,5 @@
 /** Figures the liquid can raise on a click: animals and a few shapes, drawn as silhouettes. */
-const FIGURES = ['🐋', '🐬', '🐢', '🐙', '🦋', '🦉', '🐟', '🦩', '🐇', '🐘', '🦊', '🐈', '⭐', '🚀', '❤️', '🌙']
+const FIGURES = ['🐋', '🐬', '🐢', '🐙', '🦋', '🐟', '🦩', '🐇', '🐘', '🦊', '🐈', '⭐', '🚀', '❤️', '🌙']
 
 const SIZE = 256
 const EMOJI_FONT = '"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'
