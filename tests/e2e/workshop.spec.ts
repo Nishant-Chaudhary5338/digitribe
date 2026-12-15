@@ -27,14 +27,18 @@ test.describe('Workshop page', () => {
 
   test('form submit button is visible', async ({ page }) => {
     const submitBtn = page
-      .locator('form button[type="submit"], form button:has-text("Join"), form button:has-text("Sign"), form button:has-text("Get")')
+      .locator(
+        'form button[type="submit"], form button:has-text("Join"), form button:has-text("Sign"), form button:has-text("Get")'
+      )
       .first()
     await expect(submitBtn).toBeVisible()
   })
 
   test('submitting empty form shows a validation error', async ({ page }) => {
     const submitBtn = page
-      .locator('form button[type="submit"], form button:has-text("Join"), form button:has-text("Sign"), form button:has-text("Get")')
+      .locator(
+        'form button[type="submit"], form button:has-text("Join"), form button:has-text("Sign"), form button:has-text("Get")'
+      )
       .first()
     await submitBtn.click()
 

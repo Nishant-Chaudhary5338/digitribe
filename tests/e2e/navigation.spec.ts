@@ -22,9 +22,9 @@ test.describe('Nav — desktop (1280px)', () => {
     await expect(page).toHaveURL('/about')
   })
 
-  test('Contact link navigates to /contact', async ({ page }) => {
-    await page.click('header a[href="/contact"]')
-    await expect(page).toHaveURL('/contact')
+  test('Work link navigates to /work', async ({ page }) => {
+    await page.locator('header nav[aria-label="Main"] a[href="/work"]').first().click()
+    await expect(page).toHaveURL('/work')
   })
 
   test('"book audit" CTA links to /audit', async ({ page }) => {
@@ -42,23 +42,22 @@ test.describe('Nav — mobile (375px)', () => {
   })
 
   test('mobile menu button is visible', async ({ page }) => {
-    const btn = page.locator('button[aria-label="Open menu"]').first()
+    const btn = page.getByRole('button', { name: /^menu$/i })
     await expect(btn).toBeVisible()
   })
 
   test('mobile drawer opens and shows audit link', async ({ page }) => {
-    await page.locator('button[aria-label="Open menu"]').first().click()
+    await page.getByRole('button', { name: /^menu$/i }).click()
     // Wait for the nav menu dialog (distinct from cookie banner dialog)
-    await page.waitForSelector('[aria-label="Mobile navigation menu"]', { timeout: 3000 })
-    const auditLink = page.locator('[aria-label="Mobile navigation menu"] a[href="/audit"]').first()
+    await expect(page.locator('nav[aria-label="Mobile"]')).toBeVisible()
+    const auditLink = page.locator('#mobile-menu a[href="/audit"]').first()
     await expect(auditLink).toBeVisible()
   })
 
   test('mobile drawer closes on close button click', async ({ page }) => {
-    await page.locator('button[aria-label="Open menu"]').first().click()
-    await page.waitForSelector('[aria-label="Mobile navigation menu"]', { timeout: 3000 })
-    await page.locator('button[aria-label="Close menu"]').first().click()
-    // Nav menu is unmounted from DOM on close
-    await page.waitForSelector('[aria-label="Mobile navigation menu"]', { state: 'detached', timeout: 3000 })
+    await page.getByRole('button', { name: /^menu$/i }).click()
+    await expect(page.locator('nav[aria-label="Mobile"]')).toBeVisible()
+    await page.getByRole('button', { name: /^close$/i }).click()
+    await expect(page.locator('nav[aria-label="Mobile"]')).toBeHidden()
   })
 })

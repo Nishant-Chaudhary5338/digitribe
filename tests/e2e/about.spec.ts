@@ -15,23 +15,8 @@ test.describe('About page', () => {
     await expect(h1).toBeVisible()
   })
 
-  test('founder cards are present', async ({ page }) => {
-    // FoundersGrid full variant — heading "Senior practitioners. Direct contact. No layers."
-    // is unique to this section (HeroPage also has "The tribe" but no h3 founder names).
-    const founderSection = page
-      .locator('section')
-      .filter({ hasText: 'Senior practitioners' })
-      .first()
-    await expect(founderSection).toBeVisible()
-
-    // Scroll the section into view so Framer Motion reveals children
-    await founderSection.scrollIntoViewIfNeeded()
-    await page.waitForTimeout(600)
-
-    // FullCard renders one h3 per founder
-    const founderNames = founderSection.locator('h3')
-    const count = await founderNames.count()
-    expect(count).toBeGreaterThanOrEqual(2)
+  test('does not show a personal name', async ({ page }) => {
+    await expect(page.locator('main')).not.toContainText(/nishant/i)
   })
 
   test('"What we don\'t do" / "not for everyone" section is present', async ({ page }) => {
@@ -53,8 +38,7 @@ test.describe('About page', () => {
   })
 
   test('principles section is present', async ({ page }) => {
-    const principles = page.locator('text=Three principles').first()
-    await expect(principles).toBeVisible()
+    await expect(page.locator('section[aria-label="Principles"]')).toBeVisible()
   })
 
   test('audit CTA link is present', async ({ page }) => {

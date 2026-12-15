@@ -7,7 +7,7 @@ test.describe('Home (/)', () => {
   })
 
   test('page renders with correct title', async ({ page }) => {
-    await expect(page).toHaveTitle(/DTC.*Digitribe|Digitribe.*DTC/i)
+    await expect(page).toHaveTitle(/Digitribe/i)
   })
 
   test('H1 contains "conversions"', async ({ page }) => {
@@ -21,13 +21,12 @@ test.describe('Home (/)', () => {
     await expect(cta).toBeVisible()
   })
 
-  test('data-theme is set to studio', async ({ page }) => {
-    const themeEl = page.locator('[data-theme="studio"]').first()
-    await expect(themeEl).toBeAttached()
+  test('home page is always in night mode', async ({ page }) => {
+    await expect(page.locator('html')).toHaveAttribute('data-mode', 'dark')
   })
 
-  test('trust strip renders its claims', async ({ page }) => {
-    await expect(page.locator('text=you talk to the makers').first()).toBeVisible()
+  test('services reel section is present', async ({ page }) => {
+    await expect(page.locator('section[aria-label="Services"]')).toBeAttached()
   })
 })
 

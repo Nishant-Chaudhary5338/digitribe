@@ -16,7 +16,9 @@ test.describe('Services page', () => {
   })
 
   test('packages grid section is present', async ({ page }) => {
-    const packagesSection = page.locator('#packages, section:has([data-testid="packages-grid"])').first()
+    const packagesSection = page
+      .locator('#packages, section:has([data-testid="packages-grid"])')
+      .first()
     // Fall back: look for multiple cards that look like pricing cards
     const cards = page.locator('[class*="package"], [class*="pricing"], [class*="card"]')
     const sectionOrCards = (await packagesSection.count()) > 0 ? packagesSection : cards.first()
