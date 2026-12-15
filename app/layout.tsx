@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Instrument_Sans, Geist_Mono } from 'next/font/google'
+import { Instrument_Sans, Geist_Mono, Syne } from 'next/font/google'
 import './globals.css'
 import { ChatWidget } from '@/components/chat/chat-widget'
 import { PlausibleScript } from '@/components/analytics/plausible'
@@ -15,6 +15,13 @@ import { SITE_URL } from '@/lib/utils/constants'
 const instrument = Instrument_Sans({
   subsets: ['latin'],
   variable: '--font-instrument',
+  display: 'swap',
+})
+
+const syne = Syne({
+  subsets: ['latin'],
+  weight: ['400', '600', '700', '800'],
+  variable: '--font-syne',
   display: 'swap',
 })
 
@@ -53,7 +60,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       lang="en"
       data-mode="light"
       suppressHydrationWarning
-      className={`${instrument.variable} ${geistMono.variable} h-full`}
+      className={`${instrument.variable} ${syne.variable} ${geistMono.variable} h-full`}
     >
       <head>
         <ModeScript />
