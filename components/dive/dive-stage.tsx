@@ -13,7 +13,8 @@ import { GRAIN } from './grain'
 const SHADES: Record<string, string[]> = {
   build: ['bg', 'tint'],
   grow: ['#145559'],
-  ai: ['#0c3436'],
+  // the night sky for the constellations: deep aqua sinking darker; stars need the dark
+  ai: ['#0c3436', '#05191b'],
 }
 
 /** One full-screen stage of the Dive, set in the hero's type. */

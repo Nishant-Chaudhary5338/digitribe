@@ -2,7 +2,8 @@
 
 import { useThreeScene, type SceneCtx } from '@/components/scene/use-three-scene'
 import { activeStage, phaseWeights, stageProgress } from './dive-phase'
-import { figureTargets } from './particle-figures'
+import { figureTargets, type StageFigures } from './particle-figures'
+import { createStarLayer } from './star-layer'
 import { FLOWS } from './particle-flows'
 
 /** A soft round glow, so points render as light rather than hard squares. */
@@ -56,14 +57,21 @@ function build({ T, scene, camera, el, small }: SceneCtx) {
     inkTint.set([0.07, 0.38, 0.4], i * 3)
   }
   tint.set(glowTint)
-  let figs: Float32Array[] | null = null
+  // stages whose particles gather into figures: Build (icons) and AI (constellations)
+  const figs: Record<string, StageFigures> = {}
+  const stars: Record<string, ReturnType<typeof createStarLayer>> = {}
   let figWide = innerWidth > 900
-  const loadFigs = () =>
-    void figureTargets('build', FIG, figWide).then((f) => {
-      figs = f
-    })
+  const loadFigs = () => {
+    for (const k of ['build', 'ai'])
+      void figureTargets(k, FIG, figWide).then((f) => {
+        if (!f) return
+        figs[k] = f
+        if (f.stars && !stars[k]) stars[k] = createStarLayer(T, scene, glow, f.stars)
+      })
+  }
   loadFigs()
   let form = 0
+  let figKey = ''
   const pGeo = new T.BufferGeometry()
   pGeo.setAttribute('position', new T.BufferAttribute(pos, 3))
   pGeo.setAttribute('color', new T.BufferAttribute(tint, 3))
@@ -109,54 +117,6 @@ function build({ T, scene, camera, el, small }: SceneCtx) {
   })
   scene.add(new T.Points(bGeo, bMat))
   let inkMode = false
-
-  // Constellation for the AI stage
-  const nodes: InstanceType<typeof T.Vector3>[] = []
-  for (let i = 0; i < 48; i++)
-    nodes.push(
-      new T.Vector3(
-        (Math.random() - 0.5) * 7.5,
-        (Math.random() - 0.5) * 4.4,
-        (Math.random() - 0.5) * 3
-      )
-    )
-  const lp: number[] = []
-  nodes.forEach((a, i) =>
-    nodes.forEach((b, j) => j > i && a.distanceTo(b) < 1.6 && lp.push(a.x, a.y, a.z, b.x, b.y, b.z))
-  )
-  const lGeo = new T.BufferGeometry()
-  lGeo.setAttribute('position', new T.Float32BufferAttribute(lp, 3))
-  const lMat = new T.LineBasicMaterial({
-    color: 0xb4f1f3,
-    transparent: true,
-    opacity: 0,
-    blending: T.AdditiveBlending,
-  })
-  const nMat = new T.PointsMaterial({
-    color: 0xffffff,
-    map: glow,
-    size: 0.22,
-    transparent: true,
-    opacity: 0,
-    depthWrite: false,
-    blending: T.AdditiveBlending,
-  })
-  // wide soft halo under each star
-  const haloMat = new T.PointsMaterial({
-    color: 0x85ced1,
-    map: glow,
-    size: 0.9,
-    transparent: true,
-    opacity: 0,
-    depthWrite: false,
-    blending: T.AdditiveBlending,
-  })
-  const net = new T.Group()
-  net.add(new T.LineSegments(lGeo, lMat))
-  const nGeo = new T.BufferGeometry().setFromPoints(nodes)
-  net.add(new T.Points(nGeo, haloMat))
-  net.add(new T.Points(nGeo, nMat))
-  scene.add(net)
 
   // Pointer in world space on the z=0 plane, for hover push and click scatter
   const ray = new T.Raycaster()
@@ -221,9 +181,6 @@ function build({ T, scene, camera, el, small }: SceneCtx) {
       const w = flows.length > 1 ? phaseWeights(sp, flows.length) : [1]
       const first = stages[0]?.getBoundingClientRect().top ?? vh
       const enter = Math.min(1, Math.max(0, (vh - first) / vh))
-      const ai = key === 'ai' && index >= 0
-      const aiTop = ai ? stages[index]!.getBoundingClientRect().top : vh
-      const on = ai ? Math.min(1, Math.max(0, (vh * 0.75 - aiTop) / (vh * 0.5))) : 0
       // light page under the Build stage: aqua motes, normal blending; elsewhere glowing light
       const ink = key === 'build' && document.documentElement.dataset.mode !== 'dark'
       if (ink !== inkMode) {
@@ -235,10 +192,10 @@ function build({ T, scene, camera, el, small }: SceneCtx) {
           m.needsUpdate = true
         }
       }
-      pMat.opacity = (ink ? 0.85 : 0.8) * enter * (1 - on * 0.55)
+      pMat.opacity = (ink ? 0.85 : 0.8) * enter
       fMat.opacity = Math.min(1, pMat.opacity + form * 0.4)
       fMat.size = baseSize + (figSize - baseSize) * form
-      bMat.opacity = ink ? 0 : 0.07 * enter * (1 - on)
+      bMat.opacity = ink ? 0 : 0.07 * enter
       for (let i = 0; i < B; i++) {
         const k = i * 3
         bPos[k] = bPos[k]! + Math.sin(t * 0.1 + i) * 0.0015
@@ -246,12 +203,17 @@ function build({ T, scene, camera, el, small }: SceneCtx) {
         if (bPos[k + 1]! > 4.5) bPos[k + 1] = -4.5
       }
       bGeo.attributes.position!.needsUpdate = true
-      // Build figures: gather while the Build stage holds the screen, morph between its phases
-      const build = stages.find((st) => st.dataset.stage === 'build')
-      const br = build?.getBoundingClientRect()
-      const holding = !!br && br.top < vh * 0.35 && br.bottom > vh * 0.65
-      form += ((holding && figs ? 1 : 0) - form) * 0.035
-      const fw = figs && build ? phaseWeights(stageProgress(build), figs.length) : []
+      // figures gather while their stage holds the screen, and morph between its phases
+      const held = stages.find((st) => {
+        const r = st.getBoundingClientRect()
+        return !!figs[st.dataset.stage ?? ''] && r.top < vh * 0.35 && r.bottom > vh * 0.65
+      })
+      if (held) figKey = held.dataset.stage ?? ''
+      form += ((held ? 1 : 0) - form) * 0.035
+      const cur = figs[figKey]?.targets
+      const curEl = stages.find((st) => st.dataset.stage === figKey)
+      const fw = cur && curEl ? phaseWeights(stageProgress(curEl), cur.length) : []
+      for (const [k, layer] of Object.entries(stars)) layer.update(fw, k === figKey ? form : 0, t)
       for (let i = 0; i < N; i++) {
         const k = i * 3
         const x = home[k]!,
@@ -278,12 +240,12 @@ function build({ T, scene, camera, el, small }: SceneCtx) {
         let gx = hx,
           gy = hy,
           gz = home[k + 2]!
-        if (figs && i < FIG && form > 0.001) {
+        if (cur && i < FIG && form > 0.001) {
           let fx = 0,
             fy = 0
-          for (let p = 0; p < figs.length; p++) {
-            fx += figs[p]![i * 2]! * fw[p]!
-            fy += figs[p]![i * 2 + 1]! * fw[p]!
+          for (let p = 0; p < cur.length; p++) {
+            fx += cur[p]![i * 2]! * fw[p]!
+            fy += cur[p]![i * 2 + 1]! * fw[p]!
           }
           // a slight shimmer so a figure stays alive while it holds
           fx += Math.sin(t * 1.3 + i) * 0.004
@@ -300,15 +262,6 @@ function build({ T, scene, camera, el, small }: SceneCtx) {
         }
       }
       pGeo.attributes.position!.needsUpdate = true
-
-      // constellation forms in the AI stage
-      lMat.opacity = on * 0.75
-      nMat.opacity = on
-      nMat.size = 0.22 + Math.sin(t * 2.1) * 0.03
-      haloMat.opacity = on * (0.32 + Math.sin(t * 1.3) * 0.08)
-      net.rotation.y = t * 0.07
-      net.position.x = wide ? 2 : 0
-      net.visible = on > 0.01
 
       for (const r of ripples) {
         if (!r.m.visible) continue

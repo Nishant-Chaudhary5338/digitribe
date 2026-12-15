@@ -11,5 +11,6 @@ export const FLOWS: Record<string, Flow[]> = {
     (x, _y, t) => [0.009, Math.sin(x * 0.5 + t * 0.6) * 0.0025],
   ],
   grow: [(_x, y, t) => [Math.sin(t * 0.3 + y) * 0.0015, 0.006]],
-  ai: [(x, _y, t) => [Math.sin(t * 0.6 + x) * 0.002, 0.004]],
+  // AI: a slow sky drift, then the stars wheel gently
+  ai: [(x, _y, t) => [Math.sin(t * 0.6 + x) * 0.0015, 0.003], (x, y) => [-y * 0.0012, x * 0.0012]],
 }
