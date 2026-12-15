@@ -1,5 +1,6 @@
 'use client'
 
+import { useEffect, useState } from 'react'
 import { useThreeScene, type SceneCtx } from '@/components/scene/use-three-scene'
 import { activeStage, phaseWeights, stageProgress } from './dive-phase'
 import { figureTargets, type StageFigures } from './particle-figures'
@@ -60,7 +61,8 @@ function build({ T, scene, camera, el, small }: SceneCtx) {
   tint.set(glowTint)
   // stages whose particles gather into figures (Build), and the AI stage's night sky
   const figs: Record<string, StageFigures> = {}
-  const night = createNightSky(T, scene, glow, small)
+  // built only when the AI stage comes near, so the first paint does not pay for ~10k stars
+  let night: ReturnType<typeof createNightSky> | null = null
   // Grow: each mote's lane across the traffic river (a unit gaussian), and a haze along the band
   const lane = new Float32Array(N)
   for (let i = 0; i < N; i++)
@@ -254,7 +256,8 @@ function build({ T, scene, camera, el, small }: SceneCtx) {
       const ar = aiEl?.getBoundingClientRect()
       const aiHeld = !!ar && ar.top < vh * 0.5 && ar.bottom > vh * 0.5
       nightOn += ((aiHeld ? 1 : 0) - nightOn) * 0.04
-      night.update(aiEl ? phaseWeights(stageProgress(aiEl), 2) : [], nightOn, t, !dark)
+      if (!night && ar && ar.top < vh * 2.5) night = createNightSky(T, scene, glow, small)
+      night?.update(aiEl ? phaseWeights(stageProgress(aiEl), 2) : [], nightOn, t, !dark)
       // Grow: the traffic river; it widens from a stream to an overflowing band across the phases
       const growEl = stages.find((st) => st.dataset.stage === 'grow')
       const gr = growEl?.getBoundingClientRect()
@@ -360,7 +363,25 @@ function build({ T, scene, camera, el, small }: SceneCtx) {
 }
 
 /** The living backdrop of the Dive: one WebGL layer pinned behind the home page stages. */
-export function DiveScene() {
+function Backdrop() {
   const { ref } = useThreeScene<HTMLDivElement>(build, { z: 8 })
   return <div ref={ref} aria-hidden="true" className="absolute inset-0" />
+}
+
+/**
+ * The backdrop is fully hidden behind the hero liquid on first load, so it only starts on the
+ * first scroll (or after a few idle seconds), keeping the first paint and first input light.
+ */
+export function DiveScene() {
+  const [armed, setArmed] = useState(false)
+  useEffect(() => {
+    const arm = () => setArmed(true)
+    const timer = window.setTimeout(arm, 4000)
+    addEventListener('scroll', arm, { once: true, passive: true })
+    return () => {
+      clearTimeout(timer)
+      removeEventListener('scroll', arm)
+    }
+  }, [])
+  return armed ? <Backdrop /> : null
 }
