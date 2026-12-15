@@ -12,8 +12,8 @@ import { GRAIN } from './grain'
  */
 const SHADES: Record<string, string[]> = {
   build: ['bg', 'tint'],
-  // traffic arrives in the deep, and the water brightens as it pays back
-  grow: ['#0d3a3d', '#1b676b'],
+  // a deep night for the galaxy of traffic: the band brightens, not the sky
+  grow: ['#060b0d', '#081114'],
   // night sky in dark mode, a light star chart in light mode (see DiveColor)
   ai: ['sky', 'sky2'],
 }

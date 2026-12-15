@@ -73,7 +73,8 @@ function build({ T, scene, camera, el, small }: SceneCtx) {
   }
   for (let i = 0; i < FIG; i++) if (Math.abs(lane[i]!) < 0.9) glowTint.set([1, 1, 1], i * 3)
   tint.set(glowTint)
-  const H = 16
+  // many faint sprites close together, so the glow merges into one continuous band
+  const H = 44
   const hazePos = new Float32Array(H * 3)
   const hazeGeo = new T.BufferGeometry()
   hazeGeo.setAttribute('position', new T.BufferAttribute(hazePos, 3))
@@ -87,6 +88,11 @@ function build({ T, scene, camera, el, small }: SceneCtx) {
     blending: T.AdditiveBlending,
   })
   scene.add(new T.Points(hazeGeo, hazeMat))
+  // the galactic core: a warm, creamy glow with a hint of brand coral, tighter on the band
+  const coreMat = hazeMat.clone()
+  coreMat.color.set(0xffe2d2)
+  coreMat.size = small ? 1.3 : 1.9
+  scene.add(new T.Points(hazeGeo, coreMat))
   let river = 0
   let nightOn = 0
   let figWide = innerWidth > 900
@@ -220,9 +226,11 @@ function build({ T, scene, camera, el, small }: SceneCtx) {
           m.needsUpdate = true
         }
       }
-      pMat.opacity = (ink ? 0.85 : 0.8) * enter * (1 - nightOn * 0.7)
+      pMat.opacity = Math.min(1, (ink ? 0.85 : 0.8) * enter * (1 - nightOn * 0.7) + river * 0.2)
+      // stars in the galaxy band shine a little larger
+      pMat.size = baseSize * (1 + river * 0.3)
       fMat.opacity = Math.min(1, pMat.opacity + form * 0.4)
-      fMat.size = baseSize + (figSize - baseSize) * form
+      fMat.size = baseSize * (1 + river * 0.3) + (figSize - baseSize) * form
       bMat.opacity = ink ? 0 : 0.07 * enter
       for (let i = 0; i < B; i++) {
         const k = i * 3
@@ -257,10 +265,11 @@ function build({ T, scene, camera, el, small }: SceneCtx) {
       for (let h = 0; h < H; h++) {
         const hx = -8.5 + (h / (H - 1)) * 17
         // nebula clouds along the band, slightly off its centre line
-        hazePos.set([hx, riverY(hx, t, wide) + Math.sin(h * 2.7) * width * 0.6, -0.6], h * 3)
+        hazePos.set([hx, riverY(hx, t, wide) + Math.sin(h * 1.7) * width * 0.3, -0.6], h * 3)
       }
       hazeGeo.attributes.position!.needsUpdate = true
-      hazeMat.opacity = river * (0.09 + 0.1 * gw[1]!)
+      hazeMat.opacity = river * (0.06 + 0.04 * gw[1]!)
+      coreMat.opacity = river * (0.075 + 0.055 * gw[1]!) * (0.9 + Math.sin(t * 0.8) * 0.1)
       for (let i = 0; i < N; i++) {
         const k = i * 3
         const x = home[k]!,
