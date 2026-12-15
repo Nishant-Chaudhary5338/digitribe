@@ -223,6 +223,38 @@ body {
     linear-gradient(180deg, #2f6f72, #0c3436 85%, #237a7e);
 }
 
+/* Hero intro: words rise out of the liquid, the full stop drops in like a droplet */
+@keyframes hero-rise {
+  from { opacity: 0; filter: blur(14px); transform: translateY(0.55em) scale(0.98); }
+  to { opacity: 1; filter: blur(0); transform: none; }
+}
+@keyframes hero-drop {
+  0% { opacity: 0; transform: translateY(-1.4em); }
+  60% { opacity: 1; transform: translateY(0.06em); }
+  80% { transform: translateY(-0.04em); }
+  100% { opacity: 1; transform: none; }
+}
+.hero-rise { animation: hero-rise 1s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.hero-drop { animation: hero-drop 0.9s cubic-bezier(0.3, 0.7, 0.2, 1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-rise, .hero-drop { animation: none; }
+}
+
+/* Hero dive: as the hero scrolls away, the liquid tilts back in perspective (the camera plunges
+   in) and the copy sinks and blurs into it. --exit comes from HeroExit. */
+.hero-stage { perspective: 1100px; }
+.hero-dive {
+  transform-origin: 50% 100%;
+  transform: rotateX(calc(var(--exit, 0) * 58deg)) scale(calc(1 + var(--exit, 0) * 0.55));
+  filter: brightness(calc(1 - var(--exit, 0) * 0.45));
+  will-change: transform;
+}
+.hero-sink {
+  transform: translateY(calc(var(--exit, 0) * 22vh)) scale(calc(1 - var(--exit, 0) * 0.12));
+  filter: blur(calc(var(--exit, 0) * 10px));
+  opacity: calc(1 - var(--exit, 0) * 1.3);
+}
+
 /* Bindu mark: coral, the opposite of the water, so it stands out without being aqua */
 .bindu-mark { stroke: var(--brand-mark, currentColor); }
 .bindu-dot { fill: var(--brand-mark, currentColor); }

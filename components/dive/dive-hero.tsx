@@ -1,4 +1,6 @@
+import { HeroExit } from './hero-exit'
 import { HeroFluid } from './hero-fluid'
+import { HeroHeadline } from './hero-headline'
 import { Button } from '@/components/site/button'
 import { Container } from '@/components/site/section'
 import type { DiveStage } from '@/lib/content/home'
@@ -9,21 +11,28 @@ export function DiveHero({ s }: { s: DiveStage }) {
   return (
     <section
       aria-label={s.label}
-      className="relative flex min-h-[100svh] items-end overflow-hidden pt-16 pb-[11vh] text-white lg:pt-[72px]"
+      className="hero-stage relative flex min-h-[100svh] items-end overflow-hidden pt-16 pb-[11vh] text-white lg:pt-[72px]"
     >
-      <HeroFluid />
-      <Container className="relative">
-        <div data-reveal className="max-w-[980px]">
-          <p className="mb-5 font-mono text-xs tracking-[0.06em] text-white uppercase">{s.label}</p>
-          <h1 className="text-[clamp(3.25rem,10vw,10.5rem)] leading-[0.86] tracking-[-0.045em] text-white [text-shadow:0_2px_30px_rgba(255,255,255,0.18),0_1px_2px_rgba(0,0,0,0.25)]">
-            <span className="block font-normal">{s.light}</span>
-            <span className="block font-extrabold">
-              {s.bold.replace(/\.$/, '')}
-              <span className="text-[#ff7a59]">.</span>
-            </span>
-          </h1>
-          <p className="mt-7 max-w-[46ch] text-lg font-medium text-white">{s.body}</p>
-          <div className="mt-8 flex flex-wrap items-center gap-6">
+      <HeroExit />
+      <div className="hero-dive absolute inset-0">
+        <HeroFluid />
+      </div>
+      <Container className="hero-sink relative">
+        <div className="max-w-[980px]">
+          <p className="hero-rise mb-5 font-mono text-xs tracking-[0.06em] text-white uppercase">
+            {s.label}
+          </p>
+          <HeroHeadline text={`${s.light} ${s.bold}`} />
+          <p
+            className="hero-rise mt-7 max-w-[46ch] text-lg font-medium text-white"
+            style={{ animationDelay: '700ms' }}
+          >
+            {s.body}
+          </p>
+          <div
+            className="hero-rise mt-8 flex flex-wrap items-center gap-6"
+            style={{ animationDelay: '850ms' }}
+          >
             <Button href={AUDIT_HREF} variant="light">
               Book a free audit
             </Button>
