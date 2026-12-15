@@ -1,7 +1,6 @@
 'use client'
 
 import { useThreeScene, pointer, type SceneCtx } from '@/components/scene/use-three-scene'
-import { SIMPLEX_3D } from '@/components/scene/noise'
 
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v))
 const band = (a: number, b: number, v: number) => {
@@ -32,35 +31,7 @@ function glowTexture(T: SceneCtx['T']) {
 function build({ T, scene, camera, el, small }: SceneCtx) {
   const glow = glowTexture(T)
   const track = (el.closest('[data-dive-track]') as HTMLElement) ?? el
-  const dark = () => document.documentElement.getAttribute('data-mode') === 'dark'
 
-  // Surface splash
-  const uT = { value: 0 }
-  const uAmp = { value: 0.28 }
-  const uO = { value: 1 }
-  const uD = { value: new T.Color('#3fa9ae') }
-  const blobMat = new T.ShaderMaterial({
-    transparent: true,
-    uniforms: {
-      uT,
-      uAmp,
-      uO,
-      uD,
-      uA: { value: new T.Color('#85CED1') },
-      uL: { value: new T.Color('#f4fbfb') },
-    },
-    vertexShader:
-      SIMPLEX_3D +
-      `uniform float uT; uniform float uAmp; varying vec3 vN; varying vec3 vV; varying float vNz;
-      void main(){ float n=snoise(normal*1.4+vec3(uT*0.22))+0.35*snoise(normal*3.0-vec3(uT*0.35)); vNz=n;
-      vec4 mv=modelViewMatrix*vec4(position+normal*n*uAmp,1.0); vN=normalize(normalMatrix*normal); vV=normalize(-mv.xyz);
-      gl_Position=projectionMatrix*mv; }`,
-    fragmentShader: `uniform vec3 uA; uniform vec3 uD; uniform vec3 uL; uniform float uO; varying vec3 vN; varying vec3 vV; varying float vNz;
-      void main(){ float f=pow(1.0-max(dot(normalize(vN),normalize(vV)),0.0),2.2);
-      vec3 c=mix(uD,uA,smoothstep(-0.6,0.9,vNz)*0.75+f*0.6)+uL*pow(f,5.0)*0.9; gl_FragColor=vec4(c,0.95*uO); }`,
-  })
-  const blob = new T.Mesh(new T.IcosahedronGeometry(1.5, small ? 24 : 48), blobMat)
-  scene.add(blob)
 
   // Plankton: each particle has a drifting home, a position and a velocity
   const N = small ? 1100 : 2400
@@ -158,7 +129,6 @@ function build({ T, scene, camera, el, small }: SceneCtx) {
       }
     }
   }
-  let burst = 0
   const ripples = Array.from({ length: 4 }, () => {
     const m = new T.Mesh(
       new T.RingGeometry(0.965, 1, 96),
@@ -174,7 +144,6 @@ function build({ T, scene, camera, el, small }: SceneCtx) {
     const w = toWorld(e.clientX, e.clientY)
     if (!w) return
     push(w, 2.6, 0.55)
-    burst = 1
     const r = ripples[nextRipple++ % ripples.length]!
     r.m.position.copy(w)
     r.age = 0
@@ -185,22 +154,7 @@ function build({ T, scene, camera, el, small }: SceneCtx) {
   return {
     update(t: number) {
       const p = trackProgress(track)
-      const deepMode = dark()
-      // splash at the surface, sinks and fades as the dive starts
-      uT.value = t
-      uAmp.value = 0.28 + burst * 0.35
-      burst *= 0.94
-      uO.value = 1 - band(0.1, 0.26, p)
-      uD.value.set(deepMode ? '#0b3a3c' : '#3fa9ae')
       const wide = innerWidth > 900
-      blob.position.set(
-        (wide ? 1.95 : 0) + pointer.sx * 0.3,
-        (wide ? 0.25 : 1.55) - p * 7 + pointer.sy * 0.2,
-        0
-      )
-      blob.scale.setScalar(wide ? 0.82 : 0.5)
-      blob.rotation.set(t * 0.08 + pointer.sy * 0.3, t * 0.12 + pointer.sx * 0.4, 0)
-      blob.visible = uO.value > 0.01
 
       // plankton
       pMat.opacity = band(0.12, 0.3, p) * (1 - band(0.52, 0.64, p)) * 0.85
@@ -238,7 +192,7 @@ function build({ T, scene, camera, el, small }: SceneCtx) {
         const s = 0.2 + r.age * 2.6
         r.m.scale.set(s, s, 1)
         const mat = r.m.material as InstanceType<typeof T.MeshBasicMaterial>
-        mat.color.set(p < 0.3 && !deepMode ? 0x2a8d92 : 0xffffff)
+        mat.color.set(0xffffff)
         mat.opacity = Math.max(0, 0.7 * (1 - r.age))
         if (r.age >= 1) r.m.visible = false
       }

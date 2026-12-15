@@ -20,7 +20,7 @@ export const DIVE_STAGES: DiveStage[] = [
     light: 'Code, content,',
     bold: 'conversions.',
     body: 'Under one roof: we design and build websites and online stores, then run the ads, search and AI that bring the buyers.',
-    deep: false,
+    deep: true,
   },
   {
     key: 'build',

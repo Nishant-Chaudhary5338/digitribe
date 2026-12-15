@@ -214,21 +214,12 @@ body {
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
 }
-/* Hero bold line: ink with a slow band of light moving through it, like sun through water */
-.water-shimmer {
-  background: linear-gradient(100deg, var(--color-night, #0c3436) 0%, #0c3436 38%, #1f8a8f 50%, #0c3436 62%, #0c3436 100%);
-  background-size: 250% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: water-shimmer 7s ease-in-out infinite;
-}
-@keyframes water-shimmer {
-  0% { background-position: 100% 0; }
-  100% { background-position: -50% 0; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .water-shimmer { animation: none; }
+/* Hero liquid: a still painted version shows until (or unless) WebGL takes over */
+.hero-fluid {
+  background:
+    radial-gradient(60% 50% at 30% 70%, rgba(255, 107, 74, 0.45), transparent 70%),
+    radial-gradient(70% 60% at 70% 30%, #85ced1, transparent 70%),
+    linear-gradient(180deg, #2f6f72, #0c3436 85%, #237a7e);
 }
 
 /* Bindu mark: coral, the opposite of the water, so it stands out without being aqua */

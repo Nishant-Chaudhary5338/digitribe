@@ -1,12 +1,13 @@
 import Link from 'next/link'
 import { cn } from '@/lib/utils/cn'
 
-type Variant = 'aqua' | 'ink' | 'line'
+type Variant = 'aqua' | 'ink' | 'light' | 'line'
 
 const BASE = 'group inline-flex items-stretch gap-[3px] text-sm font-semibold'
 const FACE: Record<Exclude<Variant, 'line'>, string> = {
   aqua: 'bg-aqua text-night group-hover:bg-[#a6dfe1]',
   ink: 'bg-ink text-bg group-hover:bg-deep group-hover:text-white',
+  light: 'bg-white text-night group-hover:bg-aqua',
 }
 
 export interface ButtonProps {

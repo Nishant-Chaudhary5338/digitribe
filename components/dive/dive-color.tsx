@@ -3,9 +3,8 @@
 import { useEffect } from 'react'
 
 const STOPS: [number, [number, number, number]][] = [
-  [0, [133, 206, 209]],
-  [0.33, [35, 122, 126]],
-  [0.66, [12, 52, 54]],
+  [0, [35, 122, 126]],
+  [0.5, [12, 52, 54]],
   [1, [6, 22, 24]],
 ]
 
@@ -31,7 +30,10 @@ export function DiveColor() {
       raf = 0
       const r = track.getBoundingClientRect()
       const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight)))
-      track.style.background = `rgb(${colourAt(p)})`
+      const c = `rgb(${colourAt(p)})`
+      track.style.background = c
+      // the hero liquid fades into this, so there is no seam where it ends
+      track.style.setProperty('--dive-bg', c)
     }
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(paint)
