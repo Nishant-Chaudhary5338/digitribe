@@ -4,7 +4,6 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { Logo } from './logo'
-import { ModeSwitch } from './mode-switch'
 import { Button } from './button'
 import { NAV, AUDIT_HREF } from '@/lib/content/nav'
 
@@ -43,7 +42,6 @@ export function SiteHeader() {
           ))}
         </nav>
         <div className="flex items-center gap-2">
-          <ModeSwitch className="hidden sm:grid" />
           <Button
             href={AUDIT_HREF}
             variant="aqua"
@@ -82,7 +80,6 @@ export function SiteHeader() {
         </nav>
         <div className="mt-8 flex items-center gap-3">
           <Button href={AUDIT_HREF}>Book a free audit</Button>
-          <ModeSwitch />
         </div>
       </div>
     </header>

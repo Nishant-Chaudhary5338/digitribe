@@ -8,6 +8,7 @@ import { Ga4Client } from '@/components/analytics/ga4-client'
 import { Analytics } from '@vercel/analytics/next'
 import { CookieBanner } from '@/components/consent/cookie-banner'
 import { ModeScript } from '@/components/site/mode-script'
+import { RouteMode } from '@/components/site/route-mode'
 import { SmoothScroll } from '@/components/site/smooth-scroll'
 import { organizationSchema } from '@/lib/schema/organization'
 import { SITE_URL } from '@/lib/utils/constants'
@@ -65,6 +66,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <ModeScript />
       </head>
       <body className="flex min-h-full flex-col">
+        <RouteMode />
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>
