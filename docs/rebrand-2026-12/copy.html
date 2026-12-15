@@ -1,0 +1,1133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Digitribe website copy</title>
+    <meta
+      name="claude:search"
+      content="The full copy deck for an agency website, page by page and section by section: headlines, body text, button labels, FAQs, form microcopy and SEO titles and descriptions, with notes on what still needs confirming. Reads like an editorial manuscript with page tabs."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: light;
+        --aqua: #85ced1;
+        --mist: #eef8f8;
+        --ink: #0b0d0e;
+        --mute: #56625f;
+        --line: rgba(11, 13, 14, 0.12);
+        --acc: #1f7378;
+        --warn: #a15c00;
+        --warnbg: #fff4e0;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      body {
+        margin: 0;
+        background: #fff;
+        color: var(--ink);
+        font:
+          16.5px/1.6 'Instrument Sans',
+          system-ui,
+          sans-serif;
+        overflow-x: clip;
+      }
+      h1,
+      h2,
+      h3 {
+        margin: 0;
+        letter-spacing: -0.03em;
+        line-height: 1.08;
+      }
+      .mono {
+        font-family: 'Geist Mono', monospace;
+        font-size: 12px;
+        color: var(--mute);
+      }
+      .wrap {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 0 max(5vw, 16px);
+      }
+      header.top {
+        background: linear-gradient(180deg, #fff, var(--mist));
+        padding: clamp(30px, 5vw, 64px) 0 28px;
+      }
+      header.top h1 {
+        font-size: clamp(34px, 5vw, 58px);
+        font-weight: 700;
+        margin: 10px 0 12px;
+        max-width: 18ch;
+      }
+      header.top p {
+        max-width: 66ch;
+        color: #33403e;
+      }
+      .rules {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 14px;
+      }
+      .rules span {
+        font: 500 12px 'Geist Mono';
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 3px 8px;
+      }
+      .scroll {
+        overflow-x: auto;
+        display: flex;
+        gap: 18px;
+        padding: 12px max(5vw, 16px);
+        border-bottom: 1px solid var(--line);
+        background: #fff;
+        position: sticky;
+        top: 0;
+        z-index: 5;
+      }
+      .scroll a {
+        flex: none;
+        color: var(--ink);
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 15px;
+      }
+      .scroll a:hover {
+        color: var(--acc);
+      }
+      section.page {
+        padding: 44px 0 10px;
+        border-bottom: 1px solid var(--line);
+      }
+      section.page > h2 {
+        font-size: clamp(28px, 3.4vw, 40px);
+        font-weight: 700;
+      }
+      .seo {
+        background: var(--mist);
+        border-radius: 12px;
+        padding: 14px 16px;
+        margin: 14px 0 8px;
+        font-size: 14.5px;
+      }
+      .seo b {
+        display: inline-block;
+        min-width: 96px;
+        color: var(--mute);
+        font-weight: 500;
+      }
+      .block {
+        display: grid;
+        grid-template-columns: 180px minmax(0, 1fr);
+        gap: 18px;
+        padding: 22px 0;
+        border-top: 1px solid var(--line);
+      }
+      .block:first-of-type {
+        border-top: 0;
+      }
+      .block .name {
+        font-weight: 600;
+        font-size: 15px;
+      }
+      .block .name small {
+        display: block;
+        font: 500 11px 'Geist Mono';
+        color: var(--mute);
+        margin-top: 4px;
+      }
+      .copy .lbl {
+        font: 500 12px 'Geist Mono';
+        color: var(--acc);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        margin: 0 0 6px;
+      }
+      .copy .h {
+        font-size: clamp(24px, 2.8vw, 32px);
+        font-weight: 700;
+        letter-spacing: -0.035em;
+        line-height: 1.08;
+        margin: 0 0 10px;
+      }
+      .copy .h span {
+        font-weight: 400;
+      }
+      .copy p {
+        margin: 0 0 10px;
+        max-width: 64ch;
+      }
+      .copy .btns {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin: 6px 0 4px;
+      }
+      .copy .btn {
+        font-weight: 600;
+        font-size: 14px;
+        background: var(--aqua);
+        border-radius: 9px;
+        padding: 7px 12px;
+      }
+      .copy .btn.alt {
+        background: none;
+        border-bottom: 1.5px solid var(--ink);
+        border-radius: 0;
+        padding: 7px 0;
+      }
+      .copy ul {
+        margin: 0 0 10px;
+        padding-left: 20px;
+      }
+      .copy li {
+        margin-bottom: 5px;
+      }
+      .items {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+        gap: 10px;
+        margin: 6px 0;
+      }
+      .items div {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 12px 14px;
+        font-size: 15px;
+      }
+      .items b {
+        display: block;
+      }
+      .items .pr {
+        font: 500 12.5px 'Geist Mono';
+        color: var(--acc);
+      }
+      .qa {
+        margin: 0 0 12px;
+      }
+      .qa b {
+        display: block;
+      }
+      .todo {
+        background: var(--warnbg);
+        color: var(--warn);
+        border-radius: 8px;
+        padding: 2px 8px;
+        font-size: 13px;
+        font-weight: 600;
+        display: inline-block;
+        margin: 2px 0 8px;
+      }
+      @media (max-width: 700px) {
+        .block {
+          grid-template-columns: 1fr;
+          gap: 6px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap">
+        <div class="mono">Digitribe · phase 1 · words · draft v1 · 16 Dec 2026</div>
+        <h1>Every word on the new site, page by page.</h1>
+        <p>
+          This is the copy deck for sign-off before design. Headlines are written in the
+          light-and-bold pairs the design uses (the light line comes first). Items marked in orange
+          need a fact or decision from you. Prices are today's site prices; change any that are out
+          of date.
+        </p>
+        <div class="rules">
+          <span>plain and confident</span><span>no headcount</span><span>no AI slogans</span
+          ><span>no invented results</span><span>broad: any brand that sells online</span
+          ><span>one action: book a free audit</span>
+        </div>
+      </div>
+    </header>
+    <nav class="scroll" aria-label="Pages"></nav>
+    <main class="wrap" id="deck"></main>
+    <div class="wrap" style="padding: 30px 0 70px">
+      <p class="mono">
+        Copy rules for everything added later: short sentences, verbs over adjectives, one idea per
+        section, numbers only when real, every section ends with a way forward.
+      </p>
+    </div>
+
+    <script>
+      {
+        const T = '<span class="todo">confirm</span>'
+        const PAGES = [
+          {
+            id: 'home',
+            name: 'Home',
+            seo: [
+              'Digitribe: websites, stores and growth for brands online',
+              'We design and build websites and online stores, then run the ads, search and AI that bring buyers. One senior team. Book a free 15-minute audit.',
+              '/',
+            ],
+            blocks: [
+              [
+                'Hero',
+                'surface',
+                {
+                  lbl: 'Design, build and growth studio',
+                  h: ['Built to sell.', 'Made to grow.'],
+                  p: [
+                    'We design and build websites and online stores, then run the ads, search and AI that bring the buyers. One senior team, from first sketch to repeat order.',
+                  ],
+                  btns: ['Book a free audit', 'See our work'],
+                  note: 'Small line under the buttons: "We build on Shopify, Next.js, Meta and Google."',
+                },
+              ],
+              [
+                'Work reel',
+                'just below',
+                {
+                  lbl: 'Recent work',
+                  h: ["Work we've", 'shipped.'],
+                  p: [
+                    'Real screens from real projects. Drag the reel, or click a frame to see the full story.',
+                  ],
+                },
+              ],
+              [
+                'Case: Silvanza',
+                'case gallery',
+                {
+                  lbl: 'Silvanza Resort by Nivanta · Jim Corbett',
+                  h: ['A resort site that turns', 'browsers into bookings.'],
+                  p: [
+                    "Built from the client's brand guidelines: rooms, dining, events, gallery, a journal and booking enquiries, tested on every screen size.",
+                  ],
+                  chips: 'Web design · Build · SEO · Booking forms',
+                  btns: ['View the case'],
+                },
+              ],
+              [
+                'Case: Golden Farms',
+                'case gallery',
+                {
+                  lbl: 'Golden Farms by Safex',
+                  h: ['A dealer ordering app,', 'from build to launch.'],
+                  p: [
+                    'A React Native app for iOS and Android, connected to SAP for ordering, tracking and payments, launched with a campaign across Meta, Google and Instagram.',
+                  ],
+                  chips: 'App build · Integration · Launch campaign',
+                  btns: ['View the case'],
+                  todo: 'Current status of the app (the store listings are down) and client permission to show it.',
+                },
+              ],
+              [
+                'What we do',
+                'mid water',
+                {
+                  lbl: 'What we do',
+                  h: ['Everything you need to sell online.', 'One team.'],
+                  items: [
+                    [
+                      'Build',
+                      'Websites and stores that load fast and convert. Landing pages, marketing sites, Shopify stores and custom web apps.',
+                      'from $2,000',
+                    ],
+                    [
+                      'Grow',
+                      'Traffic that pays back. Meta and Google ads, SEO and content, run by the people who built your pages.',
+                      'from $2,000 a month',
+                    ],
+                    [
+                      'AI',
+                      'AI that takes real work off your plate. Agents, automations and help getting found in AI answers.',
+                      'from $1,700',
+                    ],
+                  ],
+                  btns: ['See all services'],
+                },
+              ],
+              [
+                'Why Digitribe',
+                'mid water',
+                {
+                  lbl: 'Why Digitribe',
+                  h: ['Fewer handoffs.', 'Better results.'],
+                  items: [
+                    [
+                      'One team, start to finish',
+                      'The people who design your site also build it and run your ads, so changes ship in days, not weeks.',
+                    ],
+                    [
+                      'Senior people on your project',
+                      'You talk to the people doing the work, not a relay of account managers.',
+                    ],
+                    [
+                      'Fixed price, agreed upfront',
+                      'One scope, one price, two milestones. No hourly billing, no surprise invoices.',
+                    ],
+                    [
+                      'Fast by default',
+                      'Every build is measured for speed before launch. You can check the scores yourself.',
+                    ],
+                  ],
+                  todo: 'Real speed scores of sites we built (we will measure Silvanza).',
+                },
+              ],
+              [
+                'AI',
+                'deeper',
+                {
+                  lbl: 'AI and automation',
+                  h: ['AI, where it', 'actually helps.'],
+                  p: [
+                    'We build AI that does real work for your business, and we make sure AI assistants can find you.',
+                  ],
+                  ul: [
+                    'Support replies drafted from your own policies and order data',
+                    'Weekly reports pulled together from your store and ad accounts',
+                    'Ad and landing page variations tested faster',
+                    "Your site and products made easy for ChatGPT, Gemini and Google's AI answers to read and recommend",
+                  ],
+                  btns: ['See AI services'],
+                },
+              ],
+              [
+                'Client words',
+                'deeper',
+                {
+                  lbl: 'From our clients',
+                  h: ['In their', 'words.'],
+                  p: ['Quotes from Silvanza and Golden Farms with name, role and company.'],
+                  todo: 'Ask both clients for a quote. This section stays hidden until we have them.',
+                },
+              ],
+              [
+                'How we work',
+                'deepest',
+                {
+                  lbl: 'How we work',
+                  h: ['How a project', 'comes together.'],
+                  items: [
+                    [
+                      '1 · Free audit',
+                      'Fifteen minutes on your site, ads and search. You get a short list of fixes within 24 hours.',
+                    ],
+                    [
+                      '2 · Proposal in a day',
+                      'One page, one price, two milestones. You know exactly what you get.',
+                    ],
+                    [
+                      '3 · Build and launch',
+                      'Weekly progress every Friday. Nothing goes live without your sign-off.',
+                    ],
+                    [
+                      '4 · Grow',
+                      'After launch we keep improving: ads, search, speed and conversion, based on real data.',
+                    ],
+                  ],
+                },
+              ],
+              [
+                'Audit sample',
+                'deepest',
+                {
+                  lbl: 'The free audit',
+                  h: ['See what you get', 'before you book.'],
+                  p: [
+                    "A real audit, with the client's details removed. Prioritised fixes for your site, speed, ads and search, each with the reason it matters and how hard it is.",
+                  ],
+                  btns: ['Open the sample'],
+                  todo: 'One anonymised audit we can show.',
+                },
+              ],
+              [
+                'FAQ',
+                'deepest',
+                {
+                  lbl: 'Questions',
+                  h: ['Questions people', 'ask us.'],
+                  qa: [
+                    [
+                      'How much does a project cost?',
+                      'Every project has a fixed price agreed upfront. Landing pages start at $2,000, full sites at $5,000 and Shopify stores at $6,000. Ads management starts at $2,000 a month.',
+                    ],
+                    [
+                      'How long does it take?',
+                      'A landing page takes about two weeks. Most websites and stores take four to eight weeks.',
+                    ],
+                    [
+                      'Who do you work with?',
+                      'Brands that sell online, from new launches to established stores, in Europe, the UK, the US and India.',
+                    ],
+                    [
+                      'Do I have to use the AI services?',
+                      'No. AI is one of our services, not a requirement. We only suggest it where it saves you time or money.',
+                    ],
+                    [
+                      'What happens after launch?',
+                      'You get 30 days of support with every build. Many clients keep us on for ads, search and ongoing improvements.',
+                    ],
+                    [
+                      'Where are you based?',
+                      "We're based in India and work in European, UK and US hours. All calls are in English.",
+                    ],
+                  ],
+                },
+              ],
+              [
+                'Final call',
+                'back to the light',
+                {
+                  lbl: 'Next step',
+                  h: ['Start with a', 'free audit.'],
+                  p: [
+                    'Fifteen minutes on your site, ads and search. A short list of fixes within 24 hours, whether you hire us or not.',
+                  ],
+                  form: ['Your name', 'Email', 'Website', 'What do you need help with?'],
+                  btns: ['Book my free audit'],
+                  note: 'Under the button: "We reply within one business day. No spam, no sales sequence."',
+                },
+              ],
+              [
+                'Footer',
+                '',
+                {
+                  p: ['Digitribe. Design, build and growth for brands that sell online.'],
+                  ul: [
+                    'Work · Services · About · Store (coming soon) · Contact',
+                    'Free audit button',
+                    'hello@digitribe.world · LinkedIn · Instagram',
+                    'Privacy · Terms · © 2026 Digitribe',
+                  ],
+                  todo: 'Real LinkedIn and Instagram links.',
+                },
+              ],
+            ],
+          },
+          {
+            id: 'case',
+            name: 'Case study',
+            seo: [
+              'Silvanza Resort website | Digitribe case study',
+              'How we built an eleven-page resort website for Silvanza by Nivanta in Jim Corbett, from brand guidelines to booking enquiries.',
+              '/work/silvanza',
+            ],
+            blocks: [
+              [
+                'Case hero',
+                '',
+                {
+                  lbl: 'Case study · Hospitality · 2026',
+                  h: ['Silvanza Resort', 'by Nivanta'],
+                  p: ['A resort website built to turn browsers into booked stays.'],
+                  chips: 'Web design · Build · SEO · Booking forms',
+                  btns: ['Visit the site'],
+                },
+              ],
+              [
+                'Summary',
+                '',
+                {
+                  items: [
+                    [
+                      'The problem',
+                      "The old site had the wrong colours, fonts and content, and didn't match the resort.",
+                    ],
+                    [
+                      'What we did',
+                      "A new eleven-page site built from the client's brand guidelines, with rooms, dining, events, a gallery, a journal and booking enquiries.",
+                    ],
+                    [
+                      'The outcome',
+                      'A site that matches the resort and is ready to take enquiries.',
+                    ],
+                  ],
+                  todo: 'Any real outcome since launch (enquiries, speed scores). If none, this card says what was delivered.',
+                },
+              ],
+              [
+                'The challenge',
+                '',
+                {
+                  p: [
+                    "Silvanza is a four-acre resort in the Kosi valley near Jim Corbett. Its brand guidelines were clear, but the website didn't follow them, and it gave guests no easy way to ask about rooms or events.",
+                  ],
+                },
+              ],
+              [
+                'What we did',
+                '',
+                {
+                  ul: [
+                    'Designed every page from the brand guidelines: forest green, gold and ivory, elegant serif headlines.',
+                    'Built eleven pages: home, about, rooms and each room, amenities, restaurant, events, gallery, journal and contact.',
+                    "Booking and contact enquiries that arrive straight in the team's inbox.",
+                    'Four journal articles to help the resort show up in search.',
+                    'Tested at four screen sizes before launch.',
+                  ],
+                },
+              ],
+              [
+                'Next',
+                '',
+                { h: ['Want results like', 'these?'], btns: ['Book a free audit', 'Next case'] },
+              ],
+            ],
+          },
+          {
+            id: 'services',
+            name: 'Services',
+            seo: [
+              'Services: build, grow and AI | Digitribe',
+              'Websites, Shopify stores, ads, SEO and AI agents for brands that sell online. Fixed scope, fixed price, two milestones.',
+              '/services',
+            ],
+            blocks: [
+              [
+                'Hero',
+                '',
+                {
+                  lbl: 'Services',
+                  h: ['What we', 'do.'],
+                  p: [
+                    'Pick one service or the whole stack. Every project has a fixed scope and a fixed price, agreed before we start.',
+                  ],
+                  btns: ['Build', 'Grow', 'AI'],
+                },
+              ],
+              [
+                'Build',
+                '',
+                {
+                  lbl: 'Build',
+                  h: ['Websites and stores', 'that sell.'],
+                  items: [
+                    [
+                      'Landing Page Sprint',
+                      'One high-converting page, designed and built in two weeks.',
+                      'from $2,000 · 2 weeks',
+                    ],
+                    [
+                      'Marketing Site',
+                      'A five to seven page site that loads fast and converts.',
+                      '$5,000 to $11,000 · 4 to 6 weeks',
+                    ],
+                    [
+                      'Shopify Build',
+                      'A custom Shopify store or a Shopify Plus migration.',
+                      '$6,000 to $17,000 · 4 to 8 weeks',
+                    ],
+                    [
+                      'Custom Web App',
+                      'Web apps built to the standard of a product company.',
+                      '$10,000 to $44,000 · 6 to 14 weeks',
+                    ],
+                    [
+                      'Design Sprint',
+                      'A brand refresh, UX audit or visual system.',
+                      '$1,700 to $7,000 · 1 to 4 weeks',
+                    ],
+                  ],
+                },
+              ],
+              [
+                'Grow',
+                '',
+                {
+                  lbl: 'Grow',
+                  h: ['Traffic that', 'pays back.'],
+                  items: [
+                    [
+                      'Meta Ads',
+                      'Paid social that pays for itself. Weekly reporting.',
+                      '$2,000 to $4,500 a month · 3-month minimum',
+                    ],
+                    [
+                      'Google Ads',
+                      'Search and Shopping campaigns run on real data.',
+                      '$2,000 to $4,500 a month · 3-month minimum',
+                    ],
+                    [
+                      'SEO Audit and fixes',
+                      'A technical, on-page and content audit with the fixes done.',
+                      'from $2,500 · 3 weeks',
+                    ],
+                    [
+                      'Content and social',
+                      'Strategy, calendar and publishing, every month.',
+                      'from $2,000 a month · 3-month minimum',
+                    ],
+                  ],
+                },
+              ],
+              [
+                'AI',
+                '',
+                {
+                  lbl: 'AI and automation',
+                  h: ['AI that takes work', 'off your plate.'],
+                  items: [
+                    [
+                      'AI Readiness Sprint',
+                      'Where AI will actually save you time or money, with a plan.',
+                      '$1,700 · 1 week',
+                    ],
+                    [
+                      'Automation',
+                      'Workflows that save your team real hours every week.',
+                      '$1,700 to $9,000 · 1 to 3 weeks',
+                    ],
+                    [
+                      'AI Agents',
+                      'An agent for one job: support, research, content or reporting, connected to your tools.',
+                      '$6,500 to $28,000 · 3 to 8 weeks',
+                    ],
+                    [
+                      'Custom MCP Server',
+                      'Connects your tools and data to AI assistants like Claude and ChatGPT.',
+                      '$5,000 to $15,000 · 2 to 4 weeks',
+                    ],
+                    [
+                      'AI search visibility',
+                      "Help ChatGPT, Gemini and Google's AI answers find, trust and recommend you.",
+                      'price to confirm',
+                    ],
+                    [
+                      'Agent-ready store',
+                      'Product data that AI shopping assistants can read and compare.',
+                      'price to confirm',
+                    ],
+                  ],
+                  todo: 'Prices for the two new AI services.',
+                },
+              ],
+              [
+                'Packages',
+                '',
+                {
+                  lbl: 'Packages',
+                  h: ['Or take the', 'whole stack.'],
+                  items: [
+                    [
+                      'Launch Sprint',
+                      'A new site and the ads to launch it, in four to six weeks.',
+                      '$11,000',
+                    ],
+                    [
+                      'Growth Engine',
+                      'Your site plus Meta and Google ads, improved every month.',
+                      '$6,000 a month · 3-month minimum',
+                    ],
+                    [
+                      'Full Stack',
+                      'Build, growth and design, all handled by one team.',
+                      '$10,500 a month · 3-month minimum',
+                    ],
+                  ],
+                },
+              ],
+              [
+                'How pricing works',
+                '',
+                {
+                  p: [
+                    'Every project has a fixed scope and price, paid in two milestones: half to start, half at launch. Monthly services have a three-month minimum, then run month to month. No hourly billing.',
+                  ],
+                },
+              ],
+            ],
+          },
+          {
+            id: 'service',
+            name: 'Service page',
+            seo: [
+              'Shopify store build and Plus migration | Digitribe',
+              'Custom Shopify stores and Shopify Plus migrations, built for speed and conversion. $6,000 to $17,000, four to eight weeks.',
+              '/services/shopify-build',
+            ],
+            blocks: [
+              [
+                'Template note',
+                '',
+                {
+                  p: [
+                    'Every service page follows this shape. Shown here with Shopify Build; the other twelve get the same treatment in the build phase.',
+                  ],
+                },
+              ],
+              [
+                'Hero',
+                '',
+                {
+                  lbl: 'Shopify Build',
+                  h: ['A Shopify store', 'that sells.'],
+                  p: [
+                    'A custom Shopify store, a faster rebuild of the one you have, or a move to Shopify Plus.',
+                  ],
+                  chips: '$6,000 to $17,000 · 4 to 8 weeks',
+                  btns: ['Book a free audit'],
+                },
+              ],
+              [
+                'Signs you need this',
+                '',
+                {
+                  ul: [
+                    'Your store is slow, especially on phones.',
+                    'Product pages get traffic but few add-to-carts.',
+                    'Your theme fights you every time you want to change something.',
+                    "You've outgrown your plan and need Shopify Plus.",
+                  ],
+                },
+              ],
+              [
+                "What's included",
+                '',
+                {
+                  ul: [
+                    'A custom theme, or a careful update of yours',
+                    'Product pages designed to convert',
+                    'A smoother cart and checkout',
+                    'Speed work, aiming for pages that load in about 1.5 seconds',
+                    'Apps connected: Klaviyo, Yotpo, Recharge and others',
+                    '30 days of support after launch',
+                  ],
+                },
+              ],
+              [
+                'FAQ',
+                '',
+                {
+                  qa: [
+                    [
+                      'Can you work with my current theme?',
+                      'Yes. If it is a good base we improve it; if not, we tell you why a rebuild is cheaper in the long run.',
+                    ],
+                    [
+                      'Will my SEO survive a rebuild?',
+                      'We keep your URLs or redirect them, and check rankings after launch.',
+                    ],
+                  ],
+                },
+              ],
+            ],
+          },
+          {
+            id: 'about',
+            name: 'About',
+            seo: [
+              'About Digitribe | design, build and growth studio',
+              'A senior studio that designs, builds and grows websites and online stores, with no handoffs between teams.',
+              '/about',
+            ],
+            blocks: [
+              [
+                'Hero',
+                '',
+                {
+                  lbl: 'About',
+                  h: ['One team for the whole job,', 'on purpose.'],
+                  p: [
+                    'Digitribe designs, builds and grows websites and online stores for brands that sell online.',
+                  ],
+                },
+              ],
+              [
+                'Story',
+                '',
+                {
+                  p: [
+                    "We started Digitribe after watching the same thing happen again and again: one agency built the website, another ran the ads, and neither talked to the other. Ads sent people to pages that didn't convert, and the brand paid for both.",
+                    'So we built the studio we wanted to hire. Senior people who design, build and grow, working as one team, with a fixed price and no handoffs.',
+                  ],
+                  todo: 'Check the story is true to you; add one personal sentence.',
+                },
+              ],
+              [
+                'Principles',
+                '',
+                {
+                  items: [
+                    [
+                      'We do the work ourselves',
+                      'You talk to the people designing, building and running your project.',
+                    ],
+                    [
+                      'We price honestly',
+                      'Fixed scope, fixed price, two milestones. No hourly billing, no retainer traps.',
+                    ],
+                    [
+                      'We stay small on purpose',
+                      'Deep skills in fewer areas beat a long list of services nobody owns.',
+                    ],
+                  ],
+                },
+              ],
+              [
+                'People',
+                '',
+                {
+                  p: [
+                    'Your name, photo, role and LinkedIn, plus one line on what you are known for. Specialists we work with are described by what they do.',
+                  ],
+                  todo: 'Your photo, role line and LinkedIn.',
+                },
+              ],
+              [
+                'Not for everyone',
+                '',
+                {
+                  ul: [
+                    "We don't take projects without a clear scope.",
+                    "We don't white-label for other agencies.",
+                    "We don't bill by the hour.",
+                    "We don't disappear after launch.",
+                  ],
+                },
+              ],
+              [
+                'Call',
+                '',
+                { h: ["Let's see if we're a", 'good fit.'], btns: ['Book a free audit'] },
+              ],
+            ],
+          },
+          {
+            id: 'audit',
+            name: 'Free audit',
+            seo: [
+              'Free 15-minute website and ads audit | Digitribe',
+              'Book a free 15-minute audit of your site, ads and search. A short, prioritised list of fixes within 24 hours, whether you hire us or not.',
+              '/audit',
+            ],
+            blocks: [
+              [
+                'Hero with form',
+                '',
+                {
+                  lbl: 'Free audit',
+                  h: ['A clear list of fixes,', 'free.'],
+                  p: [
+                    'Fifteen minutes on your site, ads and search. Within 24 hours you get a short, prioritised list of what to fix and why, whether you hire us or not.',
+                  ],
+                  form: ['Your name', 'Email', 'Website', 'What do you sell?'],
+                  btns: ['Book my free audit'],
+                },
+              ],
+              [
+                'What we check',
+                '',
+                {
+                  items: [
+                    ['Your site', 'Clarity, trust and the path to buy.'],
+                    ['Speed', 'How fast pages load on a real phone.'],
+                    ['Ads', 'Where spend leaks and what to test next.'],
+                    ['Search and AI answers', 'How easily Google and AI assistants find you.'],
+                  ],
+                },
+              ],
+              [
+                "Why it's free",
+                '',
+                {
+                  p: [
+                    'Because the best way to show how we work is to do some of it. Most people who book fix a few things themselves. Some ask us to help. Both are fine.',
+                  ],
+                },
+              ],
+              [
+                "Who it's not for",
+                '',
+                {
+                  ul: [
+                    "Businesses that don't sell online yet",
+                    'Anyone looking for the cheapest quote',
+                    'Projects with no budget or timeline in sight',
+                  ],
+                },
+              ],
+              [
+                'After you book',
+                '',
+                {
+                  items: [
+                    ['1', 'You get a calendar invite and a short form.'],
+                    ['2', 'We talk for fifteen minutes and look at your site together.'],
+                    ['3', 'Your list of fixes arrives within 24 hours.'],
+                  ],
+                },
+              ],
+            ],
+          },
+          {
+            id: 'contact',
+            name: 'Contact',
+            seo: [
+              'Contact Digitribe',
+              'Book a free audit, send a project brief or just say hello. We reply within one business day.',
+              '/contact',
+            ],
+            blocks: [
+              [
+                'Three ways to start',
+                '',
+                {
+                  h: ['How would you like', 'to start?'],
+                  items: [
+                    ['Book a free audit', 'The fastest way to see how we work.'],
+                    ['Send a project brief', 'For a bigger project you already have in mind.'],
+                    ['Email us', 'hello@digitribe.world'],
+                  ],
+                },
+              ],
+              [
+                'Brief form',
+                '',
+                {
+                  form: [
+                    'Name',
+                    'Email',
+                    'Company',
+                    'Website',
+                    'What do you need?',
+                    'Budget range',
+                    'When do you want to start?',
+                    'Anything else?',
+                  ],
+                  btns: ['Send brief'],
+                  note: 'Success message: "Thanks, {name}. We\'ll reply within one business day."',
+                },
+              ],
+              [
+                'Where and when',
+                '',
+                { p: ['Based in India, working European, UK and US hours. All calls in English.'] },
+              ],
+            ],
+          },
+          {
+            id: 'store',
+            name: 'Store',
+            seo: [
+              'Digitribe Store: AI tools for online brands, coming soon',
+              'Pay-once AI tools that hand you a finished report: conversion teardowns, ad hooks, AI-readiness kits and more. Opening soon.',
+              '/store',
+            ],
+            blocks: [
+              [
+                'Hero',
+                '',
+                {
+                  lbl: 'Store · coming soon',
+                  h: ['Tools that hand you', 'a finished report.'],
+                  p: [
+                    'Pay once, run it on your own AI key, and get a graded report you can send to your team. Browse what each tool does and a real sample of its output.',
+                  ],
+                  btns: ['Ask about early access'],
+                },
+              ],
+              [
+                'Tool page',
+                '',
+                {
+                  p: [
+                    'Each tool keeps its sample output and FAQ, with "Coming soon" and the planned price where the buy button will go.',
+                  ],
+                },
+              ],
+            ],
+          },
+          {
+            id: 'chat',
+            name: 'Chat (Digi)',
+            seo: ['', '', 'in-site'],
+            blocks: [
+              [
+                'Greeting',
+                '',
+                { p: ['"Hi, I\'m Digi. Ask me about prices, our work, or booking a free audit."'] },
+              ],
+              [
+                'Quick replies',
+                '',
+                {
+                  ul: [
+                    'How much does a website cost?',
+                    'Book a free audit',
+                    'Show me your work',
+                    'Can you build AI agents?',
+                  ],
+                },
+              ],
+              [
+                'Hand-off',
+                '',
+                {
+                  p: [
+                    '"I\'m not sure about that one. Want me to pass it to a person on the team?"',
+                  ],
+                },
+              ],
+              [
+                'Booked',
+                '',
+                { p: ['"You\'re booked. Check your inbox for the invite. See you there!"'] },
+              ],
+            ],
+          },
+          {
+            id: '404',
+            name: '404',
+            seo: ['Page not found | Digitribe', '', 'any'],
+            blocks: [
+              [
+                'Page',
+                '',
+                {
+                  h: ["You've drifted", 'off course.'],
+                  p: ["This page doesn't exist, or it moved. Let's get you back on track."],
+                  btns: ['Go home', 'See our work', 'Book a free audit'],
+                },
+              ],
+            ],
+          },
+        ]
+        const esc = (s) =>
+          String(s).replace(
+            /[&<>"]/g,
+            (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]
+          )
+        const block = ([
+          name,
+          depth,
+          c,
+        ]) => `<div class="block"><div class="name">${esc(name)}${depth ? `<small>${esc(depth)}</small>` : ''}</div><div class="copy">
+ ${c.lbl ? `<div class="lbl">${esc(c.lbl)}</div>` : ''}
+ ${c.h ? `<div class="h"><span>${esc(c.h[0])}</span><br>${esc(c.h[1])}</div>` : ''}
+ ${(c.p || []).map((x) => `<p>${esc(x)}</p>`).join('')}
+ ${c.chips ? `<p class="mono">${esc(c.chips)}</p>` : ''}
+ ${c.items ? `<div class="items">${c.items.map((i) => `<div><b>${esc(i[0])}</b>${esc(i[1])}${i[2] ? `<div class="pr">${esc(i[2])}</div>` : ''}</div>`).join('')}</div>` : ''}
+ ${c.ul ? `<ul>${c.ul.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+ ${c.qa ? c.qa.map((q) => `<div class="qa"><b>${esc(q[0])}</b>${esc(q[1])}</div>`).join('') : ''}
+ ${c.form ? `<p class="mono">Form fields: ${c.form.map(esc).join(' · ')}</p>` : ''}
+ ${c.btns ? `<div class="btns">${c.btns.map((b, i) => `<span class="btn${i ? ' alt' : ''}">${esc(b)}</span>`).join('')}</div>` : ''}
+ ${c.note ? `<p class="mono">${esc(c.note)}</p>` : ''}
+ ${c.todo ? `${T} <span style="font-size:14px">${esc(c.todo)}</span>` : ''}
+</div></div>`
+        document.querySelector('.scroll').innerHTML = PAGES.map(
+          (p) => `<a href="#${p.id}">${esc(p.name)}</a>`
+        ).join('')
+        document.getElementById('deck').innerHTML = PAGES.map(
+          (p) =>
+            `<section class="page" id="${p.id}"><h2>${esc(p.name)}</h2>${p.seo[0] ? `<div class="seo"><div><b>Title</b>${esc(p.seo[0])} <span class="mono">(${p.seo[0].length} chars)</span></div><div><b>Description</b>${esc(p.seo[1])} <span class="mono">(${p.seo[1].length} chars)</span></div><div><b>URL</b><span class="mono">${esc(p.seo[2])}</span></div></div>` : ''}${p.blocks.map(block).join('')}</section>`
+        ).join('')
+      }
+    </script>
+  </body>
+</html>

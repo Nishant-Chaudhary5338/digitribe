@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Digibot mascot concept</title>
+    <meta
+      name="claude:search"
+      content="A playable concept for a website chatbot mascot: an aqua cartoon octopus that floats beside a chat window, follows the cursor, leans in while you type, types with its arms while answering, and reacts to topics with props like a calculator, calendar and confetti. Season buttons dress it for Christmas, New Year and Diwali. Below the demo, the creative plan for moods, seasons, easter eggs and how it would be built."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: light;
+        --aqua: #85ced1;
+        --teal: #2a8d92;
+        --deep: #0c3436;
+        --ink: #0b0d0e;
+        --mist: #dff2f3;
+        --line: rgba(11, 13, 14, 0.12);
+        --mute: #4e5a58;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      body {
+        margin: 0;
+        background: #fff;
+        color: var(--ink);
+        font:
+          16px/1.55 'Instrument Sans',
+          system-ui,
+          sans-serif;
+        overflow-x: clip;
+      }
+      h1,
+      h2,
+      h3 {
+        margin: 0;
+        letter-spacing: -0.03em;
+        line-height: 1.05;
+      }
+      .mono {
+        font-family: 'Geist Mono', monospace;
+        font-size: 12px;
+        color: var(--mute);
+      }
+      .top {
+        padding: clamp(28px, 4vw, 56px) max(5vw, 16px) 10px;
+        max-width: 1240px;
+        margin: 0 auto;
+      }
+      .top h1 {
+        font-size: clamp(34px, 5vw, 64px);
+        font-weight: 700;
+        max-width: 18ch;
+        margin: 10px 0 12px;
+      }
+      .top p {
+        max-width: 64ch;
+        color: #33403e;
+      }
+      .demo {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 16px max(5vw, 16px) 30px;
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+        gap: 22px;
+      }
+      .tank {
+        position: relative;
+        border-radius: 24px;
+        overflow: hidden;
+        min-height: 560px;
+        background: linear-gradient(180deg, #ffffff 0%, var(--mist) 45%, var(--aqua) 100%);
+        transition: background 1s;
+      }
+      .tank.night {
+        background: linear-gradient(180deg, #0c1f2a 0%, #0c3436 60%, #164a4d 100%);
+      }
+      .tank.xmas {
+        background: linear-gradient(180deg, #f4fbfb 0%, #d7eeef 55%, #9fd6d8 100%);
+      }
+      .tank.ny {
+        background: linear-gradient(180deg, #0b0d0e 0%, #102a33 60%, #0c3436 100%);
+      }
+      .tank.diwali {
+        background: linear-gradient(180deg, #fff7ea 0%, #ffe1b8 50%, #f2b36d 100%);
+      }
+      #fx {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+      }
+      #bot {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: min(78%, 380px);
+        transform: translate(-50%, -50%);
+        cursor: pointer;
+        touch-action: manipulation;
+      }
+      #bot svg {
+        width: 100%;
+        height: auto;
+        overflow: visible;
+        display: block;
+      }
+      .say {
+        position: absolute;
+        left: 50%;
+        top: 9%;
+        transform: translateX(-50%);
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 8px 14px;
+        font-weight: 600;
+        font-size: 15px;
+        box-shadow: 0 10px 30px -12px rgba(12, 52, 54, 0.35);
+        white-space: nowrap;
+        opacity: 0;
+        transition:
+          opacity 0.3s,
+          transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .say.on {
+        opacity: 1;
+        transform: translateX(-50%) translateY(-4px);
+      }
+      .seasons {
+        position: absolute;
+        left: 14px;
+        right: 14px;
+        bottom: 14px;
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .seasons button,
+      .chips button {
+        all: unset;
+        cursor: pointer;
+        font: 600 13px 'Instrument Sans';
+        background: rgba(255, 255, 255, 0.88);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 8px 12px;
+        transition:
+          background 0.2s,
+          transform 0.2s;
+      }
+      .seasons button:hover,
+      .chips button:hover {
+        background: var(--aqua);
+        transform: translateY(-1px);
+      }
+      .seasons button[aria-pressed='true'] {
+        background: var(--ink);
+        color: #fff;
+      }
+      .seasons button:focus-visible,
+      .chips button:focus-visible {
+        outline: 2px solid var(--teal);
+        outline-offset: 2px;
+      }
+      .state {
+        position: absolute;
+        right: 14px;
+        top: 14px;
+        font: 500 12px 'Geist Mono';
+        background: rgba(255, 255, 255, 0.88);
+        border-radius: 8px;
+        padding: 5px 9px;
+      }
+      .chat {
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        display: flex;
+        flex-direction: column;
+        min-height: 560px;
+        overflow: hidden;
+        background: #fff;
+      }
+      .chat header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 14px 16px;
+        border-bottom: 1px solid var(--line);
+      }
+      .chat header .dot {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: var(--aqua);
+        display: grid;
+        place-items: center;
+        font-weight: 700;
+      }
+      .chat header b {
+        display: block;
+      }
+      .chat header small {
+        color: var(--mute);
+      }
+      .log {
+        flex: 1;
+        overflow: auto;
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .m {
+        max-width: 85%;
+        padding: 10px 14px;
+        border-radius: 16px;
+        font-size: 15px;
+      }
+      .m.bot {
+        background: var(--mist);
+        border-bottom-left-radius: 4px;
+      }
+      .m.me {
+        background: var(--ink);
+        color: #fff;
+        align-self: flex-end;
+        border-bottom-right-radius: 4px;
+      }
+      .typing {
+        display: inline-flex;
+        gap: 4px;
+      }
+      .typing i {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--teal);
+        animation: dot 1s infinite;
+      }
+      .typing i:nth-child(2) {
+        animation-delay: 0.15s;
+      }
+      .typing i:nth-child(3) {
+        animation-delay: 0.3s;
+      }
+      @keyframes dot {
+        0%,
+        80%,
+        100% {
+          opacity: 0.3;
+          transform: none;
+        }
+        40% {
+          opacity: 1;
+          transform: translateY(-3px);
+        }
+      }
+      .chips {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        padding: 0 16px 10px;
+      }
+      .chips button {
+        background: var(--mist);
+        font-weight: 500;
+      }
+      form {
+        display: flex;
+        gap: 8px;
+        padding: 12px;
+        border-top: 1px solid var(--line);
+      }
+      input {
+        flex: 1;
+        font: 16px 'Instrument Sans';
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 12px 14px;
+      }
+      input:focus-visible {
+        outline: 2px solid var(--teal);
+        outline-offset: 1px;
+      }
+      form button {
+        all: unset;
+        cursor: pointer;
+        background: var(--ink);
+        color: #fff;
+        border-radius: 12px;
+        padding: 0 16px;
+        font-weight: 600;
+      }
+      .note {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 0 max(5vw, 16px);
+        font-size: 13px;
+        color: var(--mute);
+      }
+      .plan {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 40px max(5vw, 16px) 70px;
+      }
+      .plan h2 {
+        font-size: clamp(28px, 3.4vw, 42px);
+        font-weight: 700;
+        margin: 40px 0 14px;
+      }
+      .plan h3 {
+        font-size: 19px;
+        margin-bottom: 6px;
+      }
+      .plan p {
+        max-width: 72ch;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+        gap: 16px;
+      }
+      .card {
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 18px;
+        background: #fff;
+      }
+      .card.alt {
+        background: var(--mist);
+        border-color: transparent;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 15px;
+      }
+      th {
+        text-align: left;
+        color: var(--mute);
+        font-weight: 600;
+        border-bottom: 2px solid var(--ink);
+        padding: 8px 12px 8px 0;
+      }
+      td {
+        border-bottom: 1px solid var(--line);
+        padding: 10px 12px 10px 0;
+        vertical-align: top;
+      }
+      td:first-child {
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .tw {
+        overflow-x: auto;
+      }
+      ul {
+        padding-left: 20px;
+      }
+      li {
+        margin-bottom: 6px;
+      }
+      @media (max-width: 860px) {
+        .demo {
+          grid-template-columns: 1fr;
+        }
+        .tank {
+          min-height: 440px;
+        }
+        .chat {
+          min-height: 460px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="top">
+      <div class="mono">Digitribe · Digibot mascot · playable concept</div>
+      <h1>Meet Digi: octopus or owl?</h1>
+      <p>
+        Two characters to choose from. The octopus: eight arms, one team, changes colour with its mood. The owl: the wise one, a natural night owl, turns its head almost all the way round. Switch between them at the top of the tank. Try it: type in the chat, use the
+        quick questions, poke Digi, move your mouse, and switch seasons. This is a concept sketch of
+        the behaviour; the final character gets drawn and animated by an illustrator.
+      </p>
+    </header>
+
+    <section class="demo">
+      <div class="tank" id="tank">
+        <canvas id="fx" aria-hidden="true"></canvas>
+        <div class="state" id="state">idle</div>
+        <div class="say" id="say"></div>
+        <div id="bot" role="img" aria-label="Digi the octopus mascot"></div>
+        <div class="seasons" role="group" aria-label="Season">
+          <button type="button" data-s="" aria-pressed="true">Everyday</button>
+          <button type="button" data-s="xmas" aria-pressed="false">Christmas</button>
+          <button type="button" data-s="ny" aria-pressed="false">New Year</button>
+          <button type="button" data-s="diwali" aria-pressed="false">Diwali</button>
+          <button type="button" data-s="night" aria-pressed="false">Late night</button>
+        </div>
+      </div>
+      <div class="chat">
+        <header>
+          <div class="dot" aria-hidden="true">D</div>
+          <div><b>Digi</b><small>Digitribe assistant · usually answers in seconds</small></div>
+        </header>
+        <div class="log" id="log" aria-live="polite"></div>
+        <div class="chips" id="chips"></div>
+        <form id="f">
+          <label for="q" class="mono" style="position: absolute; left: -9999px">Message</label
+          ><input
+            id="q"
+            autocomplete="off"
+            placeholder="Ask about prices, work, AI, or say hi"
+          /><button type="submit">Send</button>
+        </form>
+      </div>
+    </section>
+    <p class="note">
+      Demo answers are canned and marked as samples; the real Digibot answers with the AI assistant
+      already built into the site.
+    </p>
+
+    <section class="plan">
+      <h2>The creative plan</h2>
+      <div class="grid">
+        <div class="card alt">
+          <h3>Why an octopus</h3>
+          <p>
+            It lives in the Dive world, its eight arms are the "one team for everything" story,
+            typing with many arms is funny, and colour change is a real octopus skill, so moods and
+            seasons feel natural, not stuck on.
+          </p>
+        </div>
+        <div class="card alt"><h3>Why an owl</h3><p>The wise one: it fits an agency that gives advice, and it is naturally a night owl for late-night chats. Reading glasses for price questions, wing-feather typing, a 270° head turn when poked, and it flies instead of hops.</p></div>\n    \1
+          <p>
+            Curious, quick, a little cheeky, never pushy. Helpful first, playful second. It never
+            blocks the page, never pops up uninvited more than once, and always offers a human.
+          </p>
+        </div>
+        <div class="card alt">
+          <h3>Name</h3>
+          <p>
+            "Digi" for short, keeping the Digibot name you already use. Other options if you prefer:
+            Otto, Inky, Squid-ish names are out because it is an octopus.
+          </p>
+        </div>
+      </div>
+
+      <h2>Reactions to the conversation</h2>
+      <div class="tw">
+        <table>
+          <thead>
+            <tr>
+              <th>Moment</th>
+              <th>What Digi does</th>
+              <th>How it is triggered</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Visitor arrives</td>
+              <td>
+                Peeks from the corner of the chat button, waves once; returning visitors get a
+                "welcome back" wave.
+              </td>
+              <td>Page load (after 15 s, once per visit)</td>
+            </tr>
+            <tr>
+              <td>Visitor types</td>
+              <td>Leans in, eyes follow the text, one arm takes notes.</td>
+              <td>Input events</td>
+            </tr>
+            <tr>
+              <td>Answer streaming</td>
+              <td>Types on a tiny keyboard with four arms; speed matches the stream.</td>
+              <td>Streaming start and end</td>
+            </tr>
+            <tr>
+              <td>Pricing question</td>
+              <td>Pulls out a calculator, taps it, colour goes calm teal.</td>
+              <td>Mood tag from the AI (see "How it's built")</td>
+            </tr>
+            <tr>
+              <td>Booking an audit</td>
+              <td>
+                Holds up a calendar; when the booking completes: confetti, happy spin, colour flush.
+              </td>
+              <td>Existing booking tool call in the assistant</td>
+            </tr>
+            <tr>
+              <td>Asking about work</td>
+              <td>Holds up a little picture frame of a project.</td>
+              <td>Mood tag</td>
+            </tr>
+            <tr>
+              <td>Asking about AI</td>
+              <td>Puts on a tiny antenna, eyes glow aqua.</td>
+              <td>Mood tag</td>
+            </tr>
+            <tr>
+              <td>Greeting or thanks</td>
+              <td>Waves with two arms, blushes.</td>
+              <td>Mood tag</td>
+            </tr>
+            <tr>
+              <td>Joke or off-topic</td>
+              <td>Laughs and bounces.</td>
+              <td>Mood tag</td>
+            </tr>
+            <tr>
+              <td>Doesn't know</td>
+              <td>Puff of ink, sheepish face, offers a human.</td>
+              <td>Mood tag or error</td>
+            </tr>
+            <tr>
+              <td>Idle for a while</td>
+              <td>Blows bubbles, stretches an arm, juggles shells.</td>
+              <td>Idle timer</td>
+            </tr>
+            <tr>
+              <td>Poked</td>
+              <td>Giggles, blushes, changes colour, sometimes inks.</td>
+              <td>Click or tap on Digi</td>
+            </tr>
+            <tr>
+              <td>Late at night (visitor's time)</td>
+              <td>Nightcap, sleepy eyes, but wakes up when you type.</td>
+              <td>Local time</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>A life of its own</h2>\n  <p>When nobody is chatting, Digi does not just float. Every few seconds it picks something to do: hops around the tank with squash and stretch (the owl flies), swims a lap, ducks out of sight and peeks back up, juggles shells, takes a coffee break, reads up on Shopify, snaps a selfie with a camera flash, does a yoga stretch on a little mat, or chases and pops a bubble. The moment you type, it drops what it is doing and comes back to listen. New activities can be added any time, like seasonal ones (building a snowman, lighting fireworks, flying a kite for Makar Sankranti).</p>\n  \1
+      <p>
+        Each season is a small config entry (dates, outfit, background effect, greeting, one special
+        reaction), so you change Digi's look without touching code. Dates run in the visitor's local
+        time.
+      </p>
+      <div class="tw">
+        <table>
+          <thead>
+            <tr>
+              <th>Season</th>
+              <th>Look</th>
+              <th>Special touch</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Christmas</td>
+              <td>Santa hat, fairy lights wrapped on the arms, snow</td>
+              <td>Hands a "gift" when someone books: the audit</td>
+            </tr>
+            <tr>
+              <td>New Year</td>
+              <td>Party hat, sparkler, fireworks</td>
+              <td>Midnight countdown on 31 Dec in the visitor's time zone</td>
+            </tr>
+            <tr>
+              <td>Diwali</td>
+              <td>Diyas in its arms, warm glow, rangoli pattern</td>
+              <td>Lights a diya when you send a message</td>
+            </tr>
+            <tr>
+              <td>Holi</td>
+              <td>Colour powder bursts</td>
+              <td>Colour changes with every message</td>
+            </tr>
+            <tr>
+              <td>Black Friday / Cyber Monday</td>
+              <td>Megaphone, sale tag</td>
+              <td>Talks about store readiness for peak season (relevant to clients)</td>
+            </tr>
+            <tr>
+              <td>Valentine's, Halloween, summer, monsoon, big sports events</td>
+              <td>Small outfit swaps</td>
+              <td>One reaction each</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Easter eggs that keep people playing</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Type "dance"</h3>
+          <p>Digi dances with all eight arms.</p>
+        </div>
+        <div class="card">
+          <h3>Poke it five times</h3>
+          <p>It squirts ink across the chat window, then cleans it up, embarrassed.</p>
+        </div>
+        <div class="card">
+          <h3>Hidden shells</h3>
+          <p>
+            Small shells hidden on the site; find them all and Digi wears a shell crown. A light
+            reason to explore every page.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Your brand's colours</h3>
+          <p>
+            Paste your website and Digi changes colour to match your brand while it starts your
+            audit.
+          </p>
+        </div>
+      </div>
+
+      <h2>How it's built</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Animation: Rive</h3>
+          <p>
+            Rive is made for interactive characters: one file holds all the moves as a state
+            machine, the site just sets inputs like "typing", "mood" and "season". Small, smooth,
+            and a designer can add new moves without code changes. The demo here is plain SVG to
+            show the behaviour.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Smart reactions</h3>
+          <p>
+            The assistant already has a booking tool. It also returns a small hidden mood tag with
+            each answer (pricing, booking, work, AI, greeting, joke, unsure), so reactions match
+            meaning, not keyword guesses.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Never slows the site</h3>
+          <p>
+            Only the small launcher loads with the page; the character and its animations load when
+            the chat opens. Reduced-motion visitors get a still Digi. Sounds are off unless switched
+            on.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Measured</h3>
+          <p>
+            Track chat opens, messages per chat, pokes, easter eggs found and bookings from chat, so
+            we know it helps conversion and isn't just fun.
+          </p>
+        </div>
+      </div>
+      <h2>Next steps</h2>
+      <ul>
+        <li>You pick the character direction (octopus, or another sea animal) and the name.</li>
+        <li>Illustrator draws Digi in three poses in the site style; you approve.</li>
+        <li>
+          Animator builds the Rive file: base moves first, then seasons. Christmas and New Year
+          first if we can make the dates.
+        </li>
+        <li>Wire the mood tags into the existing assistant and launch with the site.</li>
+      </ul>
+    </section>
+
+    <script src="digibot.js"></script>
+  </body>
+</html>

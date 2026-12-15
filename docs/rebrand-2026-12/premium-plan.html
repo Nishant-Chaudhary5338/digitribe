@@ -1,0 +1,1306 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Digitribe premium build plan</title>
+    <meta
+      name="claude:search"
+      content="Build plan v2 for a premium agency website: locked decisions, conversion structure, the Dive concept in white-and-aqua and dark modes, a curved 3D reel and 3D case gallery of real work, design and motion systems, 3D architecture, performance budgets, content, SEO and accessibility, phased sign-offs and risks."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --aqua: #85ced1;
+        --bg: light-dark(#ffffff, #0b0d0e);
+        --card: light-dark(#f1f8f8, #14191a);
+        --ink: light-dark(#0b0d0e, #eef4f4);
+        --mute: light-dark(#4e5a58, #9fb0b0);
+        --line: light-dark(rgba(11, 13, 14, 0.13), rgba(255, 255, 255, 0.13));
+        --acc: light-dark(#1f7378, #85ced1);
+      }
+      :root[data-theme='light'] {
+        color-scheme: light;
+      }
+      :root[data-theme='dark'] {
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16.5px/1.6 'Instrument Sans',
+          system-ui,
+          sans-serif;
+        overflow-x: clip;
+      }
+      h1,
+      h2,
+      h3 {
+        margin: 0;
+        letter-spacing: -0.03em;
+        line-height: 1.05;
+      }
+      h1 {
+        font-size: clamp(38px, 6vw, 76px);
+        font-weight: 700;
+        max-width: 17ch;
+      }
+      h2 {
+        font-size: clamp(28px, 3.4vw, 42px);
+        font-weight: 600;
+        margin-bottom: 16px;
+      }
+      h3 {
+        font-size: 19px;
+        font-weight: 600;
+        margin-bottom: 6px;
+      }
+      p {
+        margin: 0 0 12px;
+        max-width: 72ch;
+      }
+      a {
+        color: var(--acc);
+      }
+      .mono {
+        font-family: 'Geist Mono', monospace;
+        font-size: 13px;
+      }
+      .band {
+        padding: clamp(36px, 5vw, 72px) max(5vw, 16px);
+      }
+      .wrap {
+        max-width: 1180px;
+        margin: 0 auto;
+      }
+      .hero {
+        background: linear-gradient(
+          180deg,
+          #ffffff 0%,
+          #dff2f3 30%,
+          #85ced1 62%,
+          #2a8d92 82%,
+          #0c3436 100%
+        );
+        color: #0b0d0e;
+      }
+      .hero p {
+        font-size: 18px;
+        color: #0b0d0e;
+      }
+      .kpis {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+        gap: 12px;
+        margin-top: 26px;
+      }
+      .kpi {
+        border-radius: 12px;
+        padding: 14px;
+        background: rgba(255, 255, 255, 0.75);
+        border: 1px solid rgba(11, 13, 14, 0.1);
+      }
+      .kpi b {
+        display: block;
+        font-size: 28px;
+        letter-spacing: -0.03em;
+        color: #0c3436;
+      }
+      .kpi span {
+        font-size: 14px;
+      }
+      .lead {
+        font-size: 19px;
+      }
+      .scroll {
+        overflow-x: auto;
+        display: flex;
+        gap: 20px;
+        padding: 12px max(5vw, 16px);
+        border-bottom: 1px solid var(--line);
+        background: var(--bg);
+      }
+      .scroll a {
+        flex: none;
+        color: var(--ink);
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 15px;
+      }
+      .scroll a:hover {
+        color: var(--acc);
+      }
+      .alt {
+        background: var(--card);
+      }
+      .grid2 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+        gap: 26px;
+      }
+      .grid3 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+        gap: 18px;
+      }
+      .card {
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 20px;
+        background: var(--bg);
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 15px;
+      }
+      th {
+        text-align: left;
+        font-weight: 600;
+        color: var(--mute);
+        border-bottom: 2px solid var(--ink);
+        padding: 8px 12px 8px 0;
+      }
+      td {
+        border-bottom: 1px solid var(--line);
+        padding: 11px 12px 11px 0;
+        vertical-align: top;
+      }
+      td:first-child {
+        font-weight: 600;
+      }
+      .tw {
+        overflow-x: auto;
+      }
+      .depth {
+        border-radius: 16px;
+        overflow: hidden;
+        margin-top: 14px;
+      }
+      .depth div {
+        display: grid;
+        grid-template-columns: 170px minmax(0, 1fr);
+        gap: 16px;
+        padding: 14px 20px;
+      }
+      .depth b {
+        font-weight: 600;
+      }
+      ul {
+        padding-left: 20px;
+        margin: 0 0 12px;
+      }
+      li {
+        margin-bottom: 6px;
+      }
+      .tag {
+        display: inline-block;
+        font: 500 12px 'Geist Mono';
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 2px 8px;
+        margin: 0 6px 6px 0;
+      }
+      .ok {
+        display: inline-block;
+        font: 600 12px 'Instrument Sans';
+        background: var(--aqua);
+        color: #0b0d0e;
+        border-radius: 6px;
+        padding: 2px 8px;
+      }
+      .ask {
+        border-left: 3px solid var(--acc);
+        padding: 2px 0 2px 16px;
+        margin: 14px 0;
+      }
+      .ask h3 {
+        font-size: 17px;
+      }
+      .rec {
+        font-size: 14px;
+        color: var(--acc);
+        font-weight: 600;
+      }
+      ol.ph {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      ol.ph li {
+        display: grid;
+        grid-template-columns: 150px minmax(0, 1fr);
+        gap: 18px;
+        border-top: 1px solid var(--line);
+        padding: 18px 0;
+        margin: 0;
+      }
+      ol.ph b {
+        font-size: 17px;
+      }
+      .gate {
+        font-size: 14px;
+        color: var(--mute);
+        margin-top: 6px;
+      }
+      .gate b {
+        color: var(--ink);
+      }
+      .funnel {
+        display: grid;
+        gap: 6px;
+        margin-top: 10px;
+      }
+      .funnel div {
+        border-radius: 10px;
+        padding: 12px 16px;
+        color: #0b0d0e;
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      .funnel span {
+        font-size: 14px;
+      }
+      @media (max-width: 640px) {
+        .depth div,
+        ol.ph li {
+          grid-template-columns: 1fr;
+          gap: 4px;
+        }
+      }
+      @media (max-width: 600px) {
+        table {
+          font-size: 13px;
+        }
+        .stack thead {
+          display: none;
+        }
+        .stack tr {
+          display: grid;
+          padding-block: 10px;
+        }
+        .stack td {
+          display: flow-root;
+          border: 0;
+          padding: 3px 0;
+          padding-inline-start: 8em;
+          text-align: start;
+        }
+        .stack td::before {
+          content: attr(data-l);
+          float: inline-start;
+          width: 7.5em;
+          margin-inline-start: -8em;
+          white-space: normal;
+          color: var(--mute);
+          font-weight: 400;
+        }
+        .stack td:empty {
+          display: none;
+        }
+      }
+    </style>
+    <script>
+      new MutationObserver(() => {
+        for (const c of document.querySelectorAll('.stack td:not([data-l])')) {
+          let i = 0,
+            p = c
+          while ((p = p.previousElementSibling)) i += p.colSpan
+          c.dataset.l = c.closest('table').rows[0].cells[i]?.textContent || ''
+        }
+      }).observe(document, { childList: true, subtree: true })
+    </script>
+  </head>
+  <body>
+    <header class="band hero">
+      <div class="wrap">
+        <div class="mono">Digitribe · premium rebuild · plan v2 · 16 Dec 2026</div>
+        <h1 style="margin: 16px 0 20px">A site that turns a visit into a booked audit.</h1>
+        <p>
+          Plan v2 locks your decisions: the Dive concept, white and aqua with a dark mode, the
+          curved 3D reel and a 3D case gallery of real work, focused 3D, and a broad message for any
+          brand that sells online. An independent review of v1 found real gaps; they are fixed here.
+          Everything is judged against one goal: a visitor who watches the site books an audit.
+        </p>
+        <div class="kpis">
+          <div class="kpi">
+            <b>1</b><span>primary action on every screen: book a free audit</span>
+          </div>
+          <div class="kpi">
+            <b>≤ 2.0 s</b><span>mobile LCP; the headline is HTML, never 3D</span>
+          </div>
+          <div class="kpi">
+            <b>3</b><span>signature 3D moments, nothing decorative beyond them</span>
+          </div>
+          <div class="kpi"><b>2</b><span>modes: white + aqua, and dark</span></div>
+          <div class="kpi">
+            <b>0</b><span>borrowed signatures, invented claims or sample tiles in production</span>
+          </div>
+        </div>
+      </div>
+    </header>
+    <nav class="scroll" aria-label="Sections">
+      <a href="#locked">Locked decisions</a><a href="#convert">Conversion</a
+      ><a href="#concept">Concept</a><a href="#modes">Light and dark</a
+      ><a href="#work">Work section</a><a href="#pages">Every page</a><a href="#system">Design system</a
+      ><a href="#motion">Motion</a><a href="#three">3D</a><a href="#perf">Performance</a
+      ><a href="#content">Content</a><a href="#seo">SEO and a11y</a><a href="#eng">Engineering</a><a href="#phases">Phases</a
+      ><a href="#decide">Still to decide</a><a href="#risks">Risks</a>
+    </nav>
+
+    <section class="band" id="locked">
+      <div class="wrap">
+        <h2>Locked decisions</h2>
+        <div class="tw">
+          <table class="stack">
+            <thead>
+              <tr>
+                <th>Decision</th>
+                <th>What it means for the build</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Colour <span class="ok">locked</span></td>
+                <td>
+                  Pantone 2027 Aqua Splash (14-4812, about #85CED1) with white, deep teal and
+                  near-black. No cream, no terracotta.
+                </td>
+              </tr>
+              <tr>
+                <td>Concept <span class="ok">locked</span></td>
+                <td>
+                  B, The Dive: the page moves from a bright surface into deeper water and back up to
+                  the light at the audit.
+                </td>
+              </tr>
+              <tr>
+                <td>Modes <span class="ok">locked</span></td>
+                <td>
+                  White + aqua (light) and dark. Follows the visitor's system setting, with a switch
+                  in the header.
+                </td>
+              </tr>
+              <tr>
+                <td>Work reel <span class="ok">locked</span></td>
+                <td>
+                  The curved 3D reel from the prototype stays: drag or scroll to spin, filled only
+                  with real screens from shipped projects.
+                </td>
+              </tr>
+              <tr>
+                <td>Case gallery <span class="ok">locked</span></td>
+                <td>
+                  From concept C: featured projects float in a lit 3D space and the camera glides
+                  past them, with the case copy beside each.
+                </td>
+              </tr>
+              <tr>
+                <td>3D amount <span class="ok">locked</span></td>
+                <td>
+                  Focused: three signature moments, plus the scroll-driven depth colour. Everything
+                  else wins on type, layout and motion.
+                </td>
+              </tr>
+              <tr>
+                <td>Market <span class="ok">locked</span></td>
+                <td>
+                  Broad: any brand that sells online. No single niche in the main message; services
+                  and cases show the range.
+                </td>
+              </tr>
+              <tr>
+                <td>Voice <span class="ok">locked</span></td>
+                <td>
+                  Plain and confident. No headcount, no AI slogans; AI is one service in plain
+                  words.
+                </td>
+              </tr>
+              <tr>
+                <td>References <span class="ok">locked</span></td>
+                <td>
+                  Darkroom and Timelapse set the quality bar only. None of their signature pieces:
+                  no numbered rail, no numbered labels, no shrink-into-focus hero, no echoed
+                  headlines.
+                </td>
+              </tr>
+              <tr>
+                <td>Dropped</td>
+                <td>
+                  The Loop concept; placeholder or gradient tiles in the reel; the illustrative AI
+                  answer naming a client; a work index before there are four cases.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="band alt" id="convert">
+      <div class="wrap">
+        <h2>Conversion structure: what moves a visitor to book</h2>
+        <p>
+          A buyer decides on three questions: can these people do great work, have they done it for
+          someone like me, and what happens if I reach out. Every section answers one of them, and
+          the audit is always one click away.
+        </p>
+        <div class="funnel">
+          <div style="background: #ffffff; border: 1px solid var(--line)">
+            <b>Land</b
+            ><span
+              >Clear promise and the audit button above the fold, in HTML, before any 3D
+              loads.</span
+            >
+          </div>
+          <div style="background: #dff2f3">
+            <b>Believe</b
+            ><span
+              >The reel of real screens, then the case gallery: what we did, real results
+              only.</span
+            >
+          </div>
+          <div style="background: #b5e3e5">
+            <b>Fit</b
+            ><span>Build, grow and AI in plain words, with "projects from" price ranges.</span>
+          </div>
+          <div style="background: #85ced1">
+            <b>Trust</b
+            ><span
+              >Your name and face, client quotes, speed scores of sites we built, how a project
+              runs.</span
+            >
+          </div>
+          <div style="background: #4fb0b5">
+            <b>Act</b
+            ><span
+              >A sample of the audit report, "what happens after you book", and a short form.</span
+            >
+          </div>
+        </div>
+        <div class="grid2" style="margin-top: 22px">
+          <div>
+            <h3>Conversion rules</h3>
+            <ul>
+              <li>
+                One primary action: "book a free audit". A secondary "send a brief" only on the
+                contact page.
+              </li>
+              <li>The audit button is in the header on every page and closes every section.</li>
+              <li>No effect delays or hides the offer; 3D never covers a button.</li>
+              <li>Price ranges shown, so buyers self-qualify instead of leaving to ask.</li>
+              <li>Booking takes three steps or fewer and works one-thumbed on a phone.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Proof without invented numbers</h3>
+            <ul>
+              <li>
+                Two deep case features (Silvanza, Golden Farms) until there are four or more; then a
+                work index.
+              </li>
+              <li>
+                Real speed and quality scores (Lighthouse, Core Web Vitals) of sites we built:
+                checkable by anyone.
+              </li>
+              <li>A redacted sample of the audit deliverable, so the offer is concrete.</li>
+              <li>Client quotes: we ask Silvanza and Golden Farms now.</li>
+              <li>
+                Golden Farms store listings are currently down: we show app screens with written
+                approval, say plainly if it is a private B2B app, and use no store badges.
+              </li>
+            </ul>
+            <h3 style="margin-top: 16px">Measured from day one</h3>
+            <p>
+              Events for audit clicks, form starts and completions, bookings, scroll depth, reel and
+              case views, and 3D tier, so we can see where visitors drop off.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="concept">
+      <div class="wrap">
+        <h2>The Dive, done so it isn't a cliché</h2>
+        <p class="lead">
+          "Aqua, so a dive" is the obvious idea. What makes it ours is restraint and meaning, not
+          more water effects.
+        </p>
+        <ul>
+          <li>
+            <b>Depth follows the buyer's journey.</b> Surface is the first impression; deeper you
+            see what produces results (the work, the services, the AI); then you rise back up to
+            act.
+          </li>
+          <li>
+            <b>Water is light and colour, not props.</b> No bubbles, fish or bubble FAQ. Depth shows
+            through background colour, light from above, and three 3D moments.
+          </li>
+          <li>
+            <b>AI is not "the mysterious deep".</b> It sits in a calm section with plain copy.
+          </li>
+        </ul>
+        <div class="depth">
+          <div style="background: #ffffff; color: #0b0d0e; border: 1px solid var(--line)">
+            <b>Surface · Hero</b
+            ><span
+              >3D moment 1: a splash of water that catches light and follows the cursor. Headline
+              and audit button in plain HTML.</span
+            >
+          </div>
+          <div style="background: #dff2f3; color: #0b0d0e">
+            <b>Just below · Work</b
+            ><span
+              >3D moment 2: the curved reel of real screens, then the case gallery where the camera
+              glides past each project.</span
+            >
+          </div>
+          <div style="background: #85ced1; color: #0b0d0e">
+            <b>Mid water · Services</b
+            ><span>Type and layout only: build, grow, AI, with prices.</span>
+          </div>
+          <div style="background: #2a8d92; color: #ffffff">
+            <b>Deeper · AI and proof</b
+            ><span
+              >3D moment 3: a calm glowing network for agents and automation, beside plain copy.
+              Speed scores and quotes.</span
+            >
+          </div>
+          <div style="background: #164a4d; color: #ffffff">
+            <b>Deepest · How we work</b><span>Process, audit sample, FAQ. Quiet and readable.</span>
+          </div>
+          <div style="background: #85ced1; color: #0b0d0e">
+            <b>Back to the light · Audit</b
+            ><span>Colour rises back to aqua and white; the booking form.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band alt" id="modes">
+      <div class="wrap">
+        <h2>White + aqua, and dark</h2>
+        <div class="grid2">
+          <div>
+            <h3>White + aqua (light)</h3>
+            <p>
+              White surface, aqua mid water, deep teal at the deepest point. Ink text on light,
+              white text on teal. Designed first.
+            </p>
+            <p>
+              <span class="tag">white #ffffff</span><span class="tag">mist #dff2f3</span
+              ><span class="tag">aqua #85CED1</span><span class="tag">teal #2a8d92</span
+              ><span class="tag">deep #164a4d</span><span class="tag">ink #0b0d0e</span
+              ><span class="tag">aqua text on white #1f7378</span>
+            </p>
+          </div>
+          <div>
+            <h3>Dark</h3>
+            <p>
+              Aqua glow on near-black; the dive goes from aqua to ink. Same layout and 3D, materials
+              re-lit for the dark.
+            </p>
+            <p>
+              <span class="tag">ink #0b0d0e</span><span class="tag">deep #0c3436</span
+              ><span class="tag">aqua #85CED1</span><span class="tag">text #eef4f4</span>
+            </p>
+            <h3 style="margin-top: 16px">How it works</h3>
+            <p>
+              Follows the system setting on first visit, remembers the switch, no flash of the wrong
+              mode. Every text pair checked in both modes; plain aqua is never text on white (it
+              fails contrast), only the darker #1f7378.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="work">
+      <div class="wrap">
+        <h2>The work section: reel, then case gallery</h2>
+        <div class="grid2">
+          <div>
+            <h3>1 · Curved 3D reel (kept from the prototype)</h3>
+            <p>
+              A quick sense of range: real screens from shipped projects on a curved reel that spins
+              with scroll and can be dragged. Silvanza alone gives 12 real pages at desktop and
+              phone sizes; Golden Farms screens join when approved. Each frame names its project;
+              clicking jumps to that case. Arrow buttons and keys spin it for keyboard users.
+            </p>
+          </div>
+          <div>
+            <h3>2 · Case gallery (from concept C)</h3>
+            <p>
+              Below the reel, featured projects float in lit water and the camera glides from one to
+              the next, with each case's title, summary and services beside it in plain HTML.
+              Clicking grows the frame into the case page.
+            </p>
+          </div>
+        </div>
+        <div class="grid3" style="margin-top: 14px">
+          <div class="card">
+            <h3>Only real work</h3>
+            <p>
+              No gradient or placeholder frames in production. The prototype's labelled placeholders
+              are removed.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Readable first</h3>
+            <p>
+              Every frame and case also exists as text and links, for search, screen readers and the
+              no-3D tier.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Case pages</h3>
+            <p>
+              Client and context, the problem, what we did, real results or none, stack, gallery, a
+              quote, the audit button.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band alt" id="pages">
+  <div class="wrap">
+    <h2>Page-by-page blueprint</h2>
+    <p>Every page and every section, with its job in getting a visitor to book. Only the home page carries the three 3D moments; every other page relies on type, layout, the depth colour and real content, which keeps them fast and clear.</p>
+    <div class="scroll" style="padding:0;border:0;margin:10px 0 6px"><a href="#pg-global">Global pieces</a><a href="#pg-home">Home</a><a href="#pg-case">Case study</a><a href="#pg-services">Services overview</a><a href="#pg-service">Service page</a><a href="#pg-about">About</a><a href="#pg-audit">Free audit</a><a href="#pg-contact">Contact</a><a href="#pg-store">Store</a><a href="#pg-other">Workshop, legal and 404</a></div>
+    <h3 id="pg-global" style="margin-top:34px;font-size:24px">Global pieces (every page) <span class="mono" style="font-weight:400;color:var(--mute)">all pages</span></h3>
+    <p style="color:var(--mute)">Header and footer adapt to the depth colour under them, in both modes.</p>
+    <div class="tw"><table class="stack"><thead><tr><th>Section</th><th>Job</th><th>Content</th><th>Look and motion</th></tr></thead><tbody>
+      <tr><td>Header</td><td>Keeps the audit one click away everywhere.</td><td>Logo, Work, Services, About, Store (soon), mode switch, "book a free audit".</td><td>Transparent over the hero, solid after scroll; shrinks to a compact bar. Phone: full-screen menu sheet with large links and the audit button pinned at the bottom.</td></tr>
+      <tr><td>Mode switch</td><td>Lets visitors pick white + aqua or dark.</td><td>Sun/moon toggle with a text label for screen readers.</td><td>Follows system on first visit, remembers the choice, no flash on load.</td></tr>
+      <tr><td>Chat assistant (Digibot, already built)</td><td>Answers questions at 11 pm and books the audit.</td><td>Existing assistant with its booking card, re-styled to the brand.</td><td>Loads only after the visitor interacts or scrolls, so it costs nothing at first paint. Never covers the audit button or the consent banner.</td></tr>
+      <tr><td>Consent banner</td><td>Legal for EU/UK without hurting first impression.</td><td>Accept, decline, preferences.</td><td>Small card, brand colours, not the terracotta it uses today.</td></tr>
+      <tr><td>Footer</td><td>Last chance to act; helps search and trust.</td><td>Audit button, services list, work, about, store, contact details, real social links, legal, mode switch.</td><td>Large wordmark, calm; colour of the "back to the light" surface.</td></tr>
+    </tbody></table></div>
+    <h3 id="pg-home" style="margin-top:34px;font-size:24px">Home <span class="mono" style="font-weight:400;color:var(--mute)">/</span></h3>
+    <p style="color:var(--mute)">The full dive. All three 3D moments live here.</p>
+    <div class="tw"><table class="stack"><thead><tr><th>Section</th><th>Job</th><th>Content</th><th>Look and motion</th></tr></thead><tbody>
+      <tr><td>Hero · surface</td><td>State the promise and the action in five seconds.</td><td>Small label (design, build and growth studio), headline "Built to sell. Made to grow.", one line on what we do for any brand that sells online, "book a free audit" and "see the work", a row of platforms we build on.</td><td>3D moment 1: water splash catching light, follows the cursor, sinks as you scroll. Headline in plain HTML, never waits for 3D.</td></tr>
+      <tr><td>Work reel · just below</td><td>Show range instantly: these people ship real things.</td><td>"Recent work" heading, curved reel of real screens (Silvanza pages, Golden Farms when approved), each labelled with its project.</td><td>3D moment 2, part one: reel spins with scroll, drag with inertia, arrow buttons; clicking a frame jumps to its case.</td></tr>
+      <tr><td>Case gallery</td><td>Prove depth: what we did and why it mattered.</td><td>Two featured cases. For each: client, one-line problem, what we did, service chips, "view case".</td><td>3D moment 2, part two: camera glides past each project in lit water; text beside it in HTML. Frame grows into the case page on click.</td></tr>
+      <tr><td>What we do · mid water</td><td>Help the visitor find their need fast.</td><td>Build, Grow, AI as three lanes; 3 to 4 services each, "projects from" price, link to the service.</td><td>Type and layout only. Rows expand on hover/tap; depth colour shifts to aqua.</td></tr>
+      <tr><td>Why Digitribe</td><td>Answer "why you and not another agency".</td><td>One team from design to ads; senior people on every project; fixed price; speed you can check.</td><td>Big numbers from real Lighthouse scores of sites we built, counted up once on view.</td></tr>
+      <tr><td>AI · deeper</td><td>Show AI as practical help, not hype.</td><td>Plain headline, three concrete uses (support replies, reports, ad tests) and AI search visibility; link to AI services.</td><td>3D moment 3: calm glowing network beside the copy. No illustrative claims about real clients.</td></tr>
+      <tr><td>Client words</td><td>Social proof from real people.</td><td>Quotes from Silvanza and Golden Farms with name, role, company.</td><td>Hidden until real quotes arrive. Large quote, small portrait, slow cross-fade.</td></tr>
+      <tr><td>How we work · deepest</td><td>Remove fear of the unknown.</td><td>Four steps: free audit, proposal in a day, build with weekly updates, grow after launch.</td><td>Steps light up along a thin line as you scroll.</td></tr>
+      <tr><td>Audit sample</td><td>Make the offer concrete.</td><td>Redacted pages from a real audit report and the list of what you get within 24 hours.</td><td>Pages fan out slightly on scroll; click opens a larger view.</td></tr>
+      <tr><td>FAQ</td><td>Handle the last objections.</td><td>Six questions: price, timeline, who we work with, AI, after launch, where we are and time zones.</td><td>Accordion pills; answers also in FAQ structured data.</td></tr>
+      <tr><td>Final call · back to the light</td><td>Convert.</td><td>"Start with a free audit" and a short form (name, email, website, what you need); calendar offered on submit.</td><td>Colour rises back to aqua and white; magnetic button; form works without JavaScript.</td></tr>
+    </tbody></table></div>
+    <h3 id="pg-case" style="margin-top:34px;font-size:24px">Case study <span class="mono" style="font-weight:400;color:var(--mute)">/work/[project]</span></h3>
+    <p style="color:var(--mute)">Shares the gallery frame from the home page for the grow-in transition. No other 3D.</p>
+    <div class="tw"><table class="stack"><thead><tr><th>Section</th><th>Job</th><th>Content</th><th>Look and motion</th></tr></thead><tbody>
+      <tr><td>Case hero</td><td>Continue the story the visitor clicked on.</td><td>Client, category, year, services, link to the live site.</td><td>The gallery frame grows into a full-width hero image.</td></tr>
+      <tr><td>Summary strip</td><td>Give busy readers the whole case in one glance.</td><td>Problem, what we did, outcome (real facts only).</td><td>Three columns, large type.</td></tr>
+      <tr><td>The challenge</td><td>Show we understood the business, not just the design.</td><td>Short story of where the client started.</td><td>Text with one supporting image.</td></tr>
+      <tr><td>What we did</td><td>Show craft and process.</td><td>Design, build and growth steps, each with real screens.</td><td>Alternating text and screens; screens rise gently as they enter.</td></tr>
+      <tr><td>Gallery</td><td>Let the work speak.</td><td>Desktop and phone screens.</td><td>Scroll-snap gallery with arrows and keys; images AVIF, lazy-loaded.</td></tr>
+      <tr><td>Results and quote</td><td>Prove value.</td><td>Real numbers only (speed scores, launch facts) and the client quote.</td><td>Big numbers, calm layout. Section left out if there are no real numbers yet.</td></tr>
+      <tr><td>Stack and services</td><td>Help buyers match it to their needs.</td><td>Technology and service chips linking to service pages.</td><td>Chips.</td></tr>
+      <tr><td>Next step</td><td>Keep the visitor moving.</td><td>Next case and the audit button.</td><td>Full-width band, back to the light.</td></tr>
+    </tbody></table></div>
+    <h3 id="pg-services" style="margin-top:34px;font-size:24px">Services overview <span class="mono" style="font-weight:400;color:var(--mute)">/services</span></h3>
+    <p style="color:var(--mute)">Depth colour only; no 3D. Clarity beats effects on a buying page.</p>
+    <div class="tw"><table class="stack"><thead><tr><th>Section</th><th>Job</th><th>Content</th><th>Look and motion</th></tr></thead><tbody>
+      <tr><td>Hero</td><td>Orient the visitor.</td><td>"What we do", one line, jump links to Build, Grow, AI.</td><td>Large type, aqua mist background.</td></tr>
+      <tr><td>Build</td><td>Sell the build services.</td><td>Landing page sprint, marketing site, Shopify build, custom web app: what is included, timeline, "from" price, link.</td><td>Numbered rows with a circle arrow; expand on tap.</td></tr>
+      <tr><td>Grow</td><td>Sell the growth services.</td><td>Meta ads, Google ads, SEO, content calendar.</td><td>Same row pattern.</td></tr>
+      <tr><td>AI</td><td>Sell AI plainly.</td><td>AI readiness sprint, AI agents, automation, custom MCP server, AI search visibility.</td><td>Same row pattern, slightly deeper colour.</td></tr>
+      <tr><td>Packages</td><td>Offer an easy bundle choice.</td><td>Launch Sprint, Growth Engine, Full Stack.</td><td>Three cards, the most popular marked.</td></tr>
+      <tr><td>How pricing works</td><td>Build trust about money.</td><td>Fixed scope, fixed price, two milestones, no hourly billing.</td><td>Simple text block.</td></tr>
+      <tr><td>FAQ and call</td><td>Close.</td><td>Pricing and process questions, audit button.</td><td>Accordion, then the final call band.</td></tr>
+    </tbody></table></div>
+    <h3 id="pg-service" style="margin-top:34px;font-size:24px">Service page (each of the 13 services) <span class="mono" style="font-weight:400;color:var(--mute)">/services/[service]</span></h3>
+    <p style="color:var(--mute)">No 3D; a small animated icon per service at most.</p>
+    <div class="tw"><table class="stack"><thead><tr><th>Section</th><th>Job</th><th>Content</th><th>Look and motion</th></tr></thead><tbody>
+      <tr><td>Hero</td><td>Match the visitor's search intent.</td><td>Outcome headline, who it is for, "from" price, timeline, audit button.</td><td>Large type, depth colour of its lane.</td></tr>
+      <tr><td>Signs you need this</td><td>Let the visitor recognise themselves.</td><td>Four to six plain problems.</td><td>Check list.</td></tr>
+      <tr><td>What is included</td><td>Remove doubt about scope.</td><td>Deliverables list.</td><td>Two-column list.</td></tr>
+      <tr><td>How it runs</td><td>Show the process for this service.</td><td>Steps and timeline.</td><td>Thin progress line.</td></tr>
+      <tr><td>Related work</td><td>Proof for this service.</td><td>Matching case or reel frames; left out if none yet.</td><td>Small cards.</td></tr>
+      <tr><td>FAQ</td><td>Rank for questions and handle objections.</td><td>Service-specific questions.</td><td>Accordion with structured data.</td></tr>
+      <tr><td>Call and related services</td><td>Convert or move sideways.</td><td>Audit button, two related services.</td><td>Final band.</td></tr>
+    </tbody></table></div>
+    <h3 id="pg-about" style="margin-top:34px;font-size:24px">About <span class="mono" style="font-weight:400;color:var(--mute)">/about</span></h3>
+    <p style="color:var(--mute)">Depth colour only.</p>
+    <div class="tw"><table class="stack"><thead><tr><th>Section</th><th>Job</th><th>Content</th><th>Look and motion</th></tr></thead><tbody>
+      <tr><td>Hero</td><td>Say what Digitribe is, without headcount.</td><td>One sentence on the studio and what it believes.</td><td>Large type.</td></tr>
+      <tr><td>Story</td><td>Make it human.</td><td>Why it started, honestly.</td><td>Two short paragraphs, one photo.</td></tr>
+      <tr><td>Principles</td><td>Show how we behave.</td><td>The three existing principles (operator level, honest pricing, small on purpose) reworded without counts.</td><td>Three columns.</td></tr>
+      <tr><td>People</td><td>Put a face on it.</td><td>You, named, with photo, role and LinkedIn; specialists described by what they do.</td><td>Portrait cards; no initials-only placeholders.</td></tr>
+      <tr><td>Not for everyone</td><td>Qualify buyers (it converts the right ones).</td><td>The existing "we don't" list.</td><td>Strong list on a deeper colour.</td></tr>
+      <tr><td>Call</td><td>Convert.</td><td>Audit button.</td><td>Final band.</td></tr>
+    </tbody></table></div>
+    <h3 id="pg-audit" style="margin-top:34px;font-size:24px">Free audit (main conversion page) <span class="mono" style="font-weight:400;color:var(--mute)">/audit</span></h3>
+    <p style="color:var(--mute)">Depth colour only; nothing slows this page down.</p>
+    <div class="tw"><table class="stack"><thead><tr><th>Section</th><th>Job</th><th>Content</th><th>Look and motion</th></tr></thead><tbody>
+      <tr><td>Hero with form</td><td>Convert visitors who arrive ready.</td><td>What you get, in 24 hours, free; the short form right there.</td><td>Form visible without scrolling on desktop and phone.</td></tr>
+      <tr><td>Audit sample</td><td>Show exactly what they will receive.</td><td>Redacted report pages.</td><td>Click to enlarge.</td></tr>
+      <tr><td>What we check</td><td>Show expertise.</td><td>Site and speed, conversion, ads, search and AI visibility.</td><td>Four tiles.</td></tr>
+      <tr><td>Why it is free</td><td>Remove suspicion (existing section).</td><td>Honest reason.</td><td>Short text.</td></tr>
+      <tr><td>Who it is not for</td><td>Qualify (existing section).</td><td>The not-for list.</td><td>List.</td></tr>
+      <tr><td>After you book</td><td>Lower the effort felt.</td><td>Three steps: confirmation, call, punch list within 24 hours.</td><td>Steps.</td></tr>
+      <tr><td>FAQ and form again</td><td>Close.</td><td>Audit FAQ, then the form repeated.</td><td>Accordion, form.</td></tr>
+    </tbody></table></div>
+    <h3 id="pg-contact" style="margin-top:34px;font-size:24px">Contact <span class="mono" style="font-weight:400;color:var(--mute)">/contact</span></h3>
+    <p style="color:var(--mute)">Depth colour only.</p>
+    <div class="tw"><table class="stack"><thead><tr><th>Section</th><th>Job</th><th>Content</th><th>Look and motion</th></tr></thead><tbody>
+      <tr><td>Three ways to start</td><td>Route each visitor to the right path.</td><td>Book the audit, send a project brief, or email.</td><td>Three cards; audit first and strongest.</td></tr>
+      <tr><td>Brief form</td><td>Capture larger projects.</td><td>Existing contact form, shortened, with spam protection and a clear confirmation state.</td><td>Single column, large inputs.</td></tr>
+      <tr><td>Where and when</td><td>Set expectations.</td><td>Based in India, working EU, UK and US hours, reply within one business day.</td><td>Small text block.</td></tr>
+    </tbody></table></div>
+    <h3 id="pg-store" style="margin-top:34px;font-size:24px">Store (coming soon) <span class="mono" style="font-weight:400;color:var(--mute)">/store and /store/[tool]</span></h3>
+    <p style="color:var(--mute)">Brought into the brand (it is a separate dark zinc look today). No 3D.</p>
+    <div class="tw"><table class="stack"><thead><tr><th>Section</th><th>Job</th><th>Content</th><th>Look and motion</th></tr></thead><tbody>
+      <tr><td>Store home</td><td>Build interest before launch.</td><td>What the tools are, grouped by audience, with real sample outputs; "coming soon" on each.</td><td>Brand colours and type, both modes.</td></tr>
+      <tr><td>Tool page</td><td>Explain each tool.</td><td>What it does, sample output, planned price, FAQ, "ask about early access".</td><td>Already locked so nothing can be bought or run.</td></tr>
+    </tbody></table></div>
+    <h3 id="pg-other" style="margin-top:34px;font-size:24px">Workshop, legal and 404 <span class="mono" style="font-weight:400;color:var(--mute)">/workshop, /privacy, /terms, 404</span></h3>
+    <p style="color:var(--mute)">Quiet pages, same system.</p>
+    <div class="tw"><table class="stack"><thead><tr><th>Section</th><th>Job</th><th>Content</th><th>Look and motion</th></tr></thead><tbody>
+      <tr><td>Workshop</td><td>Collect interest without cluttering the menu.</td><td>Existing waitlist page.</td><td>Moved to the footer; decide later whether to keep it.</td></tr>
+      <tr><td>Privacy and terms</td><td>Legal clarity.</td><td>Existing content.</td><td>Readable long-form type, table of contents.</td></tr>
+      <tr><td>404</td><td>Recover a lost visitor.</td><td>"You have drifted off course", links to work, services and the audit.</td><td>Small water ripple, on-brand.</td></tr>
+    </tbody></table></div>
+  </div>
+</section>
+
+<section class="band alt" id="system">
+      <div class="wrap">
+        <h2>Design system</h2>
+        <div class="grid2">
+          <div>
+            <h3>Type</h3>
+            <p>
+              One licensed display family with real character (light and bold pairs for headlines),
+              one text face, one mono for small labels. Self-hosted, subset, with metric-matched
+              fallbacks so nothing jumps when fonts load.
+            </p>
+            <h3 style="margin-top: 16px">Logo</h3>
+            <p>
+              A new mark that works at 16 px and in motion. Not a literal water drop, which would
+              look like a plumber's logo and tie the brand to one year's colour.
+            </p>
+          </div>
+          <div>
+            <h3>Layout</h3>
+            <p>
+              12-column grid, fluid gutters, full-screen chapters on desktop that become
+              natural-height blocks on phones and at high zoom. Sections hand over through the depth
+              colour.
+            </p>
+            <h3 style="margin-top: 16px">Components</h3>
+            <p>
+              Button with arrow block, chip, service row, case card, reel controls, FAQ item,
+              section label, mode switch, cursor, page transition, form, 404. Each designed once,
+              with all states, in both modes.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="motion">
+      <div class="wrap">
+        <h2>Motion system</h2>
+        <div class="tw">
+          <table class="stack">
+            <thead>
+              <tr>
+                <th>Piece</th>
+                <th>Approach</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>One clock</td>
+                <td>
+                  Lenis smooth scroll, GSAP ScrollTrigger and the 3D share one tick, so page and 3D
+                  never drift apart.
+                </td>
+              </tr>
+              <tr>
+                <td>Pinning</td>
+                <td>
+                  CSS sticky for pinned sections; ScrollTrigger only reads scroll progress. Safer
+                  with Next streaming and page changes.
+                </td>
+              </tr>
+              <tr>
+                <td>Depth colour</td>
+                <td>Background colour scrubbed by scroll position, per mode.</td>
+              </tr>
+              <tr>
+                <td>Text reveals</td>
+                <td>
+                  Line-by-line rise after fonts load. The hero headline is never hidden behind
+                  JavaScript.
+                </td>
+              </tr>
+              <tr>
+                <td>Case transition</td>
+                <td>
+                  Frame grows into the case page hero on the shared 3D canvas (GSAP Flip). Browser
+                  view transitions only as an optional cross-fade.
+                </td>
+              </tr>
+              <tr>
+                <td>Micro-interactions</td>
+                <td>
+                  Magnetic audit button, arrow swap, chip fill, row expand, reel inertia, cursor
+                  ring on desktop only.
+                </td>
+              </tr>
+              <tr>
+                <td>One library</td>
+                <td>
+                  GSAP replaces the motion library already in the repo, so we ship one animation
+                  library.
+                </td>
+              </tr>
+              <tr>
+                <td>No preloader wall</td>
+                <td>The page is usable instantly; 3D fades in when ready.</td>
+              </tr>
+              <tr>
+                <td>Reduce motion</td>
+                <td>
+                  No smooth scroll or scrubbing, still images for 3D, and a visible pause control
+                  for anything that loops.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="band alt" id="three">
+      <div class="wrap">
+        <h2>3D architecture</h2>
+        <div class="grid2">
+          <div>
+            <h3>One canvas for the whole site</h3>
+            <p>
+              A single canvas lives in the root layout so it survives page changes. Each section
+              declares a view; only visible views draw; scenes are disposed when a page unmounts.
+              Sized for iOS Safari's moving address bar.
+            </p>
+            <p>
+              <span class="tag">three 0.187</span><span class="tag">React Three Fiber 9</span
+              ><span class="tag">drei 10 (View, PerformanceMonitor)</span
+              ><span class="tag">custom shaders</span>
+            </p>
+            <h3 style="margin-top: 16px">Cheap fakes over expensive tricks</h3>
+            <p>
+              No real-time refraction material on phones, no GPU particle simulation, no
+              compressed-texture pipeline. A hand-written shader fakes the water look; images are
+              AVIF/WebP.
+            </p>
+          </div>
+          <div>
+            <h3>Device tiers, decided on the device</h3>
+            <p>
+              Tier from pointer type, cores, memory, screen size, Save-Data and low-power mode; a
+              live frame monitor steps quality down if needed. Full: all three moments. Lite:
+              simpler materials, fewer reel frames. Still: images with CSS motion.
+            </p>
+            <h3 style="margin-top: 16px">When things go wrong</h3>
+            <p>
+              Error boundary around the canvas, recovery after GPU context loss, pause when the tab
+              is hidden, shaders compiled ahead so scrolling never stutters.
+            </p>
+          </div>
+        </div>
+        <div class="tw" style="margin-top: 18px">
+          <table class="stack">
+            <thead>
+              <tr>
+                <th>Moment</th>
+                <th>Full tier</th>
+                <th>Lite / still</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1 · Surface splash</td>
+                <td>
+                  Water drop with faked refraction and light, follows cursor speed, sinks as you
+                  scroll.
+                </td>
+                <td>Simpler shading / still frame</td>
+              </tr>
+              <tr>
+                <td>2 · Reel + case gallery</td>
+                <td>
+                  Curved reel of real screens with drag inertia; camera glide past featured cases;
+                  grow-into-case transition.
+                </td>
+                <td>Fewer frames / flat cards with CSS tilt</td>
+              </tr>
+              <tr>
+                <td>3 · AI network</td>
+                <td>Calm glowing nodes and pulses beside plain copy.</td>
+                <td>Static image</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="perf">
+      <div class="wrap">
+        <h2>Performance budget</h2>
+        <div class="tw">
+          <table class="stack">
+            <thead>
+              <tr>
+                <th>Metric</th>
+                <th>Budget</th>
+                <th>Measured how</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>LCP</td>
+                <td>≤ 2.0 s mobile, ≤ 1.2 s desktop</td>
+                <td>Lighthouse CI per pull request, plus real-user data on Vercel</td>
+              </tr>
+              <tr>
+                <td>INP / CLS / TBT</td>
+                <td>≤ 200 ms / ≤ 0.05 / ≤ 200 ms</td>
+                <td>Lighthouse CI</td>
+              </tr>
+              <tr>
+                <td>JS before 3D</td>
+                <td>≤ 170 KB gzipped</td>
+                <td>Bundle check in CI</td>
+              </tr>
+              <tr>
+                <td>3D chunk</td>
+                <td>≤ 250 KB gzipped plus textures, loaded after first paint</td>
+                <td>Bundle check in CI</td>
+              </tr>
+              <tr>
+                <td>Reel textures</td>
+                <td>Each frame ≤ 80 KB, loaded as it nears the front</td>
+                <td>Build-time image check</td>
+              </tr>
+              <tr>
+                <td>Smoothness</td>
+                <td>Under 5 % dropped frames, p95 frame time under 25 ms on a scripted scroll</td>
+                <td>Named real devices: an iPhone 12-class, a mid-range Android, a Mac</td>
+              </tr>
+              <tr>
+                <td>Third parties</td>
+                <td>
+                  Consent, analytics, chat and calendar inside the budget; calendar loads only when
+                  needed
+                </td>
+                <td>Lighthouse + bundle check</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="band alt" id="content">
+      <div class="wrap">
+        <h2>Pages and content</h2>
+        <div class="grid2">
+          <div>
+            <h3>Launch scope</h3>
+            <ul>
+              <li>Home (the dive)</li>
+              <li>Two case pages: Silvanza, Golden Farms</li>
+              <li>Services overview: build, grow, AI, with price ranges</li>
+              <li>About (named, with photo)</li>
+              <li>Free audit / contact with the audit sample</li>
+              <li>Store coming soon (already built)</li>
+            </ul>
+            <h3 style="margin-top: 14px">Second release</h3>
+            <p>
+              One page per service, a work index once there are four cases, a journal of short
+              buyer-question articles.
+            </p>
+          </div>
+          <div>
+            <h3>Copy before design</h3>
+            <p>
+              Positioning and page copy are written and approved before key screens are designed,
+              because headline length shapes the type system. Broad message for any brand that sells
+              online.
+            </p>
+            <h3 style="margin-top: 14px">Assets start now</h3>
+            <p>
+              Golden Farms screens and approval, client quotes, your photo and LinkedIn, real social
+              links: the slowest items, so they start in phase 0.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="seo">
+      <div class="wrap">
+        <h2>SEO, AI search and accessibility</h2>
+        <div class="grid2">
+          <div>
+            <h3>Search</h3>
+            <ul>
+              <li>All text server-rendered; static pages cached at the edge.</li>
+              <li>Keyword and intent map per page before copy is written.</li>
+              <li>Structured data: Organization, Person (you), Service, case pages, Breadcrumb.</li>
+              <li>Share image per page and per case.</li>
+              <li>Full redirect map; /dtc redirects, /saas stays gone.</li>
+              <li>Decisions on regions and currency (EU, UK, US, India).</li>
+              <li>Google Business Profile and consistent company details.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Accessibility (WCAG 2.2 AA)</h3>
+            <ul>
+              <li>Contrast checked in both modes.</li>
+              <li>
+                Keyboard control of the reel and gallery (buttons and arrow keys), skip link, focus
+                handled after page changes.
+              </li>
+              <li>
+                Smooth scroll off for touch and reduce motion; find-in-page and anchors tested.
+              </li>
+              <li>Layouts reflow at 200 to 400 % zoom and on short laptop screens.</li>
+              <li>
+                3D is decorative and hidden from screen readers; everything it shows is also text.
+              </li>
+              <li>Automated checks in CI plus a manual screen-reader pass.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="eng">
+  <div class="wrap">
+    <h2>Engineering, security and scale</h2>
+    <p>Two independent audits (security and abuse; architecture, scale and performance) ran on 16 Dec. The urgent items are already fixed on the branch, not yet committed or deployed.</p>
+    <div class="tw"><table class="stack">
+      <thead><tr><th>Area</th><th>Done now (on the branch)</th><th>Planned</th></tr></thead>
+      <tbody>
+        <tr><td>Framework security</td><td>Next.js 16.2.6 → 16.5.2 (the live site's version has critical remote-code-execution advisories); dependencies refreshed; 85 advisories (6 critical) → 3 moderate.</td><td>Hotfix to the live site needs your OK to deploy.</td></tr>
+        <tr><td>AI chat cost and abuse</td><td>Per-IP limits (10 a minute, 100 a day), request size and shape checks, 2,000-character messages, max 30 messages, output token cap, fewer tool steps, one saved lead per conversation.</td><td>Bot check (Vercel BotID) on the first message; spend cap on the Gemini key.</td></tr>
+        <tr><td>Email safety</td><td>All visitor and AI text escaped in team emails; subjects forced to one line; contact form limited per IP and per recipient so it can't email-bomb someone; workshop sign-up limited.</td><td>Bot check on forms.</td></tr>
+        <tr><td>Webhooks and dead routes</td><td>Cal.com webhook refuses unsigned calls in production and ignores repeat deliveries; the unused, open /api/audit route removed.</td><td>Polar webhook disabled until the store opens.</td></tr>
+        <tr><td>Headers</td><td>HSTS added; a content-security policy in report-only mode (one inline-eval report to trace before enforcing).</td><td>Enforce the policy with nonces in the rebuild.</td></tr>
+        <tr><td>Speed</td><td>Chat code now loads only when the chat opens: about 375 KB → 256 KB of JS per page.</td><td>Remove the second animation library, cut fonts to two families, static OG images: target 170 KB.</td></tr>
+        <tr><td>Privacy</td><td>No visitor details in server logs.</td><td>Analytics only after consent; one analytics tool plus Speed Insights.</td></tr>
+        <tr><td>Traffic spikes</td><td>Rate limits on every public write path.</td><td>Vercel Firewall rules and Attack Challenge mode for launch day; move KV to Upstash Redis (Vercel KV is being retired); database pool sized for serverless; heavy email sending moved off the request.</td></tr>
+        <tr><td>Code organisation</td><td>Tests added for the new protections (160 passing).</td><td>Feature folders, one design system, all 3D in one place, dead code and unused packages removed, server-only boundaries, CI with lint, types, tests, size budget and Lighthouse.</td></tr>
+        <tr><td>Monitoring</td><td></td><td>Error monitoring, web-vitals reporting, uptime alerts.</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+<section class="band alt" id="phases">
+      <div class="wrap">
+        <h2>Phases, each with a sign-off</h2>
+        <p>
+          You approve each phase before the next starts. Nothing is committed or deployed without
+          asking you.
+        </p>
+        <ol class="ph">
+          <li>
+            <b>0 · Plan</b>
+            <div>
+              This plan; asset requests sent (Golden Farms screens and approval, quotes, photo,
+              links).
+              <div class="gate"><b>You sign off:</b> this plan.</div>
+            </div>
+          </li>
+          <li>
+            <b>1 · Words</b>
+            <div>
+              Positioning, homepage, case and service copy, keyword map.
+              <div class="gate"><b>You sign off:</b> the copy.</div>
+            </div>
+          </li>
+          <li>
+            <b>2 · Look</b>
+            <div>
+              Moodboard, then static style frames of the hero, work section and audit in both modes,
+              plus 3D look stills. You pick from pictures, not descriptions.
+              <div class="gate"><b>You sign off:</b> the style frames.</div>
+            </div>
+          </li>
+          <li>
+            <b>3 · Identity</b>
+            <div>
+              Logo mark, licensed type, final tokens for both modes.
+              <div class="gate"><b>You sign off:</b> mark and type.</div>
+            </div>
+          </li>
+          <li>
+            <b>4 · Motion and 3D spikes</b>
+            <div>
+              Motion prototype of the hero and work section; each 3D moment built alone and measured
+              on real devices.
+              <div class="gate">
+                <b>Gate:</b> matches its style frame on a real phone and meets the frame budget, or
+                it is redesigned or cut.
+              </div>
+            </div>
+          </li>
+          <li>
+            <b>5 · Build</b>
+            <div>
+              Components, launch pages, one-canvas 3D, tiers, forms, analytics, consent.
+              <div class="gate"><b>Gate:</b> typecheck, lint, tests and budgets green in CI.</div>
+            </div>
+          </li>
+          <li>
+            <b>6 · QA</b>
+            <div>
+              Design QA against the frames, device matrix (Chrome, Safari, Firefox, iOS Safari,
+              Android Chrome), accessibility pass, content freeze.
+              <div class="gate"><b>Gate:</b> no known defect above minor.</div>
+            </div>
+          </li>
+          <li>
+            <b>7 · Launch</b>
+            <div>
+              Merge, deploy, redirects, Search Console, rollback plan ready.
+              <div class="gate"><b>You approve:</b> merge and deploy.</div>
+            </div>
+          </li>
+          <li>
+            <b>8 · After launch</b>
+            <div>
+              30-day review of real-user speed and conversion data, fix the biggest drop-off, a new
+              case each quarter, award submission assets.
+              <div class="gate"><b>You review:</b> the 30-day report.</div>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="band" id="decide">
+      <div class="wrap">
+        <h2>Still to decide</h2>
+        <div class="grid2">
+          <div>
+            <div class="ask">
+              <h3>Licensed display font</h3>
+              <p>The clearest quality signal on premium studio sites.</p>
+              <p class="rec">Recommend: yes. I'll shortlist three with licence costs.</p>
+            </div>
+            <div class="ask">
+              <h3>New logo mark</h3>
+              <p>Needed for the favicon, motion and 3D moments.</p>
+              <p class="rec">Recommend: yes, in phase 3.</p>
+            </div>
+            <div class="ask">
+              <h3>Price ranges on the site</h3>
+              <p>"Projects from" figures help buyers self-qualify.</p>
+              <p class="rec">Recommend: yes. Confirm the starting price per service.</p>
+            </div>
+          </div>
+          <div>
+            <div class="ask">
+              <h3>Your name and face on About</h3>
+              <p>Buyers trust people; "no headcount" doesn't have to mean anonymous.</p>
+              <p class="rec">Recommend: yes, you, with photo and LinkedIn.</p>
+            </div>
+            <div class="ask">
+              <h3>Booking method</h3>
+              <p>Cal.com calendar (already set up) or a short form first.</p>
+              <p class="rec">Recommend: a short form that offers the calendar on submit.</p>
+            </div>
+            <div class="ask">
+              <h3>Test devices</h3>
+              <p>Which phones can you test on?</p>
+              <p class="rec">Ideal: one iPhone, one mid-range Android.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band alt" id="risks">
+      <div class="wrap">
+        <h2>Risks</h2>
+        <div class="tw">
+          <table class="stack">
+            <thead>
+              <tr>
+                <th>Risk</th>
+                <th>Mitigation</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Dive reads as a generic demo</td>
+                <td>
+                  Three moments only, depth carried by colour and light, style frames approved
+                  before code.
+                </td>
+              </tr>
+              <tr>
+                <td>Reel looks thin with two projects</td>
+                <td>
+                  Many real screens per project (Silvanza has 12 pages), mixed desktop and phone
+                  frames; fewer frames rather than placeholders.
+                </td>
+              </tr>
+              <tr>
+                <td>Thin proof weakens the design</td>
+                <td>
+                  Two deep cases, speed scores, audit sample and quotes; no index until four cases.
+                </td>
+              </tr>
+              <tr>
+                <td>3D hurts speed or conversion</td>
+                <td>
+                  Loads after first paint, tiers, budgets in CI, the audit button in HTML
+                  everywhere.
+                </td>
+              </tr>
+              <tr>
+                <td>Two modes double the work</td>
+                <td>One token system with two colour sets; both modes checked at every gate.</td>
+              </tr>
+              <tr>
+                <td>Safari and iOS quirks</td>
+                <td>Tested from the spike phase; fallbacks for every 3D moment.</td>
+              </tr>
+              <tr>
+                <td>Scope creep</td>
+                <td>Launch scope fixed; everything else goes to the second-release list.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>

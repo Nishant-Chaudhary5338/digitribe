@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Digitribe logo concepts</title>
+    <meta
+      name="claude:search"
+      content="Logo exploration for an agency called Digitribe in Pantone 2027 Aqua Splash: four mark concepts with wordmarks, each previewed on a website header in light and dark, favicons, an Instagram profile and post, a Facebook cover, a letterhead, a business card and an email signature. Pick a concept to see it applied everywhere."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: light;
+        --aqua: #85ced1;
+        --teal: #2a8d92;
+        --deep: #0c3436;
+        --ink: #0b0d0e;
+        --mist: #eef8f8;
+        --line: rgba(11, 13, 14, 0.12);
+        --mute: #4e5a58;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      body {
+        margin: 0;
+        background: #fff;
+        color: var(--ink);
+        font:
+          16px/1.55 'Instrument Sans',
+          system-ui,
+          sans-serif;
+        overflow-x: clip;
+      }
+      h1,
+      h2,
+      h3 {
+        margin: 0;
+        letter-spacing: -0.03em;
+        line-height: 1.05;
+      }
+      .mono {
+        font-family: 'Geist Mono', monospace;
+        font-size: 12px;
+        color: var(--mute);
+      }
+      .wrap {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 0 max(5vw, 16px);
+      }
+      .top {
+        padding: clamp(30px, 4vw, 60px) 0 20px;
+      }
+      .top h1 {
+        font-size: clamp(34px, 5vw, 64px);
+        font-weight: 700;
+        max-width: 18ch;
+        margin: 10px 0 12px;
+      }
+      .top p {
+        max-width: 66ch;
+        color: #33403e;
+      }
+      .picker {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+        gap: 14px;
+        margin: 24px 0 10px;
+      }
+      .pick {
+        all: unset;
+        cursor: pointer;
+        border: 2px solid var(--line);
+        border-radius: 18px;
+        padding: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        background: #fff;
+        transition:
+          border-color 0.2s,
+          transform 0.2s;
+      }
+      .pick:hover {
+        transform: translateY(-2px);
+      }
+      .pick[aria-pressed='true'] {
+        border-color: var(--ink);
+      }
+      .pick:focus-visible {
+        outline: 2px solid var(--teal);
+        outline-offset: 3px;
+      }
+      .pick .art {
+        height: 120px;
+        display: grid;
+        place-items: center;
+        background: var(--mist);
+        border-radius: 12px;
+      }
+      .pick h3 {
+        font-size: 18px;
+      }
+      .pick p {
+        margin: 0;
+        font-size: 14px;
+        color: var(--mute);
+      }
+      .pick .rec {
+        font: 600 11px 'Geist Mono';
+        background: var(--aqua);
+        border-radius: 5px;
+        padding: 2px 7px;
+        align-self: flex-start;
+      }
+      h2 {
+        font-size: clamp(26px, 3vw, 38px);
+        font-weight: 700;
+        margin: 46px 0 16px;
+      }
+      .board {
+        display: grid;
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .tile {
+        border-radius: 18px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        background: #fff;
+        position: relative;
+      }
+      .tile .cap {
+        position: absolute;
+        left: 12px;
+        bottom: 10px;
+        font: 500 11px 'Geist Mono';
+        color: var(--mute);
+        background: rgba(255, 255, 255, 0.85);
+        padding: 2px 7px;
+        border-radius: 5px;
+      }
+      .span6 {
+        grid-column: span 6;
+      }
+      .span4 {
+        grid-column: span 4;
+      }
+      .span8 {
+        grid-column: span 8;
+      }
+      .span12 {
+        grid-column: span 12;
+      }
+      .span3 {
+        grid-column: span 3;
+      }
+      .hdr {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 18px 22px;
+        gap: 12px;
+      }
+      .hdr nav {
+        display: flex;
+        gap: 18px;
+        font-size: 14px;
+      }
+      .hdr .btn {
+        background: var(--aqua);
+        color: var(--ink);
+        font-weight: 600;
+        font-size: 13px;
+        padding: 8px 12px;
+        border-radius: 9px;
+      }
+      .dark {
+        background: var(--ink);
+        color: #eef4f4;
+      }
+      .tabbar {
+        background: #e9eef0;
+        padding: 10px 12px 0;
+        display: flex;
+        gap: 6px;
+      }
+      .tab {
+        background: #fff;
+        border-radius: 10px 10px 0 0;
+        padding: 8px 12px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+      }
+      .favs {
+        display: flex;
+        align-items: flex-end;
+        gap: 18px;
+        padding: 22px;
+      }
+      .favs div {
+        display: grid;
+        justify-items: center;
+        gap: 6px;
+        font: 500 11px 'Geist Mono';
+        color: var(--mute);
+      }
+      .ig {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        padding: 22px;
+      }
+      .ig .pp {
+        width: 96px;
+        height: 96px;
+        border-radius: 50%;
+        overflow: hidden;
+        flex: none;
+        display: grid;
+        place-items: center;
+        border: 3px solid #fff;
+        outline: 2px solid #d6249f;
+      }
+      .ig b {
+        display: block;
+        font-size: 16px;
+      }
+      .post {
+        aspect-ratio: 1;
+        display: grid;
+        place-items: center;
+        position: relative;
+      }
+      .cover {
+        aspect-ratio: 820/312;
+        position: relative;
+        display: flex;
+        align-items: center;
+        padding: 0 6%;
+        gap: 4%;
+      }
+      .cover h3 {
+        font-size: clamp(18px, 2.6vw, 32px);
+        color: #fff;
+        max-width: 16ch;
+      }
+      .paper {
+        background: #f3f4f4;
+        padding: 24px;
+        display: grid;
+        place-items: center;
+      }
+      .a4 {
+        background: #fff;
+        width: min(100%, 360px);
+        aspect-ratio: 210/297;
+        box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.25);
+        padding: 8% 9%;
+        display: flex;
+        flex-direction: column;
+        font-size: 9px;
+        color: #33403e;
+        position: relative;
+      }
+      .a4 .lines {
+        flex: 1;
+        margin-top: 18%;
+      }
+      .a4 .lines i {
+        display: block;
+        height: 5px;
+        background: #e6ecec;
+        border-radius: 3px;
+        margin: 7px 0;
+      }
+      .a4 footer {
+        border-top: 2px solid var(--aqua);
+        padding-top: 6px;
+        display: flex;
+        justify-content: space-between;
+      }
+      .card {
+        aspect-ratio: 85/55;
+        border-radius: 10px;
+        box-shadow: 0 16px 40px -18px rgba(0, 0, 0, 0.35);
+        padding: 7%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .cards {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        padding: 24px;
+        background: #f3f4f4;
+      }
+      .sig {
+        padding: 22px;
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        font-size: 14px;
+      }
+      .sig .bar {
+        width: 3px;
+        align-self: stretch;
+        background: var(--aqua);
+        border-radius: 2px;
+      }
+      .why {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+        gap: 14px;
+      }
+      .why div {
+        background: var(--mist);
+        border-radius: 16px;
+        padding: 18px;
+      }
+      .why h3 {
+        font-size: 18px;
+        margin-bottom: 6px;
+      }
+      .note {
+        font-size: 13px;
+        color: var(--mute);
+        margin: 16px 0 60px;
+      }
+      @media (max-width: 860px) {
+        .span6,
+        .span4,
+        .span8,
+        .span3 {
+          grid-column: span 12;
+        }
+        .cards {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="top">
+        <div class="mono">Digitribe · identity · logo concepts · Aqua Splash 14-4812</div>
+        <h1>Three logo ideas, each grown from who Digitribe is.</h1>
+        <p>
+          Pick a concept below and every mock-up updates: website header (light and dark), favicon,
+          Instagram, Facebook, letterhead, business card and email signature. These are concept
+          sketches to choose a direction; the chosen one gets refined by hand (custom letter
+          spacing, optical corrections, a full logo kit).
+        </p>
+      </header>
+      <h2 style="margin-top:20px">What the logo has to carry</h2>
+  <div class="why" style="margin-bottom:10px">
+    <div><h3>The name</h3><p style="margin:0">Digital + tribe: a close team people want to belong to, working in digital.</p></div>
+    <div><h3>The offer</h3><p style="margin:0">One senior team for design, build, growth and AI: no handoffs.</p></div>
+    <div><h3>The promise</h3><p style="margin:0">Built to sell, made to grow: work that keeps paying back.</p></div>
+    <div><h3>The world</h3><p style="margin:0">Aqua Splash, the Dive concept from surface to depth, and Digi the mascot.</p></div>
+    <div><h3>The roots</h3><p style="margin:0">A studio from India working with brands in Europe, the UK, the US and at home.</p></div>
+    <div><h3>The job</h3><p style="margin:0">Clear at 16 px, strong on a letterhead, alive in motion, and ownable for years, not tied to one trend.</p></div>
+  </div>
+  <h2>Three ideas</h2>
+  <div class="picker" id="picker" role="group" aria-label="Logo concept"></div>
+
+      <h2>Applied</h2>
+      <div class="board">
+        <div class="tile span6">
+          <div class="hdr">
+            <span data-lockup="light" style="height: 30px"></span>
+            <nav><span>Work</span><span>Services</span><span>About</span></nav>
+            <span class="btn">book a free audit</span>
+          </div>
+          <span class="cap">website header · light</span>
+          <div style="height: 46px"></div>
+        </div>
+        <div class="tile span6 dark">
+          <div class="hdr">
+            <span data-lockup="dark" style="height: 30px"></span>
+            <nav><span>Work</span><span>Services</span><span>About</span></nav>
+            <span class="btn">book a free audit</span>
+          </div>
+          <span class="cap">website header · dark</span>
+          <div style="height: 46px"></div>
+        </div>
+
+        <div class="tile span6">
+          <div class="tabbar">
+            <div class="tab">
+              <span data-mark="tab" style="width: 16px; height: 16px"></span>Digitribe · Built to
+              sell
+            </div>
+            <div class="tab" style="background: transparent; color: #667">Inbox</div>
+          </div>
+          <div class="favs">
+            <div><span data-mark="f16" style="width: 16px; height: 16px"></span>16 px</div>
+            <div><span data-mark="f32" style="width: 32px; height: 32px"></span>32 px</div>
+            <div>
+              <span
+                data-mark="app"
+                style="width: 64px; height: 64px; border-radius: 14px; overflow: hidden"
+              ></span
+              >app icon
+            </div>
+            <div>
+              <span
+                data-mark="appd"
+                style="width: 64px; height: 64px; border-radius: 14px; overflow: hidden"
+              ></span
+              >dark
+            </div>
+          </div>
+          <span class="cap">favicon and app icon</span>
+        </div>
+        <div class="tile span6">
+          <div class="ig">
+            <span class="pp" data-mark="ig"></span>
+            <div>
+              <b>digitribe.world</b><span class="mono">Design, build and growth studio</span>
+              <div style="font-size: 13px; margin-top: 6px">
+                Websites that sell. Ads that pay back.
+              </div>
+            </div>
+          </div>
+          <span class="cap">Instagram profile</span>
+        </div>
+
+        <div class="tile span4">
+          <div class="post" style="background: var(--aqua)">
+            <span data-lockup="post" style="width: 70%"></span>
+          </div>
+          <span class="cap">Instagram post</span>
+        </div>
+        <div class="tile span4">
+          <div class="post" style="background: var(--ink)">
+            <span data-mark="post2" style="width: 40%"></span>
+          </div>
+          <span class="cap">Instagram post · dark</span>
+        </div>
+        <div class="tile span4">
+          <div class="post" style="background: #fff">
+            <span data-mark="post3" style="width: 40%"></span>
+          </div>
+          <span class="cap">Story / highlight cover</span>
+        </div>
+
+        <div class="tile span12">
+          <div
+            class="cover"
+            style="background: linear-gradient(120deg, var(--deep), var(--teal) 55%, var(--aqua))"
+          >
+            <span data-mark="cover" style="width: 16%"></span>
+            <h3>Built to sell. Made to grow.</h3>
+          </div>
+          <span class="cap">Facebook / LinkedIn cover</span>
+        </div>
+
+        <div class="tile span6">
+          <div class="paper">
+            <div class="a4">
+              <span data-lockup="a4" style="width: 42%"></span>
+              <div class="lines">
+                <i style="width: 40%"></i><i style="width: 30%"></i><br /><i></i><i></i
+                ><i style="width: 85%"></i><i></i><i style="width: 70%"></i>
+              </div>
+              <footer><span>digitribe.world</span><span>hello@digitribe.world</span></footer>
+            </div>
+          </div>
+          <span class="cap">letterhead</span>
+        </div>
+        <div class="tile span6">
+          <div class="cards">
+            <div class="card" style="background: #fff">
+              <span data-lockup="card" style="width: 60%"></span>
+              <div style="font-size: 12px">
+                <b style="font-size: 14px">Your Name</b><br />Founder · Build &amp; AI<br />digitribe.world
+              </div>
+            </div>
+            <div class="card" style="background: var(--aqua); display: grid; place-items: center">
+              <span data-mark="cardb" style="width: 34%"></span>
+            </div>
+          </div>
+          <span class="cap">business card · front and back</span>
+        </div>
+
+        <div class="tile span12">
+          <div class="sig">
+            <div class="bar"></div>
+            <div>
+              <b>Your Name</b> · Founder<br /><span style="color: var(--mute)"
+                >Digitribe · design, build and growth studio</span
+              ><br /><span style="color: #1f7378">digitribe.world · book a free audit</span>
+            </div>
+            <span data-mark="sig" style="width: 44px; height: 44px; margin-left: auto"></span>
+          </div>
+          <span class="cap">email signature</span>
+        </div>
+      </div>
+
+      <h2>The idea behind each</h2>
+      <div class="why" id="why"></div>
+      <p class="note">
+        Sample names and contact details on the mock-ups are placeholders. Wordmarks are set in
+        Instrument Sans for this exploration; the final wordmark gets custom-drawn letterforms.
+      </p>
+    </div>
+    <script src="logo.js"></script>
+  </body>
+</html>

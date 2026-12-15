@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Digitribe concept options</title>
+    <meta
+      name="claude:search"
+      content="Three creative concepts for an agency website shown as live scroll demos in Aqua Splash: a liquid-glass ribbon that changes form section by section, a dive from bright water surface to the deep, and a proof-first gallery of real project screens floating in 3D. Each demo has pros, cons and what it would mean for the build."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: dark;
+        --aqua: #85ced1;
+        --deep: #0c3436;
+        --ink: #0b0d0e;
+        --paper: #f4f8f8;
+        --mute: #9fb0b0;
+        --line: rgba(255, 255, 255, 0.14);
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--ink);
+        color: #eef4f4;
+        font:
+          16px/1.55 'Instrument Sans',
+          system-ui,
+          sans-serif;
+        overflow-x: clip;
+      }
+      h1,
+      h2,
+      h3 {
+        margin: 0;
+        letter-spacing: -0.04em;
+        line-height: 0.98;
+      }
+      .mono {
+        font-family: 'Geist Mono', monospace;
+        font-size: 12px;
+        letter-spacing: 0.04em;
+        color: var(--mute);
+      }
+      .top {
+        padding: clamp(40px, 7vw, 96px) max(5vw, 16px) 40px;
+        max-width: 1240px;
+        margin: 0 auto;
+      }
+      .top h1 {
+        font-size: clamp(40px, 6.4vw, 84px);
+        font-weight: 700;
+        max-width: 14ch;
+        margin: 14px 0 18px;
+      }
+      .top p {
+        max-width: 64ch;
+        color: #c7d5d5;
+        font-size: 17px;
+      }
+      .jump {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 22px;
+      }
+      .jump a {
+        color: var(--ink);
+        background: var(--aqua);
+        text-decoration: none;
+        font-weight: 600;
+        padding: 10px 16px;
+        border-radius: 10px;
+      }
+      .jump a:hover {
+        background: #a8e0e2;
+      }
+      .concept {
+        position: relative;
+      }
+      .intro {
+        padding: 80px max(5vw, 16px) 40px;
+        max-width: 1240px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 5vw;
+        border-top: 1px solid var(--line);
+      }
+      .intro h2 {
+        font-size: clamp(34px, 4.4vw, 58px);
+        font-weight: 700;
+      }
+      .intro h2 span {
+        font-weight: 400;
+        color: #cfe4e4;
+      }
+      .intro p {
+        color: #c7d5d5;
+        margin: 0 0 12px;
+      }
+      .pc {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        margin-top: 10px;
+      }
+      .pc div {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 14px;
+        font-size: 14.5px;
+        color: #d7e3e3;
+      }
+      .pc b {
+        display: block;
+        font-size: 13px;
+        margin-bottom: 6px;
+        color: var(--aqua);
+      }
+      .pc ul {
+        margin: 0;
+        padding-left: 18px;
+      }
+      .pc li {
+        margin-bottom: 4px;
+      }
+      .track {
+        height: 420svh;
+        position: relative;
+      }
+      .stick {
+        position: sticky;
+        top: 0;
+        height: 100svh;
+        overflow: hidden;
+      }
+      .gl {
+        position: absolute;
+        inset: 0;
+      }
+      .gl canvas {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      .hud {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: max(4vw, 18px);
+      }
+      .hud .row {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 20px;
+      }
+      .hud .brand {
+        font: 700 20px 'Instrument Sans';
+        letter-spacing: -0.05em;
+      }
+      .hud .brand b {
+        color: var(--aqua);
+      }
+      .hud .pill {
+        font: 600 13px 'Instrument Sans';
+        background: var(--aqua);
+        color: var(--ink);
+        border-radius: 10px;
+        padding: 9px 14px;
+      }
+      .stage {
+        max-width: 520px;
+      }
+      .stage .k {
+        font: 500 12px 'Geist Mono';
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--aqua);
+        margin-bottom: 12px;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .stage .k i {
+        display: inline-block;
+        width: 22px;
+        height: 1px;
+        background: currentColor;
+      }
+      .stage h3 {
+        font-size: clamp(36px, 5.6vw, 80px);
+        font-weight: 700;
+        transition:
+          opacity 0.5s,
+          transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .stage h3 span {
+        font-weight: 400;
+        color: #d3e6e6;
+        display: block;
+      }
+      .stage p {
+        max-width: 40ch;
+        color: #c7d5d5;
+        margin-top: 14px;
+        transition: opacity 0.5s;
+      }
+      .stage.swap h3,
+      .stage.swap p {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      .bar {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+      }
+      .bar span {
+        height: 3px;
+        width: 44px;
+        border-radius: 2px;
+        background: rgba(255, 255, 255, 0.18);
+        overflow: hidden;
+        position: relative;
+      }
+      .bar span i {
+        position: absolute;
+        inset: 0;
+        background: var(--aqua);
+        transform-origin: left;
+        transform: scaleX(0);
+      }
+      .light .hud,
+      .light .stage h3 span,
+      .light .stage p {
+        color: var(--ink);
+      }
+      .dive .stick {
+        transition: background 0.2s linear;
+      }
+      .note {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 0 max(5vw, 16px) 70px;
+        color: var(--mute);
+        font-size: 14px;
+      }
+      .end {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 80px max(5vw, 16px);
+        border-top: 1px solid var(--line);
+      }
+      .end h2 {
+        font-size: clamp(30px, 4vw, 52px);
+        font-weight: 700;
+        margin-bottom: 16px;
+      }
+      .end table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 15px;
+        margin-top: 10px;
+      }
+      .end th {
+        text-align: left;
+        color: var(--mute);
+        font-weight: 500;
+        border-bottom: 1px solid var(--line);
+        padding: 8px 12px 8px 0;
+      }
+      .end td {
+        border-bottom: 1px solid var(--line);
+        padding: 11px 12px 11px 0;
+        vertical-align: top;
+      }
+      .end td:first-child {
+        font-weight: 600;
+        color: var(--aqua);
+        white-space: nowrap;
+      }
+      .scrollx {
+        overflow-x: auto;
+      }
+      .fallback {
+        position: absolute;
+        inset: 0;
+        display: none;
+        place-items: center;
+        color: var(--mute);
+      }
+      html.nogl .fallback {
+        display: grid;
+      }
+      @media (max-width: 820px) {
+        .intro {
+          grid-template-columns: 1fr;
+        }
+        .pc {
+          grid-template-columns: 1fr;
+        }
+        .track {
+          height: 360svh;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+        html {
+          scroll-behavior: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="top">
+      <div class="mono">Digitribe · concept options · Aqua Splash 14-4812</div>
+      <h1>Three ways to tell the same story.</h1>
+      <p>
+        Each concept below is a live scroll demo of the same four beats: the hero, building,
+        growing, AI, then the call to action. Scroll slowly through each one. They share the colour
+        and the copy, so you are only comparing the idea. These are concept sketches, not finished
+        art: the final build adds proper lighting, type and real content.
+      </p>
+      <div class="jump">
+        <a href="#loop">A · The Loop</a><a href="#dive">B · The Dive</a
+        ><a href="#proof">C · Proof-first</a>
+      </div>
+    </header>
+
+    <section class="concept" id="loop">
+      <div class="intro">
+        <div>
+          <div class="mono">Concept A · recommended</div>
+          <h2>The Loop <span>one team, no handoffs</span></h2>
+        </div>
+        <div>
+          <p>
+            A single liquid-glass ribbon runs through the whole site and changes shape with each
+            section: it outlines a website (build), turns into a rising flow (grow), knots into a
+            connected network (AI), and closes into a clean loop at the call to action. It is the
+            business idea, drawn: design, build, growth and AI handled by one team in one loop.
+          </p>
+          <div class="pc">
+            <div>
+              <b>Why it works</b>
+              <ul>
+                <li>Ours: not borrowed from any reference</li>
+                <li>Means something to a client</li>
+                <li>One object, so it stays fast</li>
+              </ul>
+            </div>
+            <div>
+              <b>Watch out for</b>
+              <ul>
+                <li>Needs very good material and lighting to feel premium</li>
+                <li>The shapes must stay readable, not abstract</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="track" data-c="loop">
+        <div class="stick">
+          <div class="gl" id="cLoop"></div>
+          <div class="fallback">3D needs WebGL</div>
+          <div class="hud">
+            <div class="row">
+              <div class="brand">digitribe<b>.</b></div>
+              <div class="pill">book a free audit</div>
+            </div>
+            <div class="row" style="align-items: flex-end">
+              <div class="stage" data-stage></div>
+              <div class="bar" data-bar></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="concept dive" id="dive">
+      <div class="intro">
+        <div>
+          <div class="mono">Concept B</div>
+          <h2>The Dive <span>from surface to depth</span></h2>
+        </div>
+        <div>
+          <p>
+            The page is one dive. It starts at a bright water surface with a splash, sinks through
+            deeper and darker water section by section, and comes back up to the light at the call
+            to action. The 3D changes with depth: a splash, drifting particles, a glowing network.
+          </p>
+          <div class="pc">
+            <div>
+              <b>Why it works</b>
+              <ul>
+                <li>Instantly understood</li>
+                <li>Strong mood, very "Aqua Splash"</li>
+              </ul>
+            </div>
+            <div>
+              <b>Watch out for</b>
+              <ul>
+                <li>The obvious idea for this colour; others will have it</li>
+                <li>"Surface vs depth" can read as a generic tech metaphor</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="track" data-c="dive">
+        <div class="stick" id="diveStick">
+          <div class="gl" id="cDive"></div>
+          <div class="fallback">3D needs WebGL</div>
+          <div class="hud">
+            <div class="row">
+              <div class="brand">digitribe<b>.</b></div>
+              <div class="pill">book a free audit</div>
+            </div>
+            <div class="row" style="align-items: flex-end">
+              <div class="stage" data-stage></div>
+              <div class="bar" data-bar></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="concept" id="proof">
+      <div class="intro">
+        <div>
+          <div class="mono">Concept C</div>
+          <h2>Proof-first <span>the work is the 3D</span></h2>
+        </div>
+        <div>
+          <p>
+            No abstract shapes at all. Real project screens hang in a lit 3D space and the camera
+            moves through them as you scroll, pausing on each piece of work while the copy explains
+            the build, the growth and the AI behind it.
+          </p>
+          <div class="pc">
+            <div>
+              <b>Why it works</b>
+              <ul>
+                <li>Most credible: every frame is real work</li>
+                <li>Calm, confident, very "senior studio"</li>
+              </ul>
+            </div>
+            <div>
+              <b>Watch out for</b>
+              <ul>
+                <li>Only as strong as the portfolio; today that is two projects</li>
+                <li>Less of a "wow" on first load</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="track" data-c="proof">
+        <div class="stick">
+          <div class="gl" id="cProof"></div>
+          <div class="fallback">3D needs WebGL</div>
+          <div class="hud">
+            <div class="row">
+              <div class="brand">digitribe<b>.</b></div>
+              <div class="pill">book a free audit</div>
+            </div>
+            <div class="row" style="align-items: flex-end">
+              <div class="stage" data-stage></div>
+              <div class="bar" data-bar></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="note">
+        Golden Farms frames in this demo are drawn placeholders until we have real app screens.
+      </p>
+    </section>
+
+    <section class="end">
+      <h2>Side by side</h2>
+      <div class="scrollx">
+        <table>
+          <thead>
+            <tr>
+              <th>Concept</th>
+              <th>Feel</th>
+              <th>Speed risk</th>
+              <th>Depends on</th>
+              <th>Best if</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>A · The Loop</td>
+              <td>Bold, clever, ownable</td>
+              <td>Low: one object</td>
+              <td>Great material and lighting</td>
+              <td>You want a signature that is clearly Digitribe</td>
+            </tr>
+            <tr>
+              <td>B · The Dive</td>
+              <td>Atmospheric, immersive</td>
+              <td>Medium: several scenes</td>
+              <td>Restraint, so it doesn't feel like a demo</td>
+              <td>Mood matters more than meaning</td>
+            </tr>
+            <tr>
+              <td>C · Proof-first</td>
+              <td>Calm, credible, premium</td>
+              <td>Low: images in space</td>
+              <td>More real case studies</td>
+              <td>The portfolio grows before launch</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mono" style="margin-top: 20px">
+        Mixes are possible, for example A as the signature with C for the work section.
+      </p>
+    </section>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="concepts.js"></script>
+  </body>
+</html>

@@ -1,0 +1,960 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Digitribe site review and plan</title>
+    <meta
+      name="claude:search"
+      content="A review and change plan for an agency marketing website: brand and copy findings, an SEO audit, a design critique, and three colour directions shown as small homepage mock-ups. Reads like a project brief with tables, phased steps and a list of decisions to make."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: light-dark(#ffffff, #121417);
+        --ink: light-dark(#111318, #eef0f3);
+        --mute: light-dark(#4a5060, #a9afbb);
+        --line: light-dark(#dde1e7, #2a2f37);
+        --zone: light-dark(#f3f5f8, #1a1e24);
+        --red: light-dark(#d81e2c, #ff5a63);
+      }
+      :root[data-theme='light'] {
+        color-scheme: light;
+      }
+      :root[data-theme='dark'] {
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.55 Inter,
+          system-ui,
+          sans-serif;
+        overflow-x: clip;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: 'Inter Tight', Inter, sans-serif;
+        line-height: 1.08;
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(32px, 5vw, 50px);
+        font-weight: 700;
+        max-width: 22ch;
+      }
+      h2 {
+        font-size: clamp(24px, 3vw, 32px);
+        font-weight: 700;
+        margin-bottom: 14px;
+      }
+      h3 {
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 6px;
+      }
+      p {
+        margin: 0 0 12px;
+        max-width: 70ch;
+      }
+      .band {
+        padding: clamp(28px, 4vw, 60px) max(5vw, 16px);
+      }
+      .wrap {
+        max-width: 1240px;
+        margin: 0 auto;
+      }
+      .alt {
+        background: var(--zone);
+      }
+      .lead {
+        font-size: 18px;
+        color: var(--mute);
+        margin-top: 14px;
+      }
+      .scroll {
+        overflow-x: auto;
+        display: flex;
+        gap: 18px;
+        padding: 12px max(5vw, 16px);
+        border-bottom: 1px solid var(--line);
+        position: sticky;
+        top: 0;
+        background: var(--bg);
+        z-index: 5;
+      }
+      .scroll a {
+        flex: none;
+        color: var(--ink);
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 15px;
+      }
+      .scroll a:hover {
+        color: var(--red);
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 15px;
+      }
+      th {
+        text-align: left;
+        font-weight: 600;
+        color: var(--mute);
+        border-bottom: 2px solid var(--ink);
+        padding: 8px 10px 8px 0;
+      }
+      td {
+        border-bottom: 1px solid var(--line);
+        padding: 10px 10px 10px 0;
+        vertical-align: top;
+      }
+      .sev {
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .sev.h {
+        color: var(--red);
+      }
+      .grid3 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+        gap: 20px;
+      }
+      .grid2 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+        gap: 28px;
+      }
+      .card {
+        border: 1px solid var(--line);
+        background: var(--bg);
+        padding: 20px;
+      }
+      .ask {
+        border-left: 4px solid var(--red);
+        padding: 4px 0 4px 16px;
+        margin: 12px 0;
+      }
+      ol.steps {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 14px;
+      }
+      ol.steps li {
+        display: grid;
+        grid-template-columns: 120px minmax(0, 1fr);
+        gap: 16px;
+        border-top: 1px solid var(--line);
+        padding-top: 14px;
+      }
+      ol.steps b {
+        font-family: 'Inter Tight';
+        font-size: 17px;
+      }
+      .tag {
+        display: inline-block;
+        font-size: 13px;
+        font-weight: 600;
+        padding: 2px 8px;
+        background: var(--zone);
+        border: 1px solid var(--line);
+      }
+      .tag.go {
+        background: #e4f6ea;
+        color: #14532d;
+        border-color: #b6e3c4;
+      }
+      .tag.wait {
+        background: #fff1d6;
+        color: #7a4b00;
+        border-color: #f2d28f;
+      }
+      ul {
+        padding-left: 20px;
+        margin: 0 0 12px;
+      }
+      li {
+        margin-bottom: 6px;
+      }
+      .ba {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+        gap: 10px 24px;
+        border-top: 1px solid var(--line);
+        padding: 12px 0;
+      }
+      .ba div:first-child {
+        color: var(--mute);
+        text-decoration: line-through;
+        text-decoration-color: var(--red);
+      }
+      .small {
+        font-size: 14px;
+        color: var(--mute);
+      }
+      /* mockups */
+      .mock {
+        border: 1px solid var(--line);
+        overflow: hidden;
+      }
+      .m {
+        font-family: 'Bricolage Grotesque', Inter, sans-serif;
+        color: var(--mi);
+        background: var(--mb);
+        padding: 16px 18px 0;
+        position: relative;
+        min-height: 330px;
+        overflow: hidden;
+      }
+      .m nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font:
+          500 12px Inter,
+          sans-serif;
+      }
+      .m nav b {
+        font:
+          800 18px 'Bricolage Grotesque',
+          sans-serif;
+        letter-spacing: -0.03em;
+      }
+      .m nav span {
+        background: var(--mc);
+        color: var(--mct);
+        padding: 6px 10px;
+        font-weight: 600;
+      }
+      .m .hd {
+        font-weight: 800;
+        font-size: 31px;
+        line-height: 0.98;
+        letter-spacing: -0.04em;
+        margin: 30px 0 10px;
+        max-width: 9.5em;
+        position: relative;
+        z-index: 2;
+      }
+      .m .sb {
+        font:
+          400 13px/1.45 Inter,
+          sans-serif;
+        max-width: 24em;
+        opacity: 0.85;
+        position: relative;
+        z-index: 2;
+      }
+      .m .bt {
+        display: inline-block;
+        margin: 14px 0 18px;
+        background: var(--ma);
+        color: var(--mat);
+        font:
+          600 13px Inter,
+          sans-serif;
+        padding: 9px 14px;
+        box-shadow: 4px 4px 0 var(--ms);
+        position: relative;
+        z-index: 2;
+      }
+      .m .sh {
+        position: absolute;
+        border-radius: 50%;
+      }
+      .m .work {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 8px;
+        background: var(--mw);
+        margin: 0 -18px;
+        padding: 12px 18px;
+      }
+      .m .work i {
+        display: block;
+        height: 54px;
+        background: var(--mwc);
+        font:
+          600 11px Inter,
+          sans-serif;
+        color: var(--mwt);
+        padding: 6px;
+        font-style: normal;
+      }
+      .mcap {
+        padding: 16px 18px;
+      }
+      .sw {
+        display: flex;
+        gap: 6px;
+        margin: 8px 0;
+      }
+      .sw i {
+        width: 34px;
+        height: 34px;
+        border: 1px solid var(--line);
+      }
+      footer {
+        color: var(--mute);
+        font-size: 14px;
+      }
+      @media (max-width: 600px) {
+        ol.steps li {
+          grid-template-columns: 1fr;
+          gap: 4px;
+        }
+        table {
+          font-size: 13px;
+        }
+        .stack thead {
+          display: none;
+        }
+        .stack tr {
+          display: grid;
+          padding-block: 10px;
+        }
+        .stack td {
+          display: flow-root;
+          border: 0;
+          padding: 3px 0;
+          padding-inline-start: 8em;
+          text-align: start;
+        }
+        .stack td::before {
+          content: attr(data-l);
+          float: inline-start;
+          width: 7.5em;
+          margin-inline-start: -8em;
+          white-space: normal;
+          color: var(--mute);
+        }
+        .stack td:empty {
+          display: none;
+        }
+      }
+    </style>
+    <script>
+      new MutationObserver(() => {
+        for (const c of document.querySelectorAll('.stack td:not([data-l])')) {
+          let i = 0,
+            p = c
+          while ((p = p.previousElementSibling)) i += p.colSpan
+          c.dataset.l = c.closest('table').rows[0].cells[i]?.textContent || ''
+        }
+      }).observe(document, { childList: true, subtree: true })
+    </script>
+  </head>
+  <body>
+    <nav class="scroll" aria-label="Sections">
+      <a href="#decide">Decisions</a><a href="#colour">Colour directions</a><a href="#plan">Plan</a
+      ><a href="#brand">Brand review</a><a href="#seo">SEO audit</a
+      ><a href="#design">Design critique</a>
+    </nav>
+
+    <header class="band">
+      <div class="wrap">
+        <h1>The site sells two people. It should sell an agency's work.</h1>
+        <p class="lead">
+          Review of digitribe-web (branch feat/store-foundation, local production build, 15 Dec
+          2026) using the marketing brand-review, marketing seo-audit and design-critique
+          frameworks. Three problems carry most of the weight: the copy leads with headcount
+          ("2-person studio", "2 senior founders", "Two of us"), the site has no proof of work, and
+          the cream paper plus terracotta chat and cookie buttons read as Claude's own colours. The
+          /dtc problem is a deploy problem: the branch already redirects /dtc, but production still
+          runs the old main branch.
+        </p>
+      </div>
+    </header>
+
+    <section class="band alt" id="decide">
+      <div class="wrap">
+        <h2>Five things I need from you before the visual and copy work</h2>
+        <div class="grid2">
+          <div>
+            <div class="ask">
+              <h3>1. Pick a colour direction</h3>
+              <p>A, B or C below, or a mix. Nothing gets re-skinned until you pick.</p>
+            </div>
+            <div class="ask">
+              <h3>2. Portfolio projects</h3>
+              <p>
+                Which projects can be shown publicly, with client permission? Name, one line on the
+                problem, what we did, a result if there is one, and a screenshot or link. I will not
+                write any results or quotes myself.
+              </p>
+            </div>
+          </div>
+          <div>
+            <div class="ask">
+              <h3>3. How to describe the team</h3>
+              <p>
+                My proposal: drop every headcount, say "senior team" and "you work with the people
+                doing the work", and keep the founders on About only. Say if you want to keep naming
+                the founders on the homepage.
+              </p>
+            </div>
+            <div class="ask">
+              <h3>4. Real contact and social links</h3>
+              <p>
+                The LinkedIn, X, Instagram, GitHub links and hello@ email are all marked MOCK in
+                code and go into the site's structured data. Send the real ones, or I remove them.
+              </p>
+            </div>
+            <div class="ask">
+              <h3>5. Which AI services to sell, and at what price</h3>
+              <p>
+                Proposed line-up below (Phase 3b). Confirm which ones you will actually deliver and
+                a starting price for each. AEO/GEO and agent-ready sites are new; the rest exist.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="colour">
+      <div class="wrap">
+        <h2>Three colour directions, all away from cream and terracotta</h2>
+        <p>
+          Each keeps the brand's energy (hard offset shadows, bold type, riso shapes) and swaps the
+          beige ground that makes it look like Claude. The bottom strip in each mock-up is where the
+          new portfolio row would sit.
+        </p>
+        <div class="grid3" id="mocks"></div>
+        <p class="small" style="margin-top: 14px">
+          Mock-ups are colour studies, not final layouts. Headline text is the proposed new copy.
+        </p>
+      </div>
+    </section>
+
+    <section class="band alt" id="plan">
+      <div class="wrap">
+        <h2>The plan, in six phases</h2>
+        <ol class="steps">
+          <li>
+            <b>Phase 1<br /><span class="tag go">done, not committed</span></b>
+            <div>
+              <h3>Routing, store lockdown, technical SEO</h3>
+              <ul>
+                <li>
+                  Delete /saas completely: drop its redirects so it returns 404, and remove the
+                  Garden theme, its CSS and any SaaS-only code paths. /dtc keeps its permanent
+                  redirect to / for old links.
+                </li>
+                <li>
+                  Store becomes "coming soon": product pages stay readable (what each tool does,
+                  example output, FAQ), with no Buy button, no checkout, and no way to run a tool.
+                  The checkout, run, use-token and key-check API routes return 503 unless a
+                  STORE_ENABLED flag is set, so they are closed on the server too, not just hidden.
+                </li>
+                <li>
+                  SEO fixes from the audit that don't depend on copy or colour: og:image on every
+                  page, one canonical helper, duplicate "Digitribe" in titles, the € vs $ mismatch,
+                  robots and llms.txt agreeing on the store.
+                </li>
+                <li>
+                  Checked on a fresh production build: /saas and /saas/audit return 404; /dtc
+                  redirects (308) to /; checkout and run APIs return 503 "store_closed"; product
+                  pages show "Coming soon" with no Buy button; home, services, about and contact now
+                  carry an og:image; sitemap has 37 URLs including the store. Typecheck passes,
+                  149 unit tests pass (one new test proves checkout is refused while closed).
+                </li>
+              </ul>
+            </div>
+          </li>
+          <li>
+            <b>Phase 2<br /><span class="tag wait">needs pick 1</span></b>
+            <div>
+              <h3>New colour system</h3>
+              <p>
+                Replace the Studio tokens with the chosen palette, give the chat widget, cookie
+                banner, 404 and store the same tokens (they currently fall back to terracotta), and
+                drop the fonts only Garden used (Fraunces, IBM Plex Mono). Contrast checked to WCAG
+                AA.
+              </p>
+            </div>
+          </li>
+          <li>
+            <b>Phase 3<br /><span class="tag wait">needs pick 3</span></b>
+            <div>
+              <h3>Agency rebrand of the copy</h3>
+              <p>
+                Every headcount line, the hero, stat row, About page, metadata, OG images, llms.txt,
+                the chat assistant's prompt and the store footer. Before and after for the main
+                lines is in the brand review below.
+              </p>
+            </div>
+          </li>
+          <li>
+            <b>Phase 3b<br /><span class="tag wait">needs pick 5</span></b>
+            <div>
+              <h3>AI becomes the lead practice</h3>
+              <ul>
+                <li><b>AI agents and automation:</b> task agents wired into Shopify, ad accounts and
+                  support, with evals and guardrails (exists as AI Agent Development, Automation
+                  Workflow).</li>
+                <li><b>AEO / GEO, AI search visibility:</b> getting the brand cited by ChatGPT,
+                  Perplexity and Google AI Overviews. Answer-first content, entity and schema work,
+                  llms.txt, citation tracking. New service.</li>
+                <li><b>Agent-ready website:</b> llms.txt, agents.md, MCP endpoint, product JSON-LD so
+                  shopping agents can read and buy. The store's Agent-Ready Kit becomes the
+                  done-for-you service. New service.</li>
+                <li><b>Custom MCP servers and AI readiness sprint:</b> exist; move up the page.</li>
+              </ul>
+              <p>
+                The site itself becomes the proof: answer-first service pages, FAQ schema on every
+                service, a real llms.txt, and short explainer pages ("What is AEO", "Is my store
+                ready for AI shopping agents") that target the questions buyers ask AI assistants.
+                The hero and services order change so AI sits beside build and growth, not under them.
+              </p>
+            </div>
+          </li>
+          <li>
+            <b>Phase 4<br /><span class="tag wait">needs pick 2</span></b>
+            <div>
+              <h3>Portfolio</h3>
+              <p>
+                /work index plus /work/[slug] case pages, driven by lib/data/case-studies.ts and MDX
+                (the data file already exists, empty). A "Selected work" row on the homepage
+                replaces the founders block. CreativeWork schema and sitemap entries. /work
+                currently redirects to /about; that redirect goes.
+              </p>
+            </div>
+          </li>
+          <li>
+            <b>Phase 5<br /><span class="tag">ask before</span></b>
+            <div>
+              <h3>Check and ship</h3>
+              <p>
+                Typecheck, lint, unit and e2e tests (the /saas test changes to expect 404),
+                production build, screenshots of every page. Then I ask you before committing, and
+                before merging to main, which is what makes Vercel deploy it and fixes /dtc on the
+                live site.
+              </p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="band" id="brand">
+      <div class="wrap">
+        <h2>Brand review: the voice is good, the claim is too small</h2>
+        <p>
+          The voice in PROJECT_VISION.md (direct, honest, senior) comes through well. "We fixed this
+          by being one team" and "Most agencies disappear after launch" are strong. The problem is
+          the main claim: headcount is the hero, so a $5M–$20M brand reads "two freelancers" before
+          it reads "agency". With no work, testimonials or results on the site, there is nothing to
+          balance that.
+        </p>
+        <div class="scroll" style="position: static; padding: 0; border: 0">
+          <table class="stack">
+            <thead>
+              <tr>
+                <th>Issue</th>
+                <th>Where</th>
+                <th>Severity</th>
+                <th>Fix</th>
+              </tr>
+            </thead>
+            <tbody id="brandT"></tbody>
+          </table>
+        </div>
+        <h3 style="margin-top: 28px">Main lines, before and after</h3>
+        <div id="ba"></div>
+        <h3 style="margin-top: 24px">Claims to check</h3>
+        <ul>
+          <li>
+            "Between us, we have 15+ years" on About, while each founder card says 5+ years. Pick
+            one true number.
+          </li>
+          <li>
+            "Paid traffic that pays for itself" and "growth you can measure" are promises with no
+            evidence on the site. Fine once the portfolio has real results; until then, soften.
+          </li>
+          <li>
+            "Active trainer at India's leading digital marketing institution": "leading" is a
+            superlative, so name the institution or drop the word.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="band alt" id="seo">
+      <div class="wrap">
+        <h2>SEO audit: solid foundation, thin on proof and keywords</h2>
+        <p>
+          Measured on the local production build. Sitemap (21 URLs), robots, JSON-LD (Organization,
+          FAQ, Service, Breadcrumb, Person) and per-service OG images are already in place. Keyword
+          volume research was not run: Ahrefs and Similarweb are installed but not signed in, and
+          you asked me to keep web research down.
+        </p>
+        <div class="scroll" style="position: static; padding: 0; border: 0">
+          <table class="stack">
+            <thead>
+              <tr>
+                <th>Page</th>
+                <th>Issue</th>
+                <th>Severity</th>
+                <th>Fix</th>
+              </tr>
+            </thead>
+            <tbody id="seoT"></tbody>
+          </table>
+        </div>
+        <h3 style="margin-top: 24px">What competing DTC agencies show (web search, 15 Dec)</h3>
+        <ul>
+          <li>
+            Case-study pages with named clients and DTC numbers: ROAS, CAC, conversion rate, repeat
+            purchase. Top Growth Marketing, Darkroom and Rise DTC all lead with them.
+          </li>
+          <li>
+            "Senior" and "founder-led" are used as selling points by small shops such as eCorn and
+            AdBreakers, so a senior-team message is credible without saying how many people.
+          </li>
+          <li>
+            Buyers are warned that "best agency" lists are pay-to-play and told to check recent case
+            studies directly. Real work is the trust signal that counts.
+          </li>
+        </ul>
+        <h3 style="margin-top: 24px">Content gaps worth filling after launch</h3>
+        <ul>
+          <li>
+            Case studies: the biggest gap. Agency buyers search "Shopify agency", "Shopify Plus
+            migration agency", and then check work. Each case page is also a long-tail page
+            ("Shopify speed rebuild for a skincare brand").
+          </li>
+          <li>
+            A Shopify page with depth: /services/shopify-build has a 70-character description and
+            little body text for the most commercial keyword the site has.
+          </li>
+          <li>
+            The workshop page ranks for nothing useful as "notes". Either make /notes a real blog
+            later or rename the nav item to Workshop.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="band" id="design">
+      <div class="wrap">
+        <h2>Design critique: the riso energy works, the paper colour doesn't</h2>
+        <div class="grid2">
+          <div>
+            <h3>What works</h3>
+            <ul>
+              <li>
+                The hero has a point of view: overprinted pink, blue and yellow shapes, hard offset
+                shadows, heavy grotesque type. It doesn't look like a template.
+              </li>
+              <li>
+                The services page is clear: three blocks, a table with timeline and price, one
+                action per row.
+              </li>
+              <li>The final call-to-action box is the strongest piece of layout on the site.</li>
+            </ul>
+            <h3>First impression</h3>
+            <p>
+              The eye goes to the shapes, then the headline. Good. Then to "2-person studio" in the
+              yellow tag and "2 senior founders" in the stat row, which is the wrong thing to
+              remember.
+            </p>
+          </div>
+          <div>
+            <h3>What to fix</h3>
+            <ul>
+              <li>
+                <b>Claude look:</b> two creams (#f2ecdb page, #fffced bands) plus the terracotta
+                chat bubble and cookie Accept button (#c5704f). The chat and cookie banner sit
+                outside the theme wrapper, so they pick up the old Garden fallback colours.
+              </li>
+              <li>
+                <b>Hidden content:</b> every section fades in on scroll, so a fast scroll, a
+                screenshot or a link preview shows big empty bands. Content should be visible by
+                default, with motion as a light extra.
+              </li>
+              <li>
+                <b>Store is a different brand:</b> dark zinc, lowercase "digitribe / store", an
+                "Account" button that does nothing.
+              </li>
+              <li>
+                <b>Faces:</b> founder cards use initials, not photos. A photo or nothing; initials
+                look unfinished.
+              </li>
+              <li>
+                <b>Contrast:</b> process numbers 01–04 in pale pink on cream are decoration, but
+                they're the largest type in the section.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="band alt">
+      <div class="wrap">
+        Plan source: docs/rebrand-2026-12/index.html in digitribe-web. Screenshots taken from the
+        local build at 1440px.
+      </div>
+    </footer>
+
+    <script>
+      {
+        const mocks = [
+          {
+            k: 'A',
+            n: 'Riso on white',
+            d: 'Smallest change. White paper, near-black ink, the same pink, blue and yellow overprint. Keeps everything people already like, removes the beige.',
+            v: {
+              mb: '#ffffff',
+              mi: '#111318',
+              ma: '#ff2e7e',
+              mat: '#fff',
+              ms: '#2438ff',
+              mc: '#111318',
+              mct: '#fff',
+              mw: '#111318',
+              mwc: '#2a2d36',
+              mwt: '#fff',
+            },
+            sh: [
+              ['#ff2e7e', 150, -30, -40, 0.9],
+              ['#2438ff', 110, 40, 70, 0.85],
+              ['#ffd400', 70, 150, 20, 0.95],
+            ],
+            sw: ['#ffffff', '#111318', '#ff2e7e', '#2438ff', '#ffd400'],
+          },
+          {
+            k: 'B',
+            n: 'Cobalt studio',
+            d: 'Boldest. A full cobalt ground that nobody confuses with anyone else, white type, hot pink for the one action, pale lilac for quiet sections.',
+            v: {
+              mb: '#1b2cff',
+              mi: '#ffffff',
+              ma: '#ff4f9a',
+              mat: '#111',
+              ms: '#0b0d1a',
+              mc: '#ffffff',
+              mct: '#1b2cff',
+              mw: '#eef0ff',
+              mwc: '#c9cfff',
+              mwt: '#0b0d1a',
+            },
+            sh: [
+              ['#ff4f9a', 140, -20, -30, 0.95],
+              ['#ffffff', 80, 60, 80, 0.18],
+              ['#ffd400', 60, 130, 10, 1],
+            ],
+            sw: ['#1b2cff', '#ffffff', '#ff4f9a', '#0b0d1a', '#eef0ff'],
+          },
+          {
+            k: 'C',
+            n: 'Plum and chartreuse',
+            d: 'Most "agency". Deep plum ground, chartreuse for actions and highlights, white and soft lilac for reading sections. Feels premium and stands out in a feed.',
+            v: {
+              mb: '#2a0f3d',
+              mi: '#f6f0ff',
+              ma: '#d4ff3a',
+              mat: '#1a0826',
+              ms: '#ff5c8a',
+              mc: '#d4ff3a',
+              mct: '#1a0826',
+              mw: '#f6f0ff',
+              mwc: '#e2d4f7',
+              mwt: '#2a0f3d',
+            },
+            sh: [
+              ['#d4ff3a', 130, -20, -30, 0.9],
+              ['#ff5c8a', 100, 50, 70, 0.85],
+              ['#7b4dff', 70, 140, 10, 0.9],
+            ],
+            sw: ['#2a0f3d', '#f6f0ff', '#d4ff3a', '#ff5c8a', '#7b4dff'],
+          },
+        ]
+        const box = document.getElementById('mocks')
+        box.innerHTML = mocks
+          .map((m) => {
+            const st = Object.entries(m.v)
+              .map(([a, b]) => `--${a}:${b}`)
+              .join(';')
+            const sh = m.sh
+              .map(
+                ([c, s, r, t, o]) =>
+                  `<span class="sh" style="background:${c};width:${s}px;height:${s}px;right:${r}px;top:${t + 40}px;opacity:${o};mix-blend-mode:${m.k === 'A' ? 'multiply' : 'normal'}"></span>`
+              )
+              .join('')
+            return `<figure class="mock" style="margin:0"><div class="m" style="${st}">${sh}
+  <nav><b>Digitribe.</b><span>Book an audit</span></nav>
+  <div class="hd">We build the store. We fill it with buyers.</div>
+  <div class="sb">Shopify and web builds, paid ads and AI agents for DTC brands, run by one senior team.</div>
+  <div class="bt">Book a free 15-min audit</div>
+  <div class="work"><i>Selected work</i><i>Case study</i><i>Case study</i></div></div>
+  <figcaption class="mcap"><h3>${m.k}. ${m.n}</h3><div class="sw">${m.sw.map((c) => `<i style="background:${c}" title="${c}"></i>`).join('')}</div><p class="small">${m.d}</p></figcaption></figure>`
+          })
+          .join('')
+
+        const brand = [
+          [
+            'Headcount is the headline claim',
+            'Hero tag "2-person studio", stat "2 senior founders", "Two of us. All senior. No layers.", About H1, meta descriptions, llms.txt, store footer',
+            'High',
+            'Lead with outcome and work. Say "senior team", never a number.',
+          ],
+          [
+            'No proof of work anywhere',
+            'Whole site; case-studies.ts and testimonials.ts are empty',
+            'High',
+            'Portfolio phase. Until then, no result claims.',
+          ],
+          [
+            'Founder names used as the mechanism',
+            '"When Nishant builds the page, Manu is already briefing the creative"',
+            'Medium',
+            '"When the page is built, the creative is already being briefed by the same team."',
+          ],
+          [
+            '"Tribe" overused as a label',
+            'About eyebrow, footer column, 404 "Lost in the tribe", OG images',
+            'Low',
+            'Keep it in the name; use plain labels elsewhere ("Company", "About").',
+          ],
+          [
+            'Mixed audience after the SaaS split was retired',
+            'Store copy "DTC and SaaS", root title "for DTC and SaaS founders"',
+            'Medium',
+            'DTC brands first; SaaS only where a service truly serves it.',
+          ],
+          [
+            "Developer jokes in a buyer's path",
+            'Nav "// services", button "{ see services }", footer "// the assistant in the corner?"',
+            'Low',
+            'Keep the mono style but plain words: "Services", "See services".',
+          ],
+          [
+            'Process says 4 weeks, services say 2–14 weeks',
+            'Home process heading vs services table',
+            'Medium',
+            '"From first call to live in as little as 2 weeks", or drop the number.',
+          ],
+        ]
+        document.getElementById('brandT').innerHTML = brand
+          .map(
+            (r) =>
+              `<tr><td>${r[0]}</td><td>${r[1]}</td><td class="sev ${r[2] === 'High' ? 'h' : ''}">${r[2]}</td><td>${r[3]}</td></tr>`
+          )
+          .join('')
+
+        const ba = [
+          [
+            '/// 2-person studio · built for brands that move fast',
+            'Build and growth studio for DTC brands',
+          ],
+          [
+            'Stats: 0 account managers · 2 senior founders · 1 team',
+            '0 account managers · 1 team from build to ads · 15-min free audit',
+          ],
+          [
+            'Two of us. All senior. No layers.',
+            '(section replaced by Selected work; founders move to About)',
+          ],
+          [
+            "Two founders. One agency model that doesn't suck.",
+            'A senior team. One agency model built around the work.',
+          ],
+          [
+            'A senior 2-person studio building conversion-focused websites…',
+            'A build and growth agency for DTC brands: Shopify and web builds, paid ads and AI agents, run by one senior team.',
+          ],
+        ]
+        document.getElementById('ba').innerHTML = ba
+          .map(([a, b]) => `<div class="ba"><div>${a}</div><div>${b}</div></div>`)
+          .join('')
+
+        const seo = [
+          [
+            'Home, Services, About, Contact',
+            'No og:image in the HTML (page-level openGraph overrides drop the default image). Shared links show no picture.',
+            'High',
+            'Set images in one metadata helper used by every page.',
+          ],
+          [
+            'All pages',
+            'Canonicals are a mix of hardcoded https://digitribe.world and SITE_URL; titles hand-written per page',
+            'Medium',
+            'Route every page through lib/seo/metadata.ts.',
+          ],
+          [
+            '/about',
+            'Title renders "About — the tribe behind Digitribe — Digitribe"',
+            'Medium',
+            '"About Digitribe"; let the template add the brand once.',
+          ],
+          [
+            '/services',
+            'Meta description 189 characters and says "Starting from €1,500"; page prices are in $ from $2,000',
+            'High',
+            'Rewrite to about 155 characters with the real currency and price.',
+          ],
+          [
+            '/',
+            'H1 "Code, content, conversions — under one roof." has no searchable term (Shopify, agency, DTC)',
+            'Medium',
+            'Put "Shopify and growth agency for DTC brands" in the first paragraph and title; keep the H1 if you like it.',
+          ],
+          [
+            '/store, llms.txt, robots.txt',
+            'robots blocks /store and pages are noindex, but llms.txt advertises all 15 tools to AI crawlers',
+            'Medium',
+            'Store pages become indexable as coming soon, listed in the sitemap, and llms.txt says they are not on sale yet.',
+          ],
+          [
+            'Organization schema',
+            'sameAs uses MOCK social URLs',
+            'High',
+            'Real URLs, or remove them.',
+          ],
+          [
+            '/services/shopify-build',
+            '70-character description; thin body for the most commercial keyword',
+            'Medium',
+            'Longer, specific page copy (Phase 3).',
+          ],
+          [
+            '/workshop',
+            'Nav says "notes", H1 says "From Zero to Profitable Meta Ads in 48 Hours"',
+            'Low',
+            'Rename nav item to Workshop.',
+          ],
+          [
+            'Site-wide',
+            'Five Google font families load on every page; two are only for the retired themes',
+            'Low',
+            'Drop Fraunces and IBM Plex Mono with the Garden removal.',
+          ],
+        ]
+        document.getElementById('seoT').innerHTML = seo
+          .map(
+            (r) =>
+              `<tr><td>${r[0]}</td><td>${r[1]}</td><td class="sev ${r[2] === 'High' ? 'h' : ''}">${r[2]}</td><td>${r[3]}</td></tr>`
+          )
+          .join('')
+      }
+    </script>
+  </body>
+</html>
