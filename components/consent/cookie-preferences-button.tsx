@@ -4,7 +4,7 @@ export function CookiePreferencesButton() {
   return (
     <button
       type="button"
-      className="text-[#c4c1b8] hover:text-[#f0ede5] text-sm transition-colors duration-150 cursor-pointer"
+      className="cursor-pointer text-xs text-inherit underline-offset-4 transition-colors hover:text-white hover:underline"
       onClick={() => {
         window.dispatchEvent(new CustomEvent('open-cookie-banner'))
       }}
