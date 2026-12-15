@@ -1,9 +1,9 @@
 import { BrowserFrame } from './browser-frame'
-import { MarketingScreen, StoreScreen } from './screens'
+import { StoreScreen, WebsiteScreen } from './screens'
 
 const PHASES = [
   { label: 'Online stores', url: 'your-store.com', Screen: StoreScreen },
-  { label: 'Websites', url: 'silvanza.com', Screen: MarketingScreen },
+  { label: 'Websites', url: 'your-brand.com', Screen: WebsiteScreen },
 ]
 
 /**
@@ -34,12 +34,12 @@ export function BuildShowcase() {
         {PHASES.map(({ label }, i) => (
           <li
             key={label}
-            className="text-sm font-medium text-white"
+            className="text-sm font-medium text-[var(--aqua-text)]"
             style={{ opacity: `calc(0.45 + var(--p${i + 1}, ${i === 0 ? 1 : 0}) * 0.55)` }}
           >
-            <span className="block h-px overflow-hidden bg-white/25">
+            <span className="block h-px overflow-hidden bg-[color-mix(in_oklab,var(--aqua-text)_25%,transparent)]">
               <span
-                className="block h-full origin-left bg-white"
+                className="block h-full origin-left bg-[var(--aqua-text)]"
                 style={{ transform: `scaleX(var(--f${i + 1}, 0))` }}
               />
             </span>

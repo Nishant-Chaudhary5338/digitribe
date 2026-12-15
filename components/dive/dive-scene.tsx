@@ -31,6 +31,8 @@ function build({ T, scene, camera, el, small }: SceneCtx) {
   const speed = new Float32Array(N)
   const drift = new Float32Array(N * 2)
   const tint = new Float32Array(N * 3)
+  const glowTint = new Float32Array(N * 3)
+  const inkTint = new Float32Array(N * 3)
   const stages = [...track.querySelectorAll<HTMLElement>('[data-stage]')]
   for (let i = 0; i < N; i++) {
     const x = (Math.random() - 0.5) * 16
@@ -41,8 +43,12 @@ function build({ T, scene, camera, el, small }: SceneCtx) {
     pos.set([x, y, z], i * 3)
     speed[i] = 0.3 + Math.random()
     const b = 0.18 + 0.82 * Math.pow(Math.random(), 2.2) * ((z + 5) / 6.5 + 0.3)
-    tint.set([b * 0.86, b, b], i * 3)
+    glowTint.set([b * 0.86, b, b], i * 3)
+    // on a white page: near motes strong aqua, far ones fading towards white
+    const a = Math.min(1, b * 1.4)
+    inkTint.set([1 - a * 0.77, 1 - a * 0.38, 1 - a * 0.36], i * 3)
   }
+  tint.set(glowTint)
   const pGeo = new T.BufferGeometry()
   pGeo.setAttribute('position', new T.BufferAttribute(pos, 3))
   pGeo.setAttribute('color', new T.BufferAttribute(tint, 3))
@@ -61,7 +67,10 @@ function build({ T, scene, camera, el, small }: SceneCtx) {
   const B = small ? 8 : 14
   const bPos = new Float32Array(B * 3)
   for (let i = 0; i < B; i++)
-    bPos.set([(Math.random() - 0.5) * 12, (Math.random() - 0.5) * 7, 2 + Math.random() * 2.5], i * 3)
+    bPos.set(
+      [(Math.random() - 0.5) * 12, (Math.random() - 0.5) * 7, 2 + Math.random() * 2.5],
+      i * 3
+    )
   const bGeo = new T.BufferGeometry()
   bGeo.setAttribute('position', new T.BufferAttribute(bPos, 3))
   const bMat = new T.PointsMaterial({
@@ -74,6 +83,7 @@ function build({ T, scene, camera, el, small }: SceneCtx) {
     blending: T.AdditiveBlending,
   })
   scene.add(new T.Points(bGeo, bMat))
+  let inkMode = false
 
   // Constellation for the AI stage
   const nodes: InstanceType<typeof T.Vector3>[] = []
@@ -185,8 +195,17 @@ function build({ T, scene, camera, el, small }: SceneCtx) {
       const ai = key === 'ai' && index >= 0
       const aiTop = ai ? stages[index]!.getBoundingClientRect().top : vh
       const on = ai ? Math.min(1, Math.max(0, (vh * 0.75 - aiTop) / (vh * 0.5))) : 0
-      pMat.opacity = 0.9 * enter * (1 - on * 0.55)
-      bMat.opacity = 0.07 * enter * (1 - on)
+      // light page under the Build stage: aqua motes, normal blending; elsewhere glowing light
+      const ink = key === 'build' && document.documentElement.dataset.mode !== 'dark'
+      if (ink !== inkMode) {
+        inkMode = ink
+        tint.set(ink ? inkTint : glowTint)
+        pGeo.attributes.color!.needsUpdate = true
+        pMat.blending = ink ? T.NormalBlending : T.AdditiveBlending
+        pMat.needsUpdate = true
+      }
+      pMat.opacity = (ink ? 0.75 : 0.9) * enter * (1 - on * 0.55)
+      bMat.opacity = ink ? 0 : 0.07 * enter * (1 - on)
       for (let i = 0; i < B; i++) {
         const k = i * 3
         bPos[k] = bPos[k]! + Math.sin(t * 0.1 + i) * 0.0015

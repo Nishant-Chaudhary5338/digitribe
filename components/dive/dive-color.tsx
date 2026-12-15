@@ -8,6 +8,13 @@ const HERO_WATER: RGB = [35, 122, 126]
 
 const hex = (h: string): RGB => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)) as RGB
 
+/** A stage shade: a hex colour, or 'bg' for the page colour of the current mode. */
+function shade(token: string): RGB {
+  if (token !== 'bg') return hex(token)
+  const bg = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()
+  return /^#[0-9a-f]{6}$/i.test(bg) ? hex(bg) : [255, 255, 255]
+}
+
 /** Colour stops along the page: the hero's teal, then every shade each stage holds. */
 function stops(track: HTMLElement): [number, RGB][] {
   const vh = innerHeight
@@ -20,7 +27,7 @@ function stops(track: HTMLElement): [number, RGB][] {
   for (const st of track.querySelectorAll<HTMLElement>('[data-stage]')) {
     const top = st.getBoundingClientRect().top + scrollY
     const run = Math.max(1, st.offsetHeight - vh)
-    const shades = (st.dataset.shades ?? '').split(',').filter(Boolean).map(hex)
+    const shades = (st.dataset.shades ?? '').split(',').filter(Boolean).map(shade)
     if (shades.length > 1) {
       phaseHolds(shades.length).forEach(([from, to], i) =>
         out.push([top + run * from, shades[i]!], [top + run * to, shades[i]!])
@@ -85,7 +92,14 @@ export function DiveColor() {
     paint()
     addEventListener('scroll', onScroll, { passive: true })
     addEventListener('resize', onResize)
+    // the page colour changes with the mode switch
+    const modeWatch = new MutationObserver(onResize)
+    modeWatch.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-mode'],
+    })
     return () => {
+      modeWatch.disconnect()
       removeEventListener('scroll', onScroll)
       removeEventListener('resize', onResize)
       cancelAnimationFrame(raf)

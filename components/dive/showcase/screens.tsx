@@ -1,5 +1,3 @@
-import Image from 'next/image'
-
 const line = 'block rounded-full'
 
 /** A store front, drawn in brand colours: banner, product grid, a coral call to action. */
@@ -43,16 +41,45 @@ export function StoreScreen() {
   )
 }
 
-/** Real work: the Silvanza resort site. */
-export function MarketingScreen() {
+/** A marketing site, drawn in brand colours: nav, headline, call to action, three features. */
+export function WebsiteScreen() {
   return (
-    <Image
-      src="/work/silvanza/home.webp"
-      alt="Silvanza resort website home page, designed and built by Digitribe"
-      width={1280}
-      height={800}
-      sizes="(min-width: 1024px) 44vw, 0px"
-      className="size-full origin-top scale-[1.12] object-cover object-top"
-    />
+    <div className="flex h-full flex-col gap-5 bg-[#0c3436] p-5">
+      <div className="flex items-center justify-between">
+        <span className={`${line} h-2.5 w-14 bg-[#85ced1]`} />
+        <span className="flex items-center gap-3">
+          <span className={`${line} h-1.5 w-8 bg-white/30`} />
+          <span className={`${line} h-1.5 w-8 bg-white/30`} />
+          <span className={`${line} h-1.5 w-8 bg-white/30`} />
+          <span className="rounded-full bg-[#ff7a59] px-2.5 py-1 text-[9px] font-semibold text-white">
+            Book
+          </span>
+        </span>
+      </div>
+      <div className="grid flex-1 grid-cols-[1.1fr_1fr] items-center gap-5">
+        <div className="flex flex-col gap-2.5">
+          <span className={`${line} h-4 w-11/12 bg-white`} />
+          <span className={`${line} h-4 w-3/4 bg-[#85ced1]`} />
+          <span className={`${line} mt-1 h-1.5 w-full bg-white/30`} />
+          <span className={`${line} h-1.5 w-5/6 bg-white/30`} />
+          <span className="mt-2 w-fit rounded-full bg-white px-3 py-1.5 text-[9px] font-semibold text-[#0c3436]">
+            Get started
+          </span>
+        </div>
+        <div className="h-full rounded-xl bg-gradient-to-br from-[#85ced1] via-[#3a9ea3] to-[#ff7a59]/80" />
+      </div>
+      <div className="grid grid-cols-3 gap-3">
+        {[0, 1, 2].map((i) => (
+          <div
+            key={i}
+            className="flex flex-col gap-1.5 rounded-lg bg-white/[0.06] p-3 ring-1 ring-white/10"
+          >
+            <span className={`size-3 rounded-full ${i === 1 ? 'bg-[#ff7a59]' : 'bg-[#85ced1]'}`} />
+            <span className={`${line} h-1.5 w-3/4 bg-white/60`} />
+            <span className={`${line} h-1.5 w-1/2 bg-white/25`} />
+          </div>
+        ))}
+      </div>
+    </div>
   )
 }

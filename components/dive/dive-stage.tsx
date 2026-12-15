@@ -6,12 +6,12 @@ import { GRAIN } from './grain'
 import { BuildShowcase } from './showcase/build-showcase'
 
 /**
- * Water shades per stage. Two or more shades pin the stage: its text holds still while the water
- * steps through them (and the particles change current with each). One shade scrolls normally.
+ * Background per stage, one entry per phase. Two or more entries pin the stage: its text holds
+ * still while the phases play (and the particles change current with each). 'bg' means the page
+ * colour of the current mode (white or black); hex values are aqua water.
  */
 const SHADES: Record<string, string[]> = {
-  // all from Aqua Splash (#85ced1): the same hue, stepping deeper so white type stays readable
-  build: ['#2f8f94', '#17585c'],
+  build: ['bg', 'bg'],
   grow: ['#145559'],
   ai: ['#0c3436'],
 }
@@ -20,6 +20,9 @@ const SHADES: Record<string, string[]> = {
 export function DiveStage({ s }: { s: StageData }) {
   const shades = SHADES[s.key] ?? ['#145559']
   const pinned = shades.length > 1
+  // on the page colour the type is aqua; on aqua water it is white
+  const onPage = shades[0] === 'bg'
+  const text = onPage ? 'text-[var(--aqua-text)]' : 'text-white'
   return (
     <section
       data-stage={s.key}
@@ -34,10 +37,9 @@ export function DiveStage({ s }: { s: StageData }) {
         )}
       >
         {pinned ? (
-          // depth: light from above, deeper water below, fine grain; all within the water's own shade
+          // depth on the page colour: a faint aqua light from above and fine grain
           <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-            <div className="absolute inset-0 bg-[radial-gradient(110%_70%_at_15%_0%,rgba(255,255,255,0.14),transparent_60%)]" />
-            <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_45%,rgba(4,24,26,0.38))]" />
+            <div className="absolute inset-0 bg-[radial-gradient(90%_60%_at_85%_10%,rgba(133,206,209,0.16),transparent_65%)]" />
             <div
               className="absolute inset-0 opacity-[0.07] mix-blend-overlay"
               style={{ backgroundImage: GRAIN }}
@@ -53,13 +55,19 @@ export function DiveStage({ s }: { s: StageData }) {
             )}
           >
             <div data-reveal className="max-w-[1000px]">
-              <p className="mb-6 font-mono text-xs tracking-[0.06em] text-white/80 uppercase">
+              <p
+                className={cn(
+                  'mb-6 font-mono text-xs tracking-[0.06em] uppercase opacity-80',
+                  text
+                )}
+              >
                 {s.label}
               </p>
               <h2
                 className={cn(
                   pinned ? 'text-[clamp(2.6rem,5vw,5.4rem)]' : 'text-[clamp(2.9rem,7.6vw,8rem)]',
-                  'leading-[0.9] tracking-[-0.045em] text-balance text-white'
+                  'leading-[0.9] tracking-[-0.045em] text-balance',
+                  text
                 )}
               >
                 <span className="block font-normal">{s.light}</span>
@@ -68,11 +76,14 @@ export function DiveStage({ s }: { s: StageData }) {
                   <span className="text-[#ff7a59]">.</span>
                 </span>
               </h2>
-              <p className="mt-7 max-w-[42ch] text-lg font-medium text-white">{s.body}</p>
+              <p className={cn('mt-7 max-w-[42ch] text-lg font-medium', text)}>{s.body}</p>
               {s.link ? (
                 <Link
                   href={s.link.href}
-                  className="mt-9 inline-flex items-center gap-3 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#0c3436] shadow-[0_10px_30px_-10px_rgba(4,24,26,0.5)] transition-[gap,background-color] hover:gap-4 hover:bg-[#e8f7f7]"
+                  className={cn(
+                    'mt-9 inline-flex items-center gap-3 rounded-full px-6 py-3 text-sm font-semibold shadow-[0_10px_30px_-10px_rgba(4,24,26,0.5)] transition-[gap,opacity] hover:gap-4 hover:opacity-90',
+                    onPage ? 'bg-[var(--aqua-text)] text-[var(--bg)]' : 'bg-white text-[#0c3436]'
+                  )}
                 >
                   {s.link.label} <span aria-hidden="true">→</span>
                 </Link>
