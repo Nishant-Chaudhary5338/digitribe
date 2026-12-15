@@ -3,7 +3,7 @@
 import { useThreeScene, type SceneCtx } from '@/components/scene/use-three-scene'
 import { activeStage, phaseWeights, stageProgress } from './dive-phase'
 import { figureTargets, type StageFigures } from './particle-figures'
-import { createStarLayer } from './star-layer'
+import { createNightSky } from './night-sky'
 import { FLOWS } from './particle-flows'
 
 /** A soft round glow, so points render as light rather than hard squares. */
@@ -57,17 +57,15 @@ function build({ T, scene, camera, el, small }: SceneCtx) {
     inkTint.set([0.07, 0.38, 0.4], i * 3)
   }
   tint.set(glowTint)
-  // stages whose particles gather into figures: Build (icons) and AI (constellations)
+  // stages whose particles gather into figures (Build), and the AI stage's night sky
   const figs: Record<string, StageFigures> = {}
-  const stars: Record<string, ReturnType<typeof createStarLayer>> = {}
+  const night = createNightSky(T, scene, glow, small)
+  let nightOn = 0
   let figWide = innerWidth > 900
   const loadFigs = () => {
-    for (const k of ['build', 'ai'])
-      void figureTargets(k, FIG, figWide).then((f) => {
-        if (!f) return
-        figs[k] = f
-        if (f.stars && !stars[k]) stars[k] = createStarLayer(T, scene, glow, f.stars)
-      })
+    void figureTargets('build', FIG, figWide).then((f) => {
+      if (f) figs.build = f
+    })
   }
   loadFigs()
   let form = 0
@@ -192,7 +190,7 @@ function build({ T, scene, camera, el, small }: SceneCtx) {
           m.needsUpdate = true
         }
       }
-      pMat.opacity = (ink ? 0.85 : 0.8) * enter
+      pMat.opacity = (ink ? 0.85 : 0.8) * enter * (1 - nightOn * 0.7)
       fMat.opacity = Math.min(1, pMat.opacity + form * 0.4)
       fMat.size = baseSize + (figSize - baseSize) * form
       bMat.opacity = ink ? 0 : 0.07 * enter
@@ -213,7 +211,12 @@ function build({ T, scene, camera, el, small }: SceneCtx) {
       const cur = figs[figKey]?.targets
       const curEl = stages.find((st) => st.dataset.stage === figKey)
       const fw = cur && curEl ? phaseWeights(stageProgress(curEl), cur.length) : []
-      for (const [k, layer] of Object.entries(stars)) layer.update(fw, k === figKey ? form : 0, t)
+      // the night sky fills in while the AI stage holds the screen
+      const aiEl = stages.find((st) => st.dataset.stage === 'ai')
+      const ar = aiEl?.getBoundingClientRect()
+      const aiHeld = !!ar && ar.top < vh * 0.5 && ar.bottom > vh * 0.5
+      nightOn += ((aiHeld ? 1 : 0) - nightOn) * 0.04
+      night.update(aiEl ? phaseWeights(stageProgress(aiEl), 2) : [], nightOn, t)
       for (let i = 0; i < N; i++) {
         const k = i * 3
         const x = home[k]!,

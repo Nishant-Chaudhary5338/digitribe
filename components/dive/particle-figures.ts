@@ -1,4 +1,3 @@
-import { CONSTELLATIONS, constellationPoints } from './constellations'
 import { FIGURE_ICONS } from './figure-icons'
 
 const SVG_NS = 'http://www.w3.org/2000/svg'
@@ -52,18 +51,12 @@ const SLOTS: Record<string, { wide: Slot[]; small: Slot[] }> = {
       { x: 1.1, y: 2.2, s: 0.65 },
     ],
   },
-  ai: {
-    wide: [{ x: 2.15, y: 0.05, s: 3.7 }],
-    small: [{ x: 0, y: 2.25, s: 2.3 }],
-  },
 }
 type Slot = { x: number; y: number; s: number }
 
 export type StageFigures = {
   /** Per phase: an (x, y) target for each figure particle. */
   targets: Float32Array[]
-  /** Per phase, for constellations: the stars' world (x, y) and brightness, for the star glows. */
-  stars?: Float32Array[]
 }
 
 const place = (pts: Float32Array, slot: Slot, out: Float32Array, i: number, p: number) => {
@@ -82,25 +75,6 @@ export async function figureTargets(
 ): Promise<StageFigures | null> {
   const slots = SLOTS[stage]?.[wide ? 'wide' : 'small']
   if (!slots) return null
-  const skies = CONSTELLATIONS[stage]
-  if (skies) {
-    const sky = (c: (typeof skies)[number]) => ({ ...slots[0]!, s: slots[0]!.s * c.scale })
-    const targets = skies.map((c) => {
-      const pts = constellationPoints(c, count)
-      const out = new Float32Array(count * 2)
-      for (let i = 0; i < count; i++) place(pts, sky(c), out, i, i)
-      return out
-    })
-    const stars = skies.map((c) => {
-      const slot = sky(c)
-      const out = new Float32Array(c.stars.length * 3)
-      c.stars.forEach(([x, y, b], k) =>
-        out.set([slot.x + x * slot.s, slot.y + y * slot.s, b], k * 3)
-      )
-      return out
-    })
-    return { targets, stars }
-  }
   const phases = FIGURE_ICONS[stage]
   if (!phases) return null
   const targets = await Promise.all(

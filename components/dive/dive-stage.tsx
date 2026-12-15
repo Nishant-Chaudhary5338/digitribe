@@ -14,7 +14,7 @@ const SHADES: Record<string, string[]> = {
   build: ['bg', 'tint'],
   grow: ['#145559'],
   // the night sky for the constellations: deep aqua sinking darker; stars need the dark
-  ai: ['#0c3436', '#05191b'],
+  ai: ['#05181b', '#020c0e'],
 }
 
 /** One full-screen stage of the Dive, set in the hero's type. */
@@ -40,7 +40,12 @@ export function DiveStage({ s }: { s: StageData }) {
         {pinned ? (
           // depth on the page colour: a faint aqua light from above and fine grain
           <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-            <div className="absolute inset-0 bg-[radial-gradient(90%_60%_at_85%_10%,rgba(133,206,209,0.16),transparent_65%)]" />
+            {s.key === 'ai' ? (
+              // a faint milky way across the night
+              <div className="absolute inset-0 bg-[linear-gradient(118deg,transparent_28%,rgba(133,206,209,0.06)_42%,rgba(220,245,246,0.07)_50%,rgba(133,206,209,0.06)_58%,transparent_72%)]" />
+            ) : (
+              <div className="absolute inset-0 bg-[radial-gradient(90%_60%_at_85%_10%,rgba(133,206,209,0.16),transparent_65%)]" />
+            )}
             <div
               className="absolute inset-0 opacity-[0.07] mix-blend-overlay"
               style={{ backgroundImage: GRAIN }}
