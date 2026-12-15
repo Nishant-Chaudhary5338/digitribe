@@ -45,7 +45,7 @@ export default async function CasePage({ params }: { params: Promise<Params> }) 
   const schema = [
     breadcrumbSchema([
       { label: 'Home', href: '/' },
-      { label: 'Work', href: '/#work' },
+      { label: 'Work', href: '/work' },
       { label: c.client, href: `/work/${c.slug}` },
     ]),
     {

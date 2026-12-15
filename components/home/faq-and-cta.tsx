@@ -1,6 +1,5 @@
 import { Button } from '@/components/site/button'
 import { Container, Headline, Label, Section } from '@/components/site/section'
-import { HOME_FAQS } from '@/lib/content/home'
 import { AUDIT_HREF } from '@/lib/content/nav'
 
 export function Faq({
@@ -43,9 +42,6 @@ export function Faq({
   )
 }
 
-export function HomeFaq() {
-  return <Faq items={HOME_FAQS} />
-}
 
 export function FinalCall() {
   return (

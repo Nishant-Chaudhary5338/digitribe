@@ -1,10 +1,9 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { WorkReel } from '@/components/scene/work-reel'
-import { Container, Headline, Label, Chip } from '@/components/site/section'
+import { Chip } from '@/components/site/section'
 import { CASES } from '@/lib/content/cases'
 
-function CaseCard({ c, i }: { c: (typeof CASES)[number]; i: number }) {
+export function CaseCard({ c, i }: { c: (typeof CASES)[number]; i: number }) {
   return (
     <Link
       href={`/work/${c.slug}`}
@@ -56,34 +55,5 @@ function CaseCard({ c, i }: { c: (typeof CASES)[number]; i: number }) {
         </div>
       </div>
     </Link>
-  )
-}
-
-export function HomeWork() {
-  return (
-    <section
-      id="work"
-      data-depth="1"
-      aria-label="Selected work"
-      className="py-[var(--space-section)]"
-    >
-      <Container>
-        <div data-reveal>
-          <Label>Recent work</Label>
-          <Headline light="Work we've" bold="shipped." />
-          <p className="mt-5 max-w-[52ch]">
-            Real screens from real projects. Drag the reel, or open a project to see the full story.
-          </p>
-        </div>
-        <div className="mt-12">
-          <WorkReel />
-        </div>
-        <div className="mt-20 space-y-8 pb-10">
-          {CASES.map((c, i) => (
-            <CaseCard key={c.slug} c={c} i={i} />
-          ))}
-        </div>
-      </Container>
-    </section>
   )
 }

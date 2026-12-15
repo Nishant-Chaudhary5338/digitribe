@@ -1,5 +1,5 @@
 export const NAV = [
-  { label: 'Work', href: '/#work' },
+  { label: 'Work', href: '/work' },
   { label: 'Services', href: '/services' },
   { label: 'About', href: '/about' },
   { label: 'Store', href: '/store' },
@@ -9,7 +9,7 @@ export const AUDIT_HREF = '/audit'
 
 export const FOOTER_LINKS = {
   Studio: [
-    { label: 'Work', href: '/#work' },
+    { label: 'Work', href: '/work' },
     { label: 'Services', href: '/services' },
     { label: 'About', href: '/about' },
     { label: 'Contact', href: '/contact' },
