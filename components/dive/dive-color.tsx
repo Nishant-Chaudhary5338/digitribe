@@ -20,11 +20,12 @@ function colourAt(p: number) {
   return STOPS[STOPS.length - 1]![1].join(',')
 }
 
-/** Paints the Dive track one solid water colour that deepens as you scroll. */
+/** Paints the Dive track one solid water colour that deepens as you scroll, and drives the stage glows. */
 export function DiveColor() {
   useEffect(() => {
     const track = document.querySelector<HTMLElement>('[data-dive-track]')
     if (!track) return
+    const stages = [...track.querySelectorAll<HTMLElement>('[data-stage]')]
     let raf = 0
     const paint = () => {
       raf = 0
@@ -34,6 +35,16 @@ export function DiveColor() {
       track.style.background = c
       // the hero liquid fades into this, so there is no seam where it ends
       track.style.setProperty('--dive-bg', c)
+      // each stage: how far it has travelled through the screen, and the three glow weights
+      for (const st of stages) {
+        const b = st.getBoundingClientRect()
+        const sp = Math.min(1, Math.max(0, (innerHeight - b.top) / (b.height + innerHeight)))
+        const peak = 1 - Math.abs(sp * 2 - 1)
+        st.style.setProperty('--sp', sp.toFixed(3))
+        st.style.setProperty('--w1', `${Math.round(30 + 65 * (1 - sp))}%`)
+        st.style.setProperty('--w2', `${Math.round(20 + 75 * peak)}%`)
+        st.style.setProperty('--w3', `${Math.round(30 + 65 * sp)}%`)
+      }
     }
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(paint)
