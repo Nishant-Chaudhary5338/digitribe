@@ -45,10 +45,10 @@ export function Button({ href, children, variant = 'aqua', className, external }
         aria-hidden="true"
         className={cn('relative grid w-11 place-items-center overflow-hidden rounded-md', face)}
       >
-        <span className="transition-transform duration-300 ease-out group-hover:translate-x-5 group-hover:-translate-y-5">
+        <span className="transition-transform duration-300 ease-out group-hover:translate-x-8 group-hover:-translate-y-8">
           ↗
         </span>
-        <span className="absolute -translate-x-5 translate-y-5 transition-transform duration-300 ease-out group-hover:translate-x-0 group-hover:translate-y-0">
+        <span className="absolute inset-0 grid -translate-x-8 translate-y-8 place-items-center transition-transform duration-300 ease-out group-hover:translate-x-0 group-hover:translate-y-0">
           ↗
         </span>
       </span>
