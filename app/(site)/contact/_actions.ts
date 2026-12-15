@@ -4,6 +4,7 @@ import { headers } from 'next/headers'
 import { contactSchema } from '@/lib/validation/contact-schema'
 import { sendContactEmail } from '@/lib/email/send'
 import { kv } from '@/lib/kv/store'
+import { clientIp, rateLimitAll } from '@/lib/security/rate-limit'
 
 type ActionResult =
   | { success: true }
@@ -27,20 +28,21 @@ export async function submitContact(formData: FormData): Promise<ActionResult> {
     return { success: true }
   }
 
-  // Rate limit: 3 submissions per IP per hour
-  const headersList = await headers()
-  const ip = headersList.get('x-forwarded-for') ?? 'unknown'
-  const rateKey = `rate:contact:${ip}:${Math.floor(Date.now() / 3600000)}`
-  const count = await kv.incr(rateKey)
-  if (count === 1) await kv.set(rateKey, 1, { ex: 3600 })
-  if (count > 3) {
-    return { success: false, error: 'Too many submissions. Please try again later.' }
-  }
+  const ip = clientIp(await headers())
 
   // Validate
   const parsed = contactSchema.safeParse(raw)
   if (!parsed.success) {
     return { success: false, errors: parsed.error.flatten().fieldErrors }
+  }
+
+  // Rate limit per IP and per recipient, so the form can't be used to email-bomb someone
+  const allowed = await rateLimitAll([
+    { key: `contact:ip:${ip}`, limit: 3, windowSec: 3600 },
+    { key: `contact:to:${parsed.data.email.toLowerCase()}`, limit: 2, windowSec: 86_400 },
+  ])
+  if (!allowed) {
+    return { success: false, error: 'Too many submissions. Please try again later.' }
   }
 
   // Persist + send
