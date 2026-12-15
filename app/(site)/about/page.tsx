@@ -4,7 +4,6 @@ import { PageHero } from '@/components/pages/page-hero'
 import {
   AboutCall,
   AboutNotFor,
-  AboutPeople,
   AboutPrinciples,
   AboutStory,
 } from '@/components/pages/about-sections'
@@ -27,7 +26,6 @@ export default function AboutPage() {
       />
       <AboutStory />
       <AboutPrinciples />
-      <AboutPeople />
       <AboutNotFor />
       <AboutCall />
     </>

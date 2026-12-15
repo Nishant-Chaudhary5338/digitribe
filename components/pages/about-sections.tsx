@@ -1,11 +1,19 @@
-import { Button } from '@/components/site/button'
+import { CtaPanel } from '@/components/site/cta-panel'
 import { Container, Headline, Label, Section } from '@/components/site/section'
-import { founders } from '@/lib/data/founders'
 
 const PRINCIPLES = [
-  ['We do the work ourselves', 'You talk to the people designing, building and running your project.'],
-  ['We price honestly', 'Fixed scope, fixed price, two milestones. No hourly billing, no retainer traps.'],
-  ['We stay small on purpose', 'Deep skills in fewer areas beat a long list of services nobody owns.'],
+  [
+    'We do the work ourselves',
+    'You talk to the people designing, building and running your project.',
+  ],
+  [
+    'We price honestly',
+    'Fixed scope, fixed price, two milestones. No hourly billing, no retainer traps.',
+  ],
+  [
+    'We stay small on purpose',
+    'Deep skills in fewer areas beat a long list of services nobody owns.',
+  ],
 ] as const
 
 const NOT_FOR = [
@@ -26,8 +34,8 @@ export function AboutStory() {
         <div data-reveal className="max-w-[60ch] space-y-5 text-lg">
           <p>
             We started Digitribe after watching the same thing happen again and again: one agency
-            built the website, another ran the ads, and neither talked to the other. Ads sent
-            people to pages that didn&apos;t convert, and the brand paid for both.
+            built the website, another ran the ads, and neither talked to the other. Ads sent people
+            to pages that didn&apos;t convert, and the brand paid for both.
           </p>
           <p>
             So we built the studio we wanted to hire. Senior people who design, build and grow,
@@ -65,34 +73,6 @@ export function AboutPrinciples() {
   )
 }
 
-export function AboutPeople() {
-  const nishant = founders.find((f) => f.slug === 'nishant')
-  if (!nishant) return null
-  return (
-    <Section depth={1} label="People">
-      <Container className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
-        <div data-reveal>
-          <Label>People</Label>
-          <Headline light="Who you" bold="will talk to." size="sm" />
-        </div>
-        <article
-          data-reveal
-          className="bg-surface border-line rounded-[var(--radius-xl)] border p-8 lg:p-10"
-        >
-          <p className="text-aqua-text font-mono text-xs tracking-[0.06em] uppercase">
-            Founder, build and AI
-          </p>
-          <h3 className="text-ink mt-3 text-3xl font-bold tracking-[-0.03em]">{nishant.name}</h3>
-          <p className="text-body mt-4 max-w-[52ch] text-lg">
-            Senior frontend engineer who builds sites, apps and AI tools that load fast and
-            don&apos;t break.
-          </p>
-        </article>
-      </Container>
-    </Section>
-  )
-}
-
 export function AboutNotFor() {
   return (
     <Section depth={5} label="Not for everyone">
@@ -115,17 +95,11 @@ export function AboutNotFor() {
 
 export function AboutCall() {
   return (
-    <Section depth={3} label="Next step">
-      <Container>
-        <div data-reveal>
-          <Headline light="Let's see if we're a" bold="good fit." size="md" />
-          <div className="mt-9">
-            <Button href="/audit" variant="ink">
-              Book a free audit
-            </Button>
-          </div>
-        </div>
-      </Container>
-    </Section>
+    <CtaPanel
+      light="Let's see if we're a"
+      bold="good fit."
+      line="Fifteen minutes on your site, ads and search. You leave with a short list of fixes, whether you hire us or not."
+      note="We reply within one business day."
+    />
   )
 }

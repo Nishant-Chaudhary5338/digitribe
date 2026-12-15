@@ -13,7 +13,6 @@ export function organizationSchema(): WithContext<Organization> {
     email: company.email,
     foundingDate: String(company.foundedYear),
     areaServed: ['EU', 'GB', 'US', 'IN'],
-    founder: [{ '@type': 'Person', name: 'Nishant Chaudhary' }],
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'Sales',
