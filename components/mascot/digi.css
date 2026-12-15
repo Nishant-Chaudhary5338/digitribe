@@ -22,8 +22,8 @@
 .digi-owl[data-mood='curious'] .brow.right { transform: translateY(-7px) rotate(-9deg); }
 .digi-owl.blink .eye { transform: scaleY(0.08) !important; }
 .digi-owl.wink .eye.right { transform: scaleY(0.08) !important; }
-.digi-owl:focus-visible, .digi-pebble:focus-visible { outline: 3px solid #6138c5; outline-offset: 3px; }
-.digi-pebble { position: absolute; left: 76%; bottom: 2.4rem; z-index: 3; display: grid; width: 2rem; height: 1.7rem; place-items: center; padding: 0; border: 1px solid #ffffff70; border-radius: 50% 45% 40% 50%; color: #fff; font-size: 0.95rem; background: linear-gradient(135deg, #b79aff, #6138c5); box-shadow: 0 6px 8px #0c343620; touch-action: none; cursor: grab; }
+.digi-owl:focus-visible, .digi-pebble:focus-visible { outline: 3px solid #e8452a; outline-offset: 3px; }
+.digi-pebble { position: absolute; left: 76%; bottom: 2.4rem; z-index: 3; display: grid; width: 2rem; height: 1.7rem; place-items: center; padding: 0; border: 1px solid #ffffff70; border-radius: 50% 45% 40% 50%; color: #fff; font-size: 0.95rem; background: linear-gradient(135deg, #ff9d80, #e8452a); box-shadow: 0 6px 8px #0c343620; touch-action: none; cursor: grab; }
 .digi-effects { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
 .digi-particle { position: absolute; left: var(--x); top: var(--y); font-size: var(--size); color: var(--fx-color, #fff); opacity: 0.65; animation: digi-drift 7s ease-in-out infinite alternate; animation-delay: var(--delay); }
 .digi-paused .digi-particle { animation-play-state: paused; }
@@ -33,4 +33,4 @@
 }
 .digi-speech { position: absolute; top: 0.6rem; left: 1.25rem; right: 4.5rem; z-index: 2; margin: 0; font-size: 0.8125rem; line-height: 1.35; min-height: 2.2rem; }
 .digi-pause { position: absolute; top: 0.5rem; right: 0.5rem; z-index: 4; padding: 0.25rem 0.6rem; border: 1px solid color-mix(in oklab, currentColor 30%, transparent); border-radius: 9999px; color: inherit; font-size: 0.8125rem; line-height: 1.2; background: color-mix(in oklab, var(--surface) 45%, transparent); cursor: pointer; }
-.digi-pause:focus-visible { outline: 3px solid #6138c5; outline-offset: 2px; }
+.digi-pause:focus-visible { outline: 3px solid #e8452a; outline-offset: 2px; }

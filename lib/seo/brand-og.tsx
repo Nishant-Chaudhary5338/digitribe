@@ -4,7 +4,7 @@ import { MARK } from '@/components/site/bindu-paths'
 export const OG_SIZE = { width: 1200, height: 630 }
 
 const markSrc = `data:image/svg+xml;utf8,${encodeURIComponent(
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${MARK.viewBox}" style="color:#6138C5">${MARK.body}</svg>`
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${MARK.viewBox}" style="color:#E8452A">${MARK.body}</svg>`
 )}`
 
 /** One share-image layout for the whole site: white to aqua, Bindu mark, light + bold headline. */
@@ -36,7 +36,7 @@ export function brandOg({
       <div style={{ display: 'flex', alignItems: 'center', gap: 18 }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={markSrc} width={64} height={64} alt="" />
-        <span style={{ fontSize: 30, fontWeight: 700, color: '#6138C5', letterSpacing: '-1px' }}>
+        <span style={{ fontSize: 30, fontWeight: 700, color: '#0C3436', letterSpacing: '-1px' }}>
           digitribe
         </span>
       </div>

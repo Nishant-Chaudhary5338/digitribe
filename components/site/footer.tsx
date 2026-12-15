@@ -44,7 +44,7 @@ export function SiteFooter() {
             ))}
           </div>
         </div>
-        <BinduLockup className="mt-20 h-auto w-full max-w-[1100px] text-[#b79aff]" />
+        <BinduLockup className="mt-20 h-auto w-full max-w-[1100px] text-white" />
         <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-[#9fb0b0]">
           <span>© {year} Digitribe. Based in India, working European, UK and US hours.</span>
           <CookiePreferencesButton />

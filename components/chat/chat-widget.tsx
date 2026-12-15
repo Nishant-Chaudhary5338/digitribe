@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { X } from 'lucide-react'
 import dynamic from 'next/dynamic'
 import { DigiFace } from '@/components/mascot/digi-face'
-import { DIGI_VIOLET } from '@/components/mascot/digi.types'
+import { DIGI_ACCENT } from '@/components/mascot/digi.types'
 
 // The chat UI pulls in the AI SDK, Digi's rig and its schemas; load it only when someone opens the chat.
 const ChatWindow = dynamic(() => import('./chat-window').then((m) => m.ChatWindow), {
@@ -33,13 +33,13 @@ export function ChatWidget() {
         whileHover={{ scale: 1.08 }}
         whileTap={{ scale: 0.94 }}
         className="relative flex h-14 w-14 items-center justify-center rounded-full text-white shadow-lg"
-        style={{ backgroundColor: DIGI_VIOLET }}
+        style={{ backgroundColor: DIGI_ACCENT }}
       >
         {!open && (
           <span
             aria-hidden="true"
             className="absolute inset-0 rounded-full opacity-30 motion-safe:animate-ping"
-            style={{ backgroundColor: DIGI_VIOLET }}
+            style={{ backgroundColor: DIGI_ACCENT }}
           />
         )}
         <AnimatePresence mode="wait" initial={false}>

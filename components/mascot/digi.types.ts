@@ -50,4 +50,4 @@ export interface BrainResult {
 }
 
 /** Logo violet, used for Digi's accents and the launcher. */
-export const DIGI_VIOLET = '#6138C5'
+export const DIGI_ACCENT = '#E8452A'
