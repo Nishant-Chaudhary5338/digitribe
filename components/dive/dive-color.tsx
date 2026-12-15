@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect } from 'react'
-import { PHASE_AT } from './dive-phase'
+import { phaseHolds, phaseWeights, stageProgress } from './dive-phase'
 
 type RGB = [number, number, number]
 const HERO_WATER: RGB = [35, 122, 126]
@@ -21,15 +21,9 @@ function stops(track: HTMLElement): [number, RGB][] {
     const top = st.getBoundingClientRect().top + scrollY
     const run = Math.max(1, st.offsetHeight - vh)
     const shades = (st.dataset.shades ?? '').split(',').filter(Boolean).map(hex)
-    if (shades.length === 3) {
-      const [a, b, c] = shades as [RGB, RGB, RGB]
-      out.push(
-        [top, a],
-        [top + run * PHASE_AT.hold1, a],
-        [top + run * PHASE_AT.mid1, b],
-        [top + run * PHASE_AT.mid2, b],
-        [top + run * PHASE_AT.hold3, c],
-        [top + run, c]
+    if (shades.length > 1) {
+      phaseHolds(shades.length).forEach(([from, to], i) =>
+        out.push([top + run * from, shades[i]!], [top + run * to, shades[i]!])
       )
     } else if (shades[0]) {
       out.push([top, shades[0]], [top + run, shades[0]])
@@ -56,6 +50,9 @@ export function DiveColor() {
     const track = document.querySelector<HTMLElement>('[data-dive-track]')
     if (!track) return
     let list = stops(track)
+    const pinned = [...track.querySelectorAll<HTMLElement>('[data-stage]')].filter(
+      (st) => (st.dataset.shades ?? '').split(',').length > 1
+    )
     let raf = 0
     let docH = document.documentElement.scrollHeight
     const paint = () => {
@@ -68,6 +65,15 @@ export function DiveColor() {
       track.style.background = c
       // the hero liquid fades into this, so there is no seam where it ends
       track.style.setProperty('--dive-bg', c)
+      // pinned stages: phase weights and progress fills, for anything that follows the phases
+      for (const st of pinned) {
+        const sp = stageProgress(st)
+        const n = (st.dataset.shades ?? '').split(',').length
+        phaseWeights(sp, n).forEach((w, i) => {
+          st.style.setProperty(`--p${i + 1}`, w.toFixed(3))
+          st.style.setProperty(`--f${i + 1}`, Math.min(1, Math.max(0, sp * n - i)).toFixed(3))
+        })
+      }
     }
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(paint)

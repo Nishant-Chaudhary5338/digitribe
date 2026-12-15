@@ -14,12 +14,8 @@ export function DiveHero({ s }: { s: DiveStage }) {
       <HeroFluid />
       <Container className="relative">
         <div data-reveal className="max-w-[980px]">
-          <p className="mb-5 font-mono text-xs tracking-[0.06em] text-white uppercase">
-            {s.label}
-          </p>
-          <h1
-            className="text-[clamp(3.25rem,10vw,10.5rem)] leading-[0.86] tracking-[-0.045em] text-white [text-shadow:0_2px_30px_rgba(255,255,255,0.18),0_1px_2px_rgba(0,0,0,0.25)]"
-          >
+          <p className="mb-5 font-mono text-xs tracking-[0.06em] text-white uppercase">{s.label}</p>
+          <h1 className="text-[clamp(3.25rem,10vw,10.5rem)] leading-[0.86] tracking-[-0.045em] text-white [text-shadow:0_2px_30px_rgba(255,255,255,0.18),0_1px_2px_rgba(0,0,0,0.25)]">
             <span className="block font-normal">{s.light}</span>
             <span className="block font-extrabold">
               {s.bold.replace(/\.$/, '')}

@@ -6,14 +6,28 @@ const smooth = (a: number, b: number, v: number) => {
   return t * t * (3 - 2 * t)
 }
 
-/** Where, in a stage's own scroll (0 to 1), each phase holds and each blend happens. */
-export const PHASE_AT = { hold1: 0.22, mid1: 0.42, mid2: 0.58, hold3: 0.78 } as const
+/** Each phase holds for most of its share of the scroll, then blends into the next over this width. */
+const BLEND = 0.2
 
-/** Weights of the three phases at stage progress sp; they always sum to 1. */
-export function phaseWeights(sp: number): [number, number, number] {
-  const a = smooth(PHASE_AT.hold1, PHASE_AT.mid1, sp)
-  const b = smooth(PHASE_AT.mid2, PHASE_AT.hold3, sp)
-  return [1 - a, a - b, b]
+/** Weights of the n phases at stage progress sp; they always sum to 1. */
+export function phaseWeights(sp: number, n: number): number[] {
+  const w = Array.from({ length: n }, () => 0)
+  w[0] = 1
+  for (let i = 1; i < n; i++) {
+    const edge = i / n
+    const t = smooth(edge - BLEND / 2, edge + BLEND / 2, sp)
+    w[i - 1] = w[i - 1]! - t
+    w[i] = t
+  }
+  return w
+}
+
+/** Scroll positions (0 to 1 of a stage's run) where each shade holds: [start, end] per phase. */
+export function phaseHolds(n: number): [number, number][] {
+  return Array.from({ length: n }, (_, i) => [
+    i === 0 ? 0 : i / n + BLEND / 2,
+    i === n - 1 ? 1 : (i + 1) / n - BLEND / 2,
+  ])
 }
 
 /** How far through its pinned scroll a stage is, 0 at its top reaching the top of the screen. */

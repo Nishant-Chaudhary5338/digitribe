@@ -23,29 +23,33 @@ function build({ T, scene, camera, el, small }: SceneCtx) {
   const glow = glowTexture(T)
   const track = (el.closest('[data-dive-track]') as HTMLElement) ?? el
 
-
   // Plankton: each particle has a drifting home, a position and a velocity
-  const N = small ? 1100 : 2400
+  const N = small ? 420 : 900
   const home = new Float32Array(N * 3)
   const pos = new Float32Array(N * 3)
   const vel = new Float32Array(N * 3)
   const speed = new Float32Array(N)
   const drift = new Float32Array(N * 2)
+  const tint = new Float32Array(N * 3)
   const stages = [...track.querySelectorAll<HTMLElement>('[data-stage]')]
   for (let i = 0; i < N; i++) {
     const x = (Math.random() - 0.5) * 16
     const y = (Math.random() - 0.5) * 10
-    const z = (Math.random() - 0.5) * 6
+    // depth: most motes far back and dim, a few close and bright
+    const z = -5 + Math.pow(Math.random(), 0.6) * 6.5
     home.set([x, y, z], i * 3)
     pos.set([x, y, z], i * 3)
     speed[i] = 0.3 + Math.random()
+    const b = 0.18 + 0.82 * Math.pow(Math.random(), 2.2) * ((z + 5) / 6.5 + 0.3)
+    tint.set([b * 0.86, b, b], i * 3)
   }
   const pGeo = new T.BufferGeometry()
   pGeo.setAttribute('position', new T.BufferAttribute(pos, 3))
+  pGeo.setAttribute('color', new T.BufferAttribute(tint, 3))
   const pMat = new T.PointsMaterial({
-    color: 0xe6fbff,
+    vertexColors: true,
     map: glow,
-    size: small ? 0.1 : 0.085,
+    size: small ? 0.075 : 0.06,
     transparent: true,
     opacity: 0,
     depthWrite: false,
@@ -53,11 +57,33 @@ function build({ T, scene, camera, el, small }: SceneCtx) {
   })
   scene.add(new T.Points(pGeo, pMat))
 
+  // Bokeh: a few large, faint, out-of-focus orbs close to the lens
+  const B = small ? 8 : 14
+  const bPos = new Float32Array(B * 3)
+  for (let i = 0; i < B; i++)
+    bPos.set([(Math.random() - 0.5) * 12, (Math.random() - 0.5) * 7, 2 + Math.random() * 2.5], i * 3)
+  const bGeo = new T.BufferGeometry()
+  bGeo.setAttribute('position', new T.BufferAttribute(bPos, 3))
+  const bMat = new T.PointsMaterial({
+    color: 0xc9f1f2,
+    map: glow,
+    size: small ? 1.1 : 1.4,
+    transparent: true,
+    opacity: 0,
+    depthWrite: false,
+    blending: T.AdditiveBlending,
+  })
+  scene.add(new T.Points(bGeo, bMat))
+
   // Constellation for the AI stage
   const nodes: InstanceType<typeof T.Vector3>[] = []
   for (let i = 0; i < 48; i++)
     nodes.push(
-      new T.Vector3((Math.random() - 0.5) * 7.5, (Math.random() - 0.5) * 4.4, (Math.random() - 0.5) * 3)
+      new T.Vector3(
+        (Math.random() - 0.5) * 7.5,
+        (Math.random() - 0.5) * 4.4,
+        (Math.random() - 0.5) * 3
+      )
     )
   const lp: number[] = []
   nodes.forEach((a, i) =>
@@ -153,13 +179,21 @@ function build({ T, scene, camera, el, small }: SceneCtx) {
       const { index, sp } = activeStage(stages)
       const key = stages[Math.max(0, index)]?.dataset.stage ?? 'build'
       const flows = FLOWS[key] ?? FLOWS.build!
-      const w = flows.length === 3 ? phaseWeights(sp) : [1, 0, 0]
+      const w = flows.length > 1 ? phaseWeights(sp, flows.length) : [1]
       const first = stages[0]?.getBoundingClientRect().top ?? vh
       const enter = Math.min(1, Math.max(0, (vh - first) / vh))
       const ai = key === 'ai' && index >= 0
       const aiTop = ai ? stages[index]!.getBoundingClientRect().top : vh
       const on = ai ? Math.min(1, Math.max(0, (vh * 0.75 - aiTop) / (vh * 0.5))) : 0
-      pMat.opacity = enter * (1 - on * 0.55)
+      pMat.opacity = 0.9 * enter * (1 - on * 0.55)
+      bMat.opacity = 0.07 * enter * (1 - on)
+      for (let i = 0; i < B; i++) {
+        const k = i * 3
+        bPos[k] = bPos[k]! + Math.sin(t * 0.1 + i) * 0.0015
+        bPos[k + 1] = bPos[k + 1]! + 0.0015 + Math.cos(t * 0.13 + i) * 0.001
+        if (bPos[k + 1]! > 4.5) bPos[k + 1] = -4.5
+      }
+      bGeo.attributes.position!.needsUpdate = true
       for (let i = 0; i < N; i++) {
         const k = i * 3
         const x = home[k]!,
