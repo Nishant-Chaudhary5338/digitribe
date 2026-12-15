@@ -16,8 +16,8 @@ export type ReelFrame = {
 }
 
 const R = 5.2
-const W = 2.3
-const H = 1.44
+const W = 2.53
+const H = 1.584
 
 export function Reel({ frames, hint }: { frames: ReelFrame[]; hint: string }) {
   const spin = useRef({ drag: 0, vel: 0, moved: 0 })
@@ -134,7 +134,7 @@ export function Reel({ frames, hint }: { frames: ReelFrame[]; hint: string }) {
         ref={ref}
         aria-hidden="true"
         className={cn(
-          'h-[min(52vh,480px)] cursor-grab touch-pan-y transition-opacity duration-700 active:cursor-grabbing',
+          'h-[min(57vh,528px)] cursor-grab touch-pan-y transition-opacity duration-700 active:cursor-grabbing',
           ready ? 'opacity-100' : 'opacity-0'
         )}
       />
