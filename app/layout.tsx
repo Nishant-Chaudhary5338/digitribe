@@ -1,82 +1,72 @@
-import type { Metadata } from 'next'
-import { ChatWidget } from '@/components/chat/chat-widget'
-import { Bricolage_Grotesque, JetBrains_Mono, Inter_Tight } from 'next/font/google'
+import type { Metadata, Viewport } from 'next'
+import { Instrument_Sans, Geist_Mono } from 'next/font/google'
 import './globals.css'
+import { ChatWidget } from '@/components/chat/chat-widget'
 import { PlausibleScript } from '@/components/analytics/plausible'
 import { Ga4Script } from '@/components/analytics/ga4-script'
 import { Ga4Client } from '@/components/analytics/ga4-client'
 import { Analytics } from '@vercel/analytics/next'
 import { CookieBanner } from '@/components/consent/cookie-banner'
+import { ModeScript } from '@/components/site/mode-script'
+import { SmoothScroll } from '@/components/site/smooth-scroll'
 import { organizationSchema } from '@/lib/schema/organization'
 import { SITE_URL } from '@/lib/utils/constants'
 
-const bricolage = Bricolage_Grotesque({
+const instrument = Instrument_Sans({
   subsets: ['latin'],
-  axes: ['opsz', 'wdth'],
-  variable: '--font-bricolage',
+  variable: '--font-instrument',
   display: 'swap',
 })
 
-const jetbrainsMono = JetBrains_Mono({
+const geistMono = Geist_Mono({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-jetbrains-mono',
+  weight: ['400', '500'],
+  variable: '--font-geist-mono',
   display: 'swap',
-})
-
-const interTight = Inter_Tight({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-inter-tight',
-  display: 'swap',
+  preload: false,
 })
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Digitribe — Build and grow agency for DTC and SaaS founders',
-    template: '%s — Digitribe',
+    default: 'Digitribe: websites, stores and growth for brands online',
+    template: '%s | Digitribe',
   },
   description:
-    'A senior 2-person tribe building conversion-focused websites, AI agents, and the paid traffic to fill them. For DTC and SaaS founders in the EU and US.',
-  openGraph: {
-    siteName: 'Digitribe',
-    locale: 'en_US',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-  },
+    'We design and build websites and online stores, then run the ads, search and AI that bring buyers. One senior team. Book a free 15-minute audit.',
+  openGraph: { siteName: 'Digitribe', locale: 'en_US', type: 'website' },
+  twitter: { card: 'summary_large_image' },
 }
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode
-}>) {
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
+    { media: '(prefers-color-scheme: dark)', color: '#0b0d0e' },
+  ],
+}
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const schema = organizationSchema()
 
   return (
     <html
       lang="en"
-      className={[
-        bricolage.variable,
-        jetbrainsMono.variable,
-        interTight.variable,
-        'h-full antialiased',
-      ].join(' ')}
+      data-mode="light"
+      suppressHydrationWarning
+      className={`${instrument.variable} ${geistMono.variable} h-full`}
     >
+      <head>
+        <ModeScript />
+      </head>
       <body className="flex min-h-full flex-col">
-        <a
-          href="#main-content"
-          className="skip-link sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50"
-        >
+        <a href="#main-content" className="skip-link">
           Skip to main content
         </a>
         <Ga4Script />
         <PlausibleScript />
         <Ga4Client />
         <Analytics />
+        <SmoothScroll />
         {children}
         <CookieBanner />
         <ChatWidget />
