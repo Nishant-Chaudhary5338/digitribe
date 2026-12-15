@@ -12,9 +12,10 @@ import { GRAIN } from './grain'
  */
 const SHADES: Record<string, string[]> = {
   build: ['bg', 'tint'],
-  grow: ['#145559'],
-  // the night sky for the constellations: deep aqua sinking darker; stars need the dark
-  ai: ['#05181b', '#020c0e'],
+  // traffic arrives in the deep, and the water brightens as it pays back
+  grow: ['#0d3a3d', '#1b676b'],
+  // night sky in dark mode, a light star chart in light mode (see DiveColor)
+  ai: ['sky', 'sky2'],
 }
 
 /** One full-screen stage of the Dive, set in the hero's type. */
@@ -22,7 +23,7 @@ export function DiveStage({ s }: { s: StageData }) {
   const shades = SHADES[s.key] ?? ['#145559']
   const pinned = shades.length > 1
   // on the page colour the type is aqua; on aqua water it is white
-  const onPage = shades[0] === 'bg' || shades[0] === 'tint'
+  const onPage = ['bg', 'tint', 'sky'].includes(shades[0] ?? '')
   const text = onPage ? 'text-[var(--aqua-text)]' : 'text-white'
   return (
     <section

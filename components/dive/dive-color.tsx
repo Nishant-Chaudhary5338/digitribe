@@ -15,6 +15,9 @@ const TINT = { light: '#d9f0f1', dark: '#0c3436' }
 function shade(token: string): RGB {
   const dark = document.documentElement.dataset.mode === 'dark'
   if (token === 'tint') return hex(dark ? TINT.dark : TINT.light)
+  // the AI sky: night in dark mode, a light star chart (white, then soft aqua) in light mode
+  if (token === 'sky') return dark ? hex('#05181b') : shade('bg')
+  if (token === 'sky2') return dark ? hex('#020c0e') : hex(TINT.light)
   if (token !== 'bg') return hex(token)
   const bg = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()
   return /^#[0-9a-f]{6}$/i.test(bg) ? hex(bg) : [255, 255, 255]

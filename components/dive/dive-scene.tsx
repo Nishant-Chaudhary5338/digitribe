@@ -5,6 +5,7 @@ import { activeStage, phaseWeights, stageProgress } from './dive-phase'
 import { figureTargets, type StageFigures } from './particle-figures'
 import { createNightSky } from './night-sky'
 import { FLOWS } from './particle-flows'
+import { RIVER_WIDTH, riverFlow, riverY } from './traffic-river'
 
 /** A soft round glow, so points render as light rather than hard squares. */
 function glowTexture(T: SceneCtx['T']) {
@@ -26,7 +27,7 @@ function build({ T, scene, camera, el, small }: SceneCtx) {
   const track = (el.closest('[data-dive-track]') as HTMLElement) ?? el
 
   // Plankton: each particle has a drifting home, a position and a velocity
-  const N = small ? 700 : 1400
+  const N = small ? 900 : 2000
   const home = new Float32Array(N * 3)
   const pos = new Float32Array(N * 3)
   const vel = new Float32Array(N * 3)
@@ -60,6 +61,33 @@ function build({ T, scene, camera, el, small }: SceneCtx) {
   // stages whose particles gather into figures (Build), and the AI stage's night sky
   const figs: Record<string, StageFigures> = {}
   const night = createNightSky(T, scene, glow, small)
+  // Grow: each mote's lane across the traffic river (a unit gaussian), and a haze along the band
+  const lane = new Float32Array(N)
+  for (let i = 0; i < N; i++)
+    lane[i] = Math.sqrt(-2 * Math.log(Math.random() + 1e-6)) * Math.cos(Math.PI * 2 * Math.random())
+  // the band's core runs brighter, like the dense heart of the milky way
+  for (let i = FIG; i < N; i++) {
+    const core = Math.exp(-lane[i]! * lane[i]! * 1.2)
+    const b = Math.min(1, glowTint[i * 3 + 1]! + core * 0.45)
+    glowTint.set([b * 0.88, b, b], i * 3)
+  }
+  for (let i = 0; i < FIG; i++) if (Math.abs(lane[i]!) < 0.9) glowTint.set([1, 1, 1], i * 3)
+  tint.set(glowTint)
+  const H = 16
+  const hazePos = new Float32Array(H * 3)
+  const hazeGeo = new T.BufferGeometry()
+  hazeGeo.setAttribute('position', new T.BufferAttribute(hazePos, 3))
+  const hazeMat = new T.PointsMaterial({
+    color: 0xbfeff0,
+    map: glow,
+    size: small ? 2.4 : 3.4,
+    transparent: true,
+    opacity: 0,
+    depthWrite: false,
+    blending: T.AdditiveBlending,
+  })
+  scene.add(new T.Points(hazeGeo, hazeMat))
+  let river = 0
   let nightOn = 0
   let figWide = innerWidth > 900
   const loadFigs = () => {
@@ -180,7 +208,9 @@ function build({ T, scene, camera, el, small }: SceneCtx) {
       const first = stages[0]?.getBoundingClientRect().top ?? vh
       const enter = Math.min(1, Math.max(0, (vh - first) / vh))
       // light page under the Build stage: aqua motes, normal blending; elsewhere glowing light
-      const ink = key === 'build' && document.documentElement.dataset.mode !== 'dark'
+      const dark = document.documentElement.dataset.mode === 'dark'
+      // on a light page (Build, and AI's star chart) the motes are aqua ink rather than light
+      const ink = (key === 'build' || key === 'ai') && !dark
       if (ink !== inkMode) {
         inkMode = ink
         tint.set(ink ? inkTint : glowTint)
@@ -216,7 +246,21 @@ function build({ T, scene, camera, el, small }: SceneCtx) {
       const ar = aiEl?.getBoundingClientRect()
       const aiHeld = !!ar && ar.top < vh * 0.5 && ar.bottom > vh * 0.5
       nightOn += ((aiHeld ? 1 : 0) - nightOn) * 0.04
-      night.update(aiEl ? phaseWeights(stageProgress(aiEl), 2) : [], nightOn, t)
+      night.update(aiEl ? phaseWeights(stageProgress(aiEl), 2) : [], nightOn, t, !dark)
+      // Grow: the traffic river; it widens from a stream to an overflowing band across the phases
+      const growEl = stages.find((st) => st.dataset.stage === 'grow')
+      const gr = growEl?.getBoundingClientRect()
+      const inGrow = !!gr && gr.top < vh * 0.6 && gr.bottom > vh * 0.4
+      river += ((inGrow ? 1 : 0) - river) * 0.03
+      const gw = growEl ? phaseWeights(stageProgress(growEl), 2) : [1, 0]
+      const width = RIVER_WIDTH[0] * gw[0]! + RIVER_WIDTH[1] * gw[1]!
+      for (let h = 0; h < H; h++) {
+        const hx = -8.5 + (h / (H - 1)) * 17
+        // nebula clouds along the band, slightly off its centre line
+        hazePos.set([hx, riverY(hx, t, wide) + Math.sin(h * 2.7) * width * 0.6, -0.6], h * 3)
+      }
+      hazeGeo.attributes.position!.needsUpdate = true
+      hazeMat.opacity = river * (0.09 + 0.1 * gw[1]!)
       for (let i = 0; i < N; i++) {
         const k = i * 3
         const x = home[k]!,
@@ -225,9 +269,15 @@ function build({ T, scene, camera, el, small }: SceneCtx) {
           ty = 0
         for (let f = 0; f < flows.length; f++) {
           if (w[f]! < 0.001) continue
-          const [vx, vy] = flows[f]!(x, y, t + i * 0.01)
+          const [vx, vy] = flows[f]!(x, y, t + i * 0.01, wide)
           tx += vx * w[f]!
           ty += vy * w[f]!
+        }
+        if (river > 0.001) {
+          // the river carries each mote along its own lane; speed is built into the flow
+          const [rx, ry] = riverFlow(x, y, t, wide, lane[i]!, width)
+          tx += (rx / speed[i]! - tx) * river
+          ty += (ry / speed[i]! - ty) * river
         }
         const d = i * 2
         drift[d] = drift[d]! + (tx * speed[i]! - drift[d]!) * 0.04
@@ -238,6 +288,13 @@ function build({ T, scene, camera, el, small }: SceneCtx) {
         if (hx < -8.5) hx = 8.5
         if (hy > 5.5) hy = -5.5
         if (hy < -5.5) hy = 5.5
+        // the river never stops: motes leaving at the far end re-enter where it begins
+        if (river > 0.5 && hx > 8.2) {
+          hx = -8.5
+          hy = riverY(hx, t, wide) + lane[i]! * width
+          pos[k] = hx
+          pos[k + 1] = hy
+        }
         home[k] = hx
         home[k + 1] = hy
         let gx = hx,
@@ -245,17 +302,30 @@ function build({ T, scene, camera, el, small }: SceneCtx) {
           gz = home[k + 2]!
         if (cur && i < FIG && form > 0.001) {
           let fx = 0,
-            fy = 0
+            fy = 0,
+            ws = 0
           for (let p = 0; p < cur.length; p++) {
-            fx += cur[p]![i * 2]! * fw[p]!
-            fy += cur[p]![i * 2 + 1]! * fw[p]!
+            const tp = cur[p]
+            if (!tp) continue
+            fx += tp[i * 2]! * fw[p]!
+            fy += tp[i * 2 + 1]! * fw[p]!
+            ws += fw[p]!
+          }
+          // a free-flowing phase (no target) lets the motes go with the current instead
+          const g = form * ws
+          if (ws > 0.001) {
+            fx /= ws
+            fy /= ws
+          } else {
+            fx = gx
+            fy = gy
           }
           // a slight shimmer so a figure stays alive while it holds
           fx += Math.sin(t * 1.3 + i) * 0.004
           fy += Math.cos(t * 1.1 + i * 1.7) * 0.004
-          gx += (fx - gx) * form
-          gy += (fy - gy) * form
-          gz += (0.4 - gz) * form
+          gx += (fx - gx) * g
+          gy += (fy - gy) * g
+          gz += (0.4 - gz) * g
         }
         for (let a = 0; a < 3; a++) {
           const v = vel[k + a]! * 0.9

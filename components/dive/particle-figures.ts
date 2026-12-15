@@ -55,8 +55,8 @@ const SLOTS: Record<string, { wide: Slot[]; small: Slot[] }> = {
 type Slot = { x: number; y: number; s: number }
 
 export type StageFigures = {
-  /** Per phase: an (x, y) target for each figure particle. */
-  targets: Float32Array[]
+  /** Per phase: an (x, y) target for each figure particle, or null for a free-flowing phase. */
+  targets: (Float32Array | null)[]
 }
 
 const place = (pts: Float32Array, slot: Slot, out: Float32Array, i: number, p: number) => {

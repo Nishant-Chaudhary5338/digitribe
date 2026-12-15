@@ -19,7 +19,18 @@ export function createNightSky(
   glow: InstanceType<T3['Texture']>,
   small: boolean
 ) {
-  const points = (pos: Float32Array, col: Float32Array, size: number, color = 0xffffff) => {
+  const mats: {
+    m: InstanceType<T3['Material']> & { color: InstanceType<T3['Color']> }
+    dark: number
+    light: number
+  }[] = []
+  const points = (
+    pos: Float32Array,
+    col: Float32Array,
+    size: number,
+    color = 0xffffff,
+    light = 0x1f7378
+  ) => {
     const geo = new T.BufferGeometry()
     geo.setAttribute('position', new T.BufferAttribute(pos, 3))
     geo.setAttribute('color', new T.BufferAttribute(col, 3))
@@ -34,6 +45,7 @@ export function createNightSky(
       blending: T.AdditiveBlending,
     })
     scene.add(new T.Points(geo, mat))
+    mats.push({ m: mat, dark: color, light })
     return mat
   }
 
@@ -77,31 +89,45 @@ export function createNightSky(
       blending: T.AdditiveBlending,
     })
     scene.add(new T.LineSegments(geo, lineMat))
+    mats.push({ m: lineMat, dark: 0xa8e6e8, light: 0x2a8287 })
     const sp = new Float32Array(starPos)
     const sc = new Float32Array(starCol)
     return {
       geo,
       segs: linePos.length / 6,
       lineMat,
-      core: points(sp, sc, 0.3),
-      halo: points(sp, sc, 1.1, 0x85ced1),
+      core: points(sp, sc, 0.3, 0xffffff, 0x0c3436),
+      halo: points(sp, sc, 1.1, 0x85ced1, 0x85ced1),
     }
   })
 
+  // dark mode: glowing light on the night; light mode: a printed star chart in deep aqua
+  let lightMode: boolean | null = null
+  const setMode = (light: boolean) => {
+    lightMode = light
+    for (const { m, dark, light: ink } of mats) {
+      m.color.set(light ? ink : dark)
+      m.blending = light ? T.NormalBlending : T.AdditiveBlending
+      m.needsUpdate = true
+    }
+  }
+
   return {
-    /** weights: one per phase; on: how present the night is (0 to 1). */
-    update(weights: number[], on: number, t: number) {
+    /** weights: one per phase; on: how present the sky is (0 to 1); light: light page mode. */
+    update(weights: number[], on: number, t: number, light: boolean) {
+      if (light !== lightMode) setMode(light)
+      const dim = light ? 0.6 : 1
       field.forEach((m, g) => {
-        m.opacity = on * (0.85 + 0.15 * Math.sin(t * (0.9 + g * 0.6) + g * 2.1))
+        m.opacity = on * dim * (0.85 + 0.15 * Math.sin(t * (0.9 + g * 0.6) + g * 2.1))
       })
       phases.forEach((p, i) => {
         const w = (weights[i] ?? 0) * on
         // the lines trace themselves in as the phase arrives
         p.geo.setDrawRange(0, Math.round(p.segs * smooth(0.05, 0.85, w)) * 2)
-        p.lineMat.opacity = w * 0.55
+        p.lineMat.opacity = w * (light ? 0.65 : 0.55)
         p.core.opacity = w
         p.core.size = 0.3 + Math.sin(t * 2 + i) * 0.03
-        p.halo.opacity = w * (0.42 + Math.sin(t * 1.3 + i) * 0.08)
+        p.halo.opacity = w * (light ? 0.3 : 0.42 + Math.sin(t * 1.3 + i) * 0.08)
       })
     },
   }
