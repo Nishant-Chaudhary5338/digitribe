@@ -1,7 +1,8 @@
 'use client'
 
 import { useThreeScene, type SceneCtx } from '@/components/scene/use-three-scene'
-import { activeStage, phaseWeights } from './dive-phase'
+import { activeStage, phaseWeights, stageProgress } from './dive-phase'
+import { figureTargets } from './particle-figures'
 import { FLOWS } from './particle-flows'
 
 /** A soft round glow, so points render as light rather than hard squares. */
@@ -24,7 +25,7 @@ function build({ T, scene, camera, el, small }: SceneCtx) {
   const track = (el.closest('[data-dive-track]') as HTMLElement) ?? el
 
   // Plankton: each particle has a drifting home, a position and a velocity
-  const N = small ? 420 : 900
+  const N = small ? 700 : 1400
   const home = new Float32Array(N * 3)
   const pos = new Float32Array(N * 3)
   const vel = new Float32Array(N * 3)
@@ -48,14 +49,28 @@ function build({ T, scene, camera, el, small }: SceneCtx) {
     const a = Math.min(1, b * 1.4)
     inkTint.set([1 - a * 0.77, 1 - a * 0.38, 1 - a * 0.36], i * 3)
   }
+  // the first FIG motes also form the Build figures: give them full, even brightness
+  const FIG = Math.round(N * 0.75)
+  for (let i = 0; i < FIG; i++) {
+    glowTint.set([0.86, 1, 1], i * 3)
+    inkTint.set([0.07, 0.38, 0.4], i * 3)
+  }
   tint.set(glowTint)
+  let figs: Float32Array[] | null = null
+  let figWide = innerWidth > 900
+  const loadFigs = () =>
+    void figureTargets('build', FIG, figWide).then((f) => {
+      figs = f
+    })
+  loadFigs()
+  let form = 0
   const pGeo = new T.BufferGeometry()
   pGeo.setAttribute('position', new T.BufferAttribute(pos, 3))
   pGeo.setAttribute('color', new T.BufferAttribute(tint, 3))
   const pMat = new T.PointsMaterial({
     vertexColors: true,
     map: glow,
-    size: small ? 0.075 : 0.06,
+    size: small ? 0.085 : 0.07,
     transparent: true,
     opacity: 0,
     depthWrite: false,
@@ -183,6 +198,10 @@ function build({ T, scene, camera, el, small }: SceneCtx) {
   return {
     update(t: number) {
       const wide = innerWidth > 900
+      if (wide !== figWide) {
+        figWide = wide
+        loadFigs()
+      }
 
       // plankton: follow the current of the stage in view, easing into each new one
       const vh = innerHeight
@@ -204,7 +223,7 @@ function build({ T, scene, camera, el, small }: SceneCtx) {
         pMat.blending = ink ? T.NormalBlending : T.AdditiveBlending
         pMat.needsUpdate = true
       }
-      pMat.opacity = (ink ? 0.75 : 0.9) * enter * (1 - on * 0.55)
+      pMat.opacity = (ink ? 1 : 0.9) * enter * (1 - on * 0.55)
       bMat.opacity = ink ? 0 : 0.07 * enter * (1 - on)
       for (let i = 0; i < B; i++) {
         const k = i * 3
@@ -213,6 +232,12 @@ function build({ T, scene, camera, el, small }: SceneCtx) {
         if (bPos[k + 1]! > 4.5) bPos[k + 1] = -4.5
       }
       bGeo.attributes.position!.needsUpdate = true
+      // Build figures: gather while the Build stage holds the screen, morph between its phases
+      const build = stages.find((st) => st.dataset.stage === 'build')
+      const br = build?.getBoundingClientRect()
+      const holding = !!br && br.top < vh * 0.35 && br.bottom > vh * 0.65
+      form += ((holding && figs ? 1 : 0) - form) * 0.035
+      const fw = figs && build ? phaseWeights(stageProgress(build), figs.length) : []
       for (let i = 0; i < N; i++) {
         const k = i * 3
         const x = home[k]!,
@@ -236,10 +261,28 @@ function build({ T, scene, camera, el, small }: SceneCtx) {
         if (hy < -5.5) hy = 5.5
         home[k] = hx
         home[k + 1] = hy
+        let gx = hx,
+          gy = hy,
+          gz = home[k + 2]!
+        if (figs && i < FIG && form > 0.001) {
+          let fx = 0,
+            fy = 0
+          for (let p = 0; p < figs.length; p++) {
+            fx += figs[p]![i * 2]! * fw[p]!
+            fy += figs[p]![i * 2 + 1]! * fw[p]!
+          }
+          // a slight shimmer so a figure stays alive while it holds
+          fx += Math.sin(t * 1.3 + i) * 0.012
+          fy += Math.cos(t * 1.1 + i * 1.7) * 0.012
+          gx += (fx - gx) * form
+          gy += (fy - gy) * form
+          gz += (0.4 - gz) * form
+        }
         for (let a = 0; a < 3; a++) {
           const v = vel[k + a]! * 0.9
           vel[k + a] = v
-          pos[k + a] = pos[k + a]! + v + (home[k + a]! - pos[k + a]!) * 0.05
+          const goal = a === 0 ? gx : a === 1 ? gy : gz
+          pos[k + a] = pos[k + a]! + v + (goal - pos[k + a]!) * 0.06
         }
       }
       pGeo.attributes.position!.needsUpdate = true

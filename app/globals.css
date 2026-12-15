@@ -222,16 +222,6 @@ body {
     linear-gradient(180deg, #2f6f72, #0c3436 85%, #237a7e);
 }
 
-/* Build showcase frame: white on the light page, near-black on the dark one */
-.build-frame {
-  background: #ffffff;
-  box-shadow: 0 40px 80px -30px rgba(12, 52, 54, 0.35), 0 0 0 1px rgba(12, 52, 54, 0.08);
-}
-[data-mode='dark'] .build-frame {
-  background: #141c1d;
-  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.08);
-}
-
 /* Bindu mark: coral, the opposite of the water, so it stands out without being aqua */
 .bindu-mark { stroke: var(--brand-mark, currentColor); }
 .bindu-dot { fill: var(--brand-mark, currentColor); }
