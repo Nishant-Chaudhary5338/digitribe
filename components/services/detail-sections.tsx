@@ -1,3 +1,4 @@
+import { ArrowRight } from 'lucide-react'
 import Link from 'next/link'
 import { Container, Headline, Label, Section } from '@/components/site/section'
 import { getCase } from '@/lib/content/cases'
@@ -99,8 +100,11 @@ export function RelatedWork({ caseSlug }: { caseSlug: string }) {
             <p className="mt-2">{c.headline.join(' ')}</p>
             <span className="text-ink mt-5 inline-block font-semibold">
               Read the case study{' '}
-              <span aria-hidden="true" className="inline-block transition-transform group-hover:translate-x-1">
-                →
+              <span
+                aria-hidden="true"
+                className="inline-block transition-transform group-hover:translate-x-1"
+              >
+                <ArrowRight aria-hidden="true" className="size-4" />
               </span>
             </span>
           </Link>

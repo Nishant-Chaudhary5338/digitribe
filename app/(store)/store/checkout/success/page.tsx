@@ -5,7 +5,7 @@
  */
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { MailCheck } from 'lucide-react'
+import { ArrowLeft, MailCheck } from 'lucide-react'
 import { notFound } from 'next/navigation'
 import { storeIsLive } from '../../../../../lib/store/launch'
 
@@ -33,9 +33,9 @@ export default function CheckoutSuccessPage() {
       </p>
       <Link
         href="/store"
-        className="mt-8 font-mono text-[13px] text-[var(--color-accent-text)] hover:underline"
+        className="mt-8 inline-flex items-center gap-2 font-mono text-[13px] text-[var(--color-accent-text)] hover:underline"
       >
-        ← Back to the store
+        <ArrowLeft aria-hidden="true" className="size-4" /> Back to the store
       </Link>
     </main>
   )

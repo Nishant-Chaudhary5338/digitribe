@@ -1,3 +1,4 @@
+import { ArrowRight } from 'lucide-react'
 import Link from 'next/link'
 import { Container, Headline, Label, Section } from '@/components/site/section'
 import { ContactForm } from '@/components/forms/contact-form'
@@ -16,9 +17,13 @@ export function ContactWays() {
         <ul className="mt-12 grid gap-5 md:grid-cols-[1.3fr_1fr_1fr]">
           <li data-reveal>
             <Link href="/audit" className={`${CARD} bg-aqua text-night hover:bg-[#a6dfe1]`}>
-              <h2 className="text-night text-2xl font-bold tracking-[-0.03em]">Book a free audit</h2>
+              <h2 className="text-night text-2xl font-bold tracking-[-0.03em]">
+                Book a free audit
+              </h2>
               <p className="mt-3 flex-1">The fastest way to see how we work.</p>
-              <span className="mt-8 text-sm font-semibold">Pick a time →</span>
+              <span className="mt-8 text-sm font-semibold">
+                Pick a time <ArrowRight aria-hidden="true" className="inline size-[1em]" />
+              </span>
             </Link>
           </li>
           <li data-reveal>
@@ -27,7 +32,9 @@ export function ContactWays() {
               className={`${CARD} bg-surface border-line hover:border-aqua-text border`}
             >
               <h2 className="text-ink text-xl font-semibold">Send a project brief</h2>
-              <p className="text-body mt-3 flex-1">For a bigger project you already have in mind.</p>
+              <p className="text-body mt-3 flex-1">
+                For a bigger project you already have in mind.
+              </p>
               <span className="text-ink mt-8 text-sm font-semibold">Fill the brief ↓</span>
             </a>
           </li>
@@ -38,7 +45,9 @@ export function ContactWays() {
             >
               <h2 className="text-ink text-xl font-semibold">Email us</h2>
               <p className="text-body mt-3 flex-1 break-words">{CONTACT_EMAIL}</p>
-              <span className="text-ink mt-8 text-sm font-semibold">Say hello →</span>
+              <span className="text-ink mt-8 text-sm font-semibold">
+                Say hello <ArrowRight aria-hidden="true" className="inline size-[1em]" />
+              </span>
             </a>
           </li>
         </ul>
@@ -58,7 +67,10 @@ export function ContactBrief() {
             We read every submission and reply within one business day.
           </p>
         </div>
-        <div data-reveal className="bg-surface border-line rounded-[var(--radius-xl)] border p-6 lg:p-10">
+        <div
+          data-reveal
+          className="bg-surface border-line rounded-[var(--radius-xl)] border p-6 lg:p-10"
+        >
           <ContactForm />
         </div>
       </Container>

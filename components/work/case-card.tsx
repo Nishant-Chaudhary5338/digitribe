@@ -1,3 +1,4 @@
+import { ArrowUpRight } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { Chip } from '@/components/site/section'
@@ -7,7 +8,7 @@ export function CaseCard({ c, i }: { c: (typeof CASES)[number]; i: number }) {
   return (
     <Link
       href={`/work/${c.slug}`}
-      className="group block overflow-hidden lg:sticky rounded-[var(--radius-xl)] text-white shadow-[0_40px_80px_-40px_rgba(12,52,54,0.6)]"
+      className="group block overflow-hidden rounded-[var(--radius-xl)] text-white shadow-[0_40px_80px_-40px_rgba(12,52,54,0.6)] lg:sticky"
       style={{
         top: `calc(88px + ${i * 24}px)`,
         background: `linear-gradient(140deg, ${c.brand.from}, ${c.brand.to})`,
@@ -32,7 +33,7 @@ export function CaseCard({ c, i }: { c: (typeof CASES)[number]; i: number }) {
           <span className="mt-2 inline-flex items-center gap-2 text-sm font-semibold">
             View the case
             <span className="group-hover:border-aqua group-hover:bg-aqua group-hover:text-night grid size-9 place-items-center rounded-full border border-white/40 transition-all duration-500 group-hover:rotate-45">
-              ↗
+              <ArrowUpRight aria-hidden="true" className="size-4" />
             </span>
           </span>
         </div>

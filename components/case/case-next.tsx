@@ -1,3 +1,4 @@
+import { ArrowRight } from 'lucide-react'
 import Link from 'next/link'
 import { Container, Label, Section } from '@/components/site/section'
 import type { CaseStudy } from '@/lib/content/cases'
@@ -18,7 +19,7 @@ export function CaseNext({ next }: { next: CaseStudy }) {
               aria-hidden="true"
               className="transition-transform duration-300 group-hover:translate-x-1"
             >
-              →
+              <ArrowRight aria-hidden="true" className="size-4" />
             </span>
           </span>
         </Link>

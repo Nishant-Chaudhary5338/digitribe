@@ -1,5 +1,6 @@
 'use client'
 
+import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { useRef } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -193,7 +194,7 @@ export function Reel({ frames, hint }: { frames: ReelFrame[]; hint: string }) {
             aria-label="Spin the reel left"
             className="grid size-10 place-items-center rounded-full border border-current/25 hover:bg-white/10"
           >
-            ←
+            <ArrowLeft aria-hidden="true" className="size-4" />
           </button>
           <button
             type="button"
@@ -201,7 +202,7 @@ export function Reel({ frames, hint }: { frames: ReelFrame[]; hint: string }) {
             aria-label="Spin the reel right"
             className="grid size-10 place-items-center rounded-full border border-current/25 hover:bg-white/10"
           >
-            →
+            <ArrowRight aria-hidden="true" className="size-4" />
           </button>
         </div>
       </div>

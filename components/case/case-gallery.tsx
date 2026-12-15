@@ -1,5 +1,6 @@
 'use client'
 
+import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { useRef } from 'react'
 import Image from 'next/image'
 import { Container, Headline, Label, Section } from '@/components/site/section'
@@ -43,7 +44,7 @@ export function CaseGallery({ shots }: { shots: CaseStudy['gallery'] }) {
               onClick={() => scrollBy(-1)}
               className={ARROW}
             >
-              <span aria-hidden="true">←</span>
+              <ArrowLeft aria-hidden="true" className="size-[1em]" />
             </button>
             <button
               type="button"
@@ -51,7 +52,7 @@ export function CaseGallery({ shots }: { shots: CaseStudy['gallery'] }) {
               onClick={() => scrollBy(1)}
               className={ARROW}
             >
-              <span aria-hidden="true">→</span>
+              <ArrowRight aria-hidden="true" className="size-[1em]" />
             </button>
           </div>
         </div>

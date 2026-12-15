@@ -1,3 +1,4 @@
+import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import Link from 'next/link'
 import { cn } from '@/lib/utils/cn'
 import { Magnetic } from './magnetic'
@@ -33,7 +34,7 @@ export function Button({ href, children, variant = 'aqua', className, external }
         )}
       >
         {children}
-        <span aria-hidden="true">→</span>
+        <ArrowRight aria-hidden="true" className="size-[1em]" />
       </Link>
     )
   }
@@ -49,10 +50,10 @@ export function Button({ href, children, variant = 'aqua', className, external }
           className={cn('relative grid w-11 place-items-center overflow-hidden rounded-md', face)}
         >
           <span className="transition-transform duration-300 ease-out group-hover:translate-x-8 group-hover:-translate-y-8">
-            ↗
+            <ArrowUpRight aria-hidden="true" className="size-4" />
           </span>
           <span className="absolute inset-0 grid -translate-x-8 translate-y-8 place-items-center transition-transform duration-300 ease-out group-hover:translate-x-0 group-hover:translate-y-0">
-            ↗
+            <ArrowUpRight aria-hidden="true" className="size-4" />
           </span>
         </span>
       </Link>

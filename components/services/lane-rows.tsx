@@ -1,3 +1,4 @@
+import { ArrowRight } from 'lucide-react'
 import Link from 'next/link'
 import { Container, Headline, Label, Section, type Depth } from '@/components/site/section'
 import { LANE_META, type Lane } from '@/lib/content/services'
@@ -23,12 +24,12 @@ export function toRow(s: Service): LaneRow {
   }
 }
 
-const ROW = 'border-line grid items-center gap-x-8 gap-y-2 border-t py-7 md:grid-cols-[3rem_1.2fr_1fr_2.5rem]'
+const ROW =
+  'border-line grid items-center gap-x-8 gap-y-2 border-t py-7 md:grid-cols-[1.3fr_1fr_2.5rem]'
 
-function RowBody({ row, n }: { row: LaneRow; n: number }) {
+function RowBody({ row }: { row: LaneRow }) {
   return (
     <>
-      <span className="font-mono text-sm">{String(n).padStart(2, '0')}</span>
       <span>
         <span className="text-ink block text-xl font-bold tracking-[-0.02em]">{row.name}</span>
         <span className="mt-1 block max-w-[52ch]">{row.oneLiner}</span>
@@ -41,21 +42,13 @@ function RowBody({ row, n }: { row: LaneRow; n: number }) {
         aria-hidden="true"
         className="border-line grid size-10 place-items-center rounded-full border text-lg transition-transform group-hover:translate-x-1 md:justify-self-end"
       >
-        {row.href ? '→' : ''}
+        {row.href ? <ArrowRight aria-hidden="true" className="size-4" /> : null}
       </span>
     </>
   )
 }
 
-export function LaneSection({
-  lane,
-  rows,
-  depth,
-}: {
-  lane: Lane
-  rows: LaneRow[]
-  depth: Depth
-}) {
+export function LaneSection({ lane, rows, depth }: { lane: Lane; rows: LaneRow[]; depth: Depth }) {
   const meta = LANE_META[lane]
   return (
     <Section depth={depth} id={meta.id} label={meta.label}>
@@ -65,15 +58,21 @@ export function LaneSection({
           <Headline light={meta.light} bold={meta.bold} />
         </div>
         <ul className="border-line mt-12 border-b" data-reveal>
-          {rows.map((row, i) => (
+          {rows.map((row) => (
             <li key={row.name}>
               {row.href ? (
-                <Link href={row.href} className={cn(ROW, 'group hover:bg-[color-mix(in_oklab,currentColor_5%,transparent)]')}>
-                  <RowBody row={row} n={i + 1} />
+                <Link
+                  href={row.href}
+                  className={cn(
+                    ROW,
+                    'group hover:bg-[color-mix(in_oklab,currentColor_5%,transparent)]'
+                  )}
+                >
+                  <RowBody row={row} />
                 </Link>
               ) : (
                 <div className={ROW}>
-                  <RowBody row={row} n={i + 1} />
+                  <RowBody row={row} />
                 </div>
               )}
             </li>

@@ -1,3 +1,4 @@
+import { ArrowRight } from 'lucide-react'
 import Link from 'next/link'
 import { Container } from '@/components/site/section'
 import type { DiveStage as StageData } from '@/lib/content/home'
@@ -96,7 +97,7 @@ export function DiveStage({ s }: { s: StageData }) {
                     onPage ? 'bg-[var(--aqua-text)] text-[var(--bg)]' : 'bg-white text-[#0c3436]'
                   )}
                 >
-                  {s.link.label} <span aria-hidden="true">→</span>
+                  {s.link.label} <ArrowRight aria-hidden="true" className="size-[1em]" />
                 </Link>
               ) : null}
             </div>

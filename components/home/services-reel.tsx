@@ -1,3 +1,4 @@
+import { ArrowRight } from 'lucide-react'
 import Link from 'next/link'
 import { Reel } from '@/components/scene/reel'
 import { Container } from '@/components/site/section'
@@ -32,7 +33,11 @@ export function ServicesReel() {
                   key={tag}
                   className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 font-mono text-xs tracking-[0.06em] text-white/85 uppercase"
                 >
-                  <span aria-hidden="true" className="size-2 rounded-full" style={{ background: accent }} />
+                  <span
+                    aria-hidden="true"
+                    className="size-2 rounded-full"
+                    style={{ background: accent }}
+                  />
                   {tag}
                 </li>
               ))}
@@ -42,7 +47,7 @@ export function ServicesReel() {
             href="/services"
             className="inline-flex items-center gap-2 border-b-[1.5px] border-current pb-0.5 text-sm font-semibold transition-[gap] hover:gap-3"
           >
-            All services and prices <span aria-hidden="true">→</span>
+            All services and prices <ArrowRight aria-hidden="true" className="size-[1em]" />
           </Link>
         </div>
         <div className="-mx-[var(--gutter)] mt-12 lg:mx-0">
