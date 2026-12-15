@@ -103,8 +103,8 @@
 
   --font-display: var(--font-inter-tight, system-ui, sans-serif);
   --font-body: var(--font-inter-tight, system-ui, sans-serif);
-  --font-mono: var(--font-ibm-plex-mono, ui-monospace, monospace);
-  --font-accent: var(--font-fraunces, Georgia, serif);
+  --font-mono: var(--font-jetbrains-mono, ui-monospace, monospace);
+  --font-accent: var(--font-bricolage, system-ui, sans-serif);
 
   --radius-theme-sm: 8px;
   --radius-theme-md: 16px;
@@ -168,63 +168,6 @@
   /* Founder dot gradients — Studio: riso pink / electric blue */
   --founder-dot-1: linear-gradient(135deg, #f5356f, #cc0055);
   --founder-dot-2: linear-gradient(135deg, #2438c7, #1225a0);
-}
-
-/* ─── Garden theme (SaaS / Botanical) ─── */
-[data-theme='garden'] {
-  /* Surfaces */
-  --color-bg-page: #f0e6ce;
-  --color-bg-card: rgba(255, 251, 240, 0.65);
-  --color-bg-card-alt: #f8f1dc;
-  --color-bg-inverse: #2d2418;
-
-  /* Text */
-  --color-text-primary: #241200; /* Deep brown — carries body text, ≥7:1 on paper */
-  --color-text-body: #3a3028;
-  --color-text-muted: #4d6040; /* Darkened: 5.6:1 on oat bg — WCAG AA */
-  --color-text-on-inverse: #f0e6ce;
-
-  /* Accents */
-  --color-accent: #be6443; /* Terracotta — accent only, never body text */
-  --color-accent-soft: #e8c9b0;
-  --color-secondary: #6e8060;
-  --color-tertiary: #ffcd55;
-  --color-quaternary: #6b3e5c;
-
-  /* Semantic */
-  --color-success: #5c6e54;
-  --color-warning: #c5704f;
-  --color-error: #a8443d;
-
-  /* Borders */
-  --color-border: rgba(45, 36, 24, 0.12);
-  --color-border-strong: rgba(45, 36, 24, 0.3);
-  --color-border-decorative: rgba(45, 36, 24, 0.3);
-
-  /* Typography */
-  --font-display: var(--font-fraunces, 'Fraunces', Georgia, serif);
-  --font-body: var(--font-inter-tight, 'Inter Tight', system-ui, sans-serif);
-  --font-mono: var(--font-ibm-plex-mono, 'IBM Plex Mono', ui-monospace, monospace);
-  --font-accent: var(--font-fraunces, 'Fraunces', Georgia, serif);
-
-  /* Layout */
-  --radius-theme-sm: 8px;
-  --radius-theme-md: 16px;
-  --radius-theme-lg: 24px;
-  --radius-theme-xl: 32px;
-  --radius-theme-pill: 999px;
-  --shadow-card: 0 5px 20px rgba(45, 36, 24, 0.06);
-  --shadow-cta: 0 5px 0 var(--color-text-primary);
-
-  /* Decorative */
-  --grain: none;
-  /* Subtle paper-fiber wash — warm oat reads as stock, not flat fill */
-  --grain-page: radial-gradient(circle at 1px 1px, rgba(45, 36, 24, 0.045) 1px, transparent 1.6px);
-  --grain-page-size: 7px 7px;
-
-  /* Founder dot gradients — Garden: terracotta / sage */
-  --founder-dot-1: linear-gradient(135deg, #be6443, #a35538);
-  --founder-dot-2: linear-gradient(135deg, #6e8060, #5c6e54);
 }
 
 /* ─── Store theme ("Quiet Modern" — monochrome zinc, dark-default, one accent) ─── */
@@ -317,8 +260,7 @@ body {
 }
 
 /* When a theme wrapper is present, its background fills the page */
-[data-theme='studio'],
-[data-theme='garden'] {
+[data-theme='studio'] {
   min-height: 100svh;
 }
 
@@ -375,20 +317,6 @@ body {
 [data-theme='studio'] .btn-primary:hover {
   box-shadow: 4px 4px 0 var(--color-secondary);
   transform: translate(3px, 3px);
-}
-
-/* ─── Garden: Primary CTA button ─── */
-[data-theme='garden'] .btn-primary {
-  border-radius: 999px;
-  box-shadow: 0 5px 0 var(--color-text-primary);
-  border: none;
-  transition:
-    box-shadow var(--duration-fast),
-    transform var(--duration-fast);
-}
-[data-theme='garden'] .btn-primary:hover {
-  transform: translateY(2px);
-  box-shadow: 0 3px 0 var(--color-text-primary);
 }
 
 /* ─── Halftone grain (Studio only) ─── */

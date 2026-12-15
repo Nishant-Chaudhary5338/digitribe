@@ -12,7 +12,6 @@ interface FoundersGridProps {
 
 // Uses theme color tokens — accent, secondary, and bg-inverse per theme.
 // Studio:  pink / electric blue / navy
-// Garden:  terracotta / sage / deep brown
 const FOUNDER_DOT_STYLES = [
   { borderRadius: '60% 50% 60% 50%', background: 'var(--color-accent)' },
   { borderRadius: '50% 60% 50% 60%', background: 'var(--color-secondary)' },

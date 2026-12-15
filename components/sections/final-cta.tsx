@@ -9,16 +9,14 @@ import { useTheme } from '@/components/theme-provider'
 const DELIVERABLE =
   '// 15 min → a Loom walkthrough + a prioritized punch list within 24h. Yours to keep.'
 
-const HEADLINE: Record<'studio' | 'garden' | 'neutral', string> = {
+const HEADLINE: Record<'studio' | 'neutral', string> = {
   studio: 'Stop coordinating between vendors.',
-  garden: 'One studio. Build, growth, and the AI in between.',
   neutral: 'Ready to stop coordinating between vendors?',
 }
 
 export function FinalCTA() {
   const theme = useTheme()
   const isStudio = theme === 'studio'
-  const isGarden = theme === 'garden'
 
   return (
     <section
@@ -47,9 +45,7 @@ export function FinalCTA() {
               style={{
                 width: isStudio ? 3 : 2,
                 height: isStudio ? 40 : 32,
-                background: isGarden
-                  ? 'linear-gradient(to bottom, transparent, var(--color-accent))'
-                  : 'var(--color-accent)',
+                background: 'var(--color-accent)',
               }}
             />
 
@@ -59,8 +55,6 @@ export function FinalCTA() {
                 fontFamily: 'var(--font-display)',
                 fontSize: 'var(--display-sm)',
                 fontWeight: isStudio ? 800 : undefined,
-                fontStyle: isGarden ? 'italic' : undefined,
-                fontVariationSettings: isGarden ? "'opsz' 144, 'SOFT' 100, 'wght' 500" : undefined,
                 letterSpacing: 'var(--tracking-display)',
                 lineHeight: 'var(--leading-tight)',
                 color: 'var(--color-text-on-inverse)',

@@ -44,12 +44,12 @@ export default function DTCHomePage() {
 
   return (
     <>
-      <Seam theme="studio" />
+      <Seam />
       <HeroHome />
       <TrustStrip />
       <TwoAnchors />
-      <ProblemStatement theme="studio" />
-      <AICallout theme="studio" />
+      <ProblemStatement />
+      <AICallout />
       <ProcessSteps />
       <FoundersGrid variant="compact" />
       <FinalCTA />

@@ -1,12 +1,6 @@
 import { Reveal } from '@/components/primitives/reveal'
 import { Container } from '@/components/layout/container'
 
-type Theme = 'studio' | 'garden'
-
-interface ProblemStatementProps {
-  theme?: Theme
-}
-
 /** DTC "Studio" — a hard, split editorial layout: label rail left, prose right. */
 function StudioProblem() {
   return (
@@ -96,88 +90,6 @@ function StudioProblem() {
   )
 }
 
-/** SaaS "Garden" — editorial: a Fraunces pull-quote, two-column body, italic pivot. */
-function GardenProblem() {
-  return (
-    <section
-      style={{ background: 'var(--color-bg-card-alt)', paddingBlock: 'var(--space-section-lg)' }}
-    >
-      <Container>
-        <Reveal>
-          <div className="mx-auto" style={{ maxWidth: 'var(--measure)' }}>
-            <span
-              className="mb-6 block"
-              style={{
-                fontFamily: 'var(--font-accent)',
-                fontStyle: 'italic',
-                fontVariationSettings: "'opsz' 24, 'wght' 500",
-                fontSize: '1rem',
-                color: 'var(--color-text-muted)',
-              }}
-            >
-              — the problem
-            </span>
-            <p
-              className="mb-10"
-              style={{
-                fontFamily: 'var(--font-display)',
-                fontVariationSettings: "'opsz' 144, 'SOFT' 100, 'wght' 400",
-                fontSize: 'var(--display-md)',
-                lineHeight: 1.08,
-                letterSpacing: 'var(--tracking-tight)',
-                color: 'var(--color-text-primary)',
-              }}
-            >
-              You need a product-grade presence before the raise — and someone who speaks both{' '}
-              <span style={{ fontStyle: 'italic', color: 'var(--color-accent)' }}>
-                engineering and growth.
-              </span>
-            </p>
-
-            <div className="mb-10 gap-8 sm:columns-2" style={{ color: 'var(--color-text-body)' }}>
-              <p className="mb-4 text-base leading-relaxed">
-                Most founders end up stitching a designer, a dev shop, and a marketer together, then
-                doing the project management themselves. The site doesn&apos;t match the story the
-                marketing tells.
-              </p>
-              <p className="text-base leading-relaxed">
-                The build can&apos;t keep up with the roadmap. Every handoff is a place for the
-                message — and the momentum — to leak out.
-              </p>
-            </div>
-
-            <hr
-              style={{
-                border: 'none',
-                borderTop: '1px solid var(--color-border)',
-                margin: '0 0 2.5rem',
-              }}
-            />
-
-            <p
-              className="mb-5"
-              style={{
-                fontFamily: 'var(--font-display)',
-                fontStyle: 'italic',
-                fontVariationSettings: "'opsz' 144, 'SOFT' 100, 'wght' 500",
-                fontSize: 'var(--display-sm)',
-                letterSpacing: 'var(--tracking-tight)',
-                color: 'var(--color-accent)',
-              }}
-            >
-              So we made it one team.
-            </p>
-            <p className="text-lg leading-relaxed" style={{ color: 'var(--color-text-body)' }}>
-              Engineering, growth, and AI under one roof — senior people who own their lane and talk
-              to each other daily. You get a partner, not a vendor stack.
-            </p>
-          </div>
-        </Reveal>
-      </Container>
-    </section>
-  )
-}
-
-export function ProblemStatement({ theme = 'studio' }: ProblemStatementProps) {
-  return theme === 'garden' ? <GardenProblem /> : <StudioProblem />
+export function ProblemStatement() {
+  return <StudioProblem />
 }

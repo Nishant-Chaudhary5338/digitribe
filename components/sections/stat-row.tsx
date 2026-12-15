@@ -1,7 +1,5 @@
 import * as React from 'react'
 
-type StatRowTheme = 'studio' | 'garden'
-
 interface Stat {
   num: string
   label: string
@@ -9,7 +7,6 @@ interface Stat {
 
 export interface StatRowProps {
   stats: Stat[]
-  theme: StatRowTheme
 }
 
 const STUDIO_NUM_COLORS = [
@@ -59,41 +56,6 @@ function StudioStatRow({ stats }: { stats: Stat[] }) {
   )
 }
 
-function GardenStatRow({ stats }: { stats: Stat[] }) {
-  return (
-    <div
-      className="grid grid-cols-1 gap-6 border-t pt-9 sm:grid-cols-3"
-      style={{ borderTopStyle: 'dashed', borderTopColor: 'var(--color-border-decorative)' }}
-    >
-      {stats.map((stat, index) => {
-        const isLast = index === stats.length - 1
-        return (
-          <div key={stat.label} className="flex flex-col gap-1.5">
-            <span
-              style={{
-                fontFamily: 'var(--font-display)',
-                fontStyle: 'italic',
-                fontVariationSettings: "'opsz' 144, 'SOFT' 80, 'wght' 500",
-                fontSize: isLast ? '2rem' : '2.75rem',
-                color: 'var(--color-accent)',
-                lineHeight: 1,
-                letterSpacing: '-0.02em',
-              }}
-            >
-              {stat.num}
-            </span>
-            <span
-              style={{ fontSize: '0.8125rem', color: 'var(--color-text-body)', fontWeight: 500 }}
-            >
-              {stat.label}
-            </span>
-          </div>
-        )
-      })}
-    </div>
-  )
-}
-
-export function StatRow({ stats, theme }: StatRowProps) {
-  return theme === 'studio' ? <StudioStatRow stats={stats} /> : <GardenStatRow stats={stats} />
+export function StatRow({ stats }: StatRowProps) {
+  return <StudioStatRow stats={stats} />
 }

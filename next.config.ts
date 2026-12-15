@@ -60,11 +60,9 @@ const nextConfig: NextConfig = {
         destination: '/about',
         permanent: false,
       },
-      // The DTC/SaaS split is retired -- the DTC variant is now the site itself.
+      // The DTC variant is now the site itself; old /dtc links keep working. /saas is retired (404).
       { source: '/dtc', destination: '/', permanent: true },
       { source: '/dtc/:path*', destination: '/:path*', permanent: true },
-      { source: '/saas', destination: '/', permanent: true },
-      { source: '/saas/:path*', destination: '/:path*', permanent: true },
     ]
   },
 }

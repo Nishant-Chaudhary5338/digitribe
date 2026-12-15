@@ -4,10 +4,6 @@ import * as React from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import { Container } from '@/components/layout/container'
 
-export interface AICalloutProps {
-  theme: 'studio' | 'garden'
-}
-
 /** Matches the `--easing-out` token: cubic-bezier(0.22, 1, 0.36, 1). */
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1]
 
@@ -55,13 +51,10 @@ const SCRIPT: readonly ScriptLine[] = [
 const SUMMARY =
   'An illustration of an AI agent reading ad performance and proposing a landing-page variant — build and growth in one loop.'
 
-/** Per-line reveal cadence. Studio is snappy; Garden is deliberate. */
-const TIMING = {
-  studio: { stagger: 0.45, lineDuration: 0.15, holdAtEnd: 1.4 },
-  garden: { stagger: 0.6, lineDuration: 0.6, holdAtEnd: 1.6 },
-} as const
+/** Per-line reveal cadence. */
+const TIMING = { stagger: 0.45, lineDuration: 0.15, holdAtEnd: 1.4 } as const
 
-function useScriptCycle(theme: AICalloutProps['theme'], reduced: boolean, paused: boolean) {
+function useScriptCycle(reduced: boolean, paused: boolean) {
   const [visibleCount, setVisibleCount] = React.useState(reduced ? SCRIPT.length : 0)
 
   React.useEffect(() => {
@@ -71,7 +64,7 @@ function useScriptCycle(theme: AICalloutProps['theme'], reduced: boolean, paused
     }
     if (paused) return
 
-    const { stagger, holdAtEnd } = TIMING[theme]
+    const { stagger, holdAtEnd } = TIMING
     let cancelled = false
     const timers: ReturnType<typeof setTimeout>[] = []
 
@@ -98,14 +91,9 @@ function useScriptCycle(theme: AICalloutProps['theme'], reduced: boolean, paused
       cancelled = true
       timers.forEach(clearTimeout)
     }
-  }, [theme, reduced, paused])
+  }, [reduced, paused])
 
   return reduced ? SCRIPT.length : visibleCount
-}
-
-function laneAccent(theme: AICalloutProps['theme']): string {
-  // Studio AI lane = electric blue; Garden AI lane = plum (quaternary).
-  return theme === 'studio' ? 'var(--color-secondary)' : 'var(--color-quaternary)'
 }
 
 function BlinkingCursor({ color }: { color: string }) {
@@ -130,46 +118,36 @@ function BlinkingCursor({ color }: { color: string }) {
 function ScriptRow({
   line,
   visible,
-  theme,
   accent,
   duration,
 }: {
   line: ScriptLine
   visible: boolean
-  theme: AICalloutProps['theme']
   accent: string
   duration: number
 }) {
-  const isStudio = theme === 'studio'
   const highlight = line.active && visible
-  const textColor =
-    line.kind === 'done'
-      ? accent
-      : isStudio
-        ? 'var(--color-text-on-inverse)'
-        : 'var(--color-text-body)'
+  const textColor = line.kind === 'done' ? accent : 'var(--color-text-on-inverse)'
 
   return (
     <motion.div
       initial={false}
-      animate={{ opacity: visible ? 1 : 0, y: visible ? 0 : isStudio ? 0 : 4 }}
+      animate={{ opacity: visible ? 1 : 0, y: 0 }}
       transition={{ duration, ease: EASE }}
       style={{
         display: 'flex',
         alignItems: 'baseline',
         gap: 8,
-        paddingTop: isStudio ? 2 : 5,
-        paddingBottom: isStudio ? 2 : 5,
+        paddingTop: 2,
+        paddingBottom: 2,
         paddingLeft: 12 + line.depth * 18,
         paddingRight: 12,
         background: highlight
-          ? isStudio
-            ? 'color-mix(in oklab, var(--color-secondary) 16%, transparent)'
-            : 'color-mix(in oklab, var(--color-quaternary) 10%, transparent)'
+          ? 'color-mix(in oklab, var(--color-secondary) 16%, transparent)'
           : 'transparent',
         borderLeft: highlight ? `2px solid ${accent}` : '2px solid transparent',
         fontFamily: 'var(--font-mono)',
-        fontSize: isStudio ? '0.8125rem' : '0.875rem',
+        fontSize: '0.8125rem',
         lineHeight: 1.5,
       }}
     >
@@ -239,12 +217,11 @@ function StudioChrome({ accent }: { accent: string }) {
   )
 }
 
-export function AICallout({ theme }: AICalloutProps) {
+export function AICallout() {
   const reduced = useReducedMotion() ?? false
   const [paused, setPaused] = React.useState(false)
-  const visibleCount = useScriptCycle(theme, reduced, paused)
-  const accent = laneAccent(theme)
-  const isStudio = theme === 'studio'
+  const visibleCount = useScriptCycle(reduced, paused)
+  const accent = 'var(--color-secondary)'
 
   const hoverHandlers = {
     onMouseEnter: () => setPaused(true),
@@ -260,9 +237,8 @@ export function AICallout({ theme }: AICalloutProps) {
           key={i}
           line={line}
           visible={i < visibleCount}
-          theme={theme}
           accent={accent}
-          duration={isStudio ? TIMING.studio.lineDuration : TIMING.garden.lineDuration}
+          duration={TIMING.lineDuration}
         />
       ))}
     </>
@@ -280,35 +256,20 @@ export function AICallout({ theme }: AICalloutProps) {
         <p className="sr-only">{SUMMARY}</p>
 
         <div className="mb-8 max-w-xl">
-          {isStudio ? (
-            <span
-              className="mb-4 inline-block"
-              style={{
-                fontFamily: 'var(--font-mono)',
-                fontSize: '0.7rem',
-                letterSpacing: '0.12em',
-                textTransform: 'uppercase',
-                color: accent,
-                border: `1.5px solid ${accent}`,
-                padding: '5px 10px',
-              }}
-            >
-              /// the differentiator — live
-            </span>
-          ) : (
-            <span
-              className="mb-3 block"
-              style={{
-                fontFamily: 'var(--font-accent)',
-                fontStyle: 'italic',
-                fontVariationSettings: "'opsz' 24, 'wght' 500",
-                fontSize: '1rem',
-                color: accent,
-              }}
-            >
-              — the part that feels like the future
-            </span>
-          )}
+          <span
+            className="mb-4 inline-block"
+            style={{
+              fontFamily: 'var(--font-mono)',
+              fontSize: '0.7rem',
+              letterSpacing: '0.12em',
+              textTransform: 'uppercase',
+              color: accent,
+              border: `1.5px solid ${accent}`,
+              padding: '5px 10px',
+            }}
+          >
+            /// the differentiator — live
+          </span>
           <h2
             style={{
               fontFamily: 'var(--font-display)',
@@ -316,87 +277,54 @@ export function AICallout({ theme }: AICalloutProps) {
               lineHeight: 'var(--leading-tight)',
               letterSpacing: 'var(--tracking-display)',
               color: 'var(--color-text-primary)',
-              fontWeight: isStudio ? 800 : undefined,
+              fontWeight: 800,
             }}
           >
-            {isStudio
-              ? 'Your store, your ads, and an agent — one loop.'
-              : 'The agents and MCP servers your roadmap needs.'}
+            Your store, your ads, and an agent — one loop.
           </h2>
           <p className="mt-3 text-sm leading-relaxed" style={{ color: 'var(--color-text-muted)' }}>
-            {isStudio
-              ? 'We wire your store, your ad accounts, and a task-specific agent into one loop — built on Claude with real evals and guardrails.'
-              : 'Custom MCP servers and production agents on Claude — built to product standards, the same way we built the assistant on this page.'}
+            We wire your store, your ad accounts, and a task-specific agent into one loop — built on
+            Claude with real evals and guardrails.
           </p>
         </div>
 
-        {isStudio ? (
-          <div
-            {...hoverHandlers}
-            aria-hidden="true"
-            style={{
-              maxWidth: 560,
-              background: 'var(--color-bg-inverse)',
-              border: `1px solid ${accent}`,
-              borderRadius: 'var(--radius-theme-md)',
-              overflow: 'hidden',
-              boxShadow: '6px 6px 0 var(--color-border)',
-            }}
-          >
-            <StudioChrome accent={accent} />
-            <div style={{ padding: '12px 0' }}>
-              {rows}
-              <div
+        <div
+          {...hoverHandlers}
+          aria-hidden="true"
+          style={{
+            maxWidth: 560,
+            background: 'var(--color-bg-inverse)',
+            border: `1px solid ${accent}`,
+            borderRadius: 'var(--radius-theme-md)',
+            overflow: 'hidden',
+            boxShadow: '6px 6px 0 var(--color-border)',
+          }}
+        >
+          <StudioChrome accent={accent} />
+          <div style={{ padding: '12px 0' }}>
+            {rows}
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                paddingLeft: 12,
+                paddingTop: 4,
+              }}
+            >
+              <span
+                aria-hidden="true"
                 style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  paddingLeft: 12,
-                  paddingTop: 4,
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: '0.8125rem',
+                  color: accent,
                 }}
               >
-                <span
-                  aria-hidden="true"
-                  style={{
-                    fontFamily: 'var(--font-mono)',
-                    fontSize: '0.8125rem',
-                    color: accent,
-                  }}
-                >
-                  ▷
-                </span>
-                <BlinkingCursor color="var(--color-text-on-inverse)" />
-              </div>
+                ▷
+              </span>
+              <BlinkingCursor color="var(--color-text-on-inverse)" />
             </div>
           </div>
-        ) : (
-          <div {...hoverHandlers} style={{ maxWidth: 580 }}>
-            <p
-              aria-hidden="true"
-              className="mb-4"
-              style={{
-                fontFamily: 'var(--font-accent)',
-                fontStyle: 'italic',
-                fontVariationSettings: "'opsz' 40, 'wght' 500",
-                fontSize: '1.0625rem',
-                color: 'var(--color-text-muted)',
-              }}
-            >
-              — how we think about your stack
-            </p>
-            <div
-              aria-hidden="true"
-              style={{
-                background: 'var(--color-bg-card-alt)',
-                border: '1px solid var(--color-border)',
-                borderRadius: 'var(--radius-theme-md)',
-                padding: '18px 6px',
-                boxShadow: '0 8px 30px -6px rgba(45, 36, 24, 0.1)',
-              }}
-            >
-              {rows}
-            </div>
-          </div>
-        )}
+        </div>
       </Container>
     </section>
   )

@@ -288,7 +288,6 @@ export function StudioHero() {
           {/* Stat stamps */}
           <motion.div variants={item}>
             <StatRow
-              theme="studio"
               stats={[
                 { num: '0', label: 'account managers' },
                 { num: '2', label: 'senior founders' },

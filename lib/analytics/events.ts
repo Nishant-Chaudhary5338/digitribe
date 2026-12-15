@@ -1,7 +1,7 @@
 import { trackGa4Event } from '@/lib/analytics/ga4-consent'
 import { track as trackVercelEvent } from '@vercel/analytics'
 
-export type Theme = 'studio' | 'garden' | 'neutral'
+export type Theme = 'studio' | 'neutral'
 
 export const PLAUSIBLE_EVENTS = {
   THEME_CHOSEN: 'theme_chosen',
@@ -32,14 +32,17 @@ function track(event: string, props?: Record<string, string>) {
 }
 
 export const analytics = {
-  themeChosen: (theme: Theme) =>
-    track(PLAUSIBLE_EVENTS.THEME_CHOSEN, { theme }),
+  themeChosen: (theme: Theme) => track(PLAUSIBLE_EVENTS.THEME_CHOSEN, { theme }),
 
   themeSwitched: (fromTheme: Theme, toTheme: Theme) =>
     track(PLAUSIBLE_EVENTS.THEME_SWITCHED, { from_theme: fromTheme, to_theme: toTheme }),
 
   auditCtaClick: (theme: Theme, pagePath: string, ctaPosition: string) =>
-    track(PLAUSIBLE_EVENTS.AUDIT_CTA_CLICK, { theme, page_path: pagePath, cta_position: ctaPosition }),
+    track(PLAUSIBLE_EVENTS.AUDIT_CTA_CLICK, {
+      theme,
+      page_path: pagePath,
+      cta_position: ctaPosition,
+    }),
 
   auditCalendarLoaded: (theme: Theme, path: string) =>
     track(PLAUSIBLE_EVENTS.AUDIT_CALENDAR_LOADED, { theme, path }),
@@ -53,9 +56,7 @@ export const analytics = {
   founderProfileViewed: (theme: Theme, founderSlug: string) =>
     track(PLAUSIBLE_EVENTS.FOUNDER_PROFILE_VIEWED, { theme, founder_slug: founderSlug }),
 
-  contactFormSubmitted: (theme: Theme) =>
-    track(PLAUSIBLE_EVENTS.CONTACT_FORM_SUBMITTED, { theme }),
+  contactFormSubmitted: (theme: Theme) => track(PLAUSIBLE_EVENTS.CONTACT_FORM_SUBMITTED, { theme }),
 
-  workshopInterestSubmitted: () =>
-    track(PLAUSIBLE_EVENTS.WORKSHOP_INTEREST_SUBMITTED),
+  workshopInterestSubmitted: () => track(PLAUSIBLE_EVENTS.WORKSHOP_INTEREST_SUBMITTED),
 }

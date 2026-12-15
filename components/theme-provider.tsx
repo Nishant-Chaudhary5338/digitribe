@@ -2,7 +2,7 @@
 
 import { createContext, useContext } from 'react'
 
-type Theme = 'studio' | 'garden' | 'neutral'
+type Theme = 'studio' | 'neutral'
 
 const ThemeContext = createContext<Theme>('neutral')
 

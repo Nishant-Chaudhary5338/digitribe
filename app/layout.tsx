@@ -1,12 +1,6 @@
 import type { Metadata } from 'next'
 import { ChatWidget } from '@/components/chat/chat-widget'
-import {
-  Bricolage_Grotesque,
-  JetBrains_Mono,
-  Fraunces,
-  Inter_Tight,
-  IBM_Plex_Mono,
-} from 'next/font/google'
+import { Bricolage_Grotesque, JetBrains_Mono, Inter_Tight } from 'next/font/google'
 import './globals.css'
 import { PlausibleScript } from '@/components/analytics/plausible'
 import { Ga4Script } from '@/components/analytics/ga4-script'
@@ -30,24 +24,10 @@ const jetbrainsMono = JetBrains_Mono({
   display: 'swap',
 })
 
-const fraunces = Fraunces({
-  subsets: ['latin'],
-  axes: ['opsz', 'SOFT'],
-  variable: '--font-fraunces',
-  display: 'swap',
-})
-
 const interTight = Inter_Tight({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700'],
   variable: '--font-inter-tight',
-  display: 'swap',
-})
-
-const ibmPlexMono = IBM_Plex_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500'],
-  variable: '--font-ibm-plex-mono',
   display: 'swap',
 })
 
@@ -82,9 +62,7 @@ export default function RootLayout({
       className={[
         bricolage.variable,
         jetbrainsMono.variable,
-        fraunces.variable,
         interTight.variable,
-        ibmPlexMono.variable,
         'h-full antialiased',
       ].join(' ')}
     >
