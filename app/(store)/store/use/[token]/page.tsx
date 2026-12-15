@@ -7,6 +7,8 @@ import type { Metadata } from 'next'
 import { getProduct } from '../../../../../lib/store/products'
 import { inputFields } from '../../../../../lib/store/input-field'
 import { ToolRunner } from '../../../../../components/store/tool-runner'
+import { notFound } from 'next/navigation'
+import { storeIsLive } from '../../../../../lib/store/launch'
 
 export const metadata: Metadata = {
   title: 'Run your tool',
@@ -27,6 +29,7 @@ function slugFromToken(token: string): string | null {
 }
 
 export default async function ToolPage({ params }: { params: Promise<{ token: string }> }) {
+  if (!storeIsLive()) notFound()
   const { token } = await params
   const slug = slugFromToken(token)
   const product = slug ? getProduct(slug) : undefined

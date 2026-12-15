@@ -9,6 +9,7 @@ import { verifyToken } from '../../../../../lib/store/access'
 import { getRun } from '../../../../../lib/store/kv'
 import { toErrorResponse, storeError } from '../../../../../lib/store/errors'
 import { buildFileBundle, type BundleFile } from '../../../../../lib/store/bundle'
+import { storeClosedResponse, storeIsLive } from '../../../../../lib/store/launch'
 
 function extractFiles(artifact: unknown): BundleFile[] {
   if (
@@ -31,6 +32,7 @@ export async function GET(
   req: NextRequest,
   ctx: { params: Promise<{ runId: string }> }
 ): Promise<NextResponse> {
+  if (!storeIsLive()) return storeClosedResponse()
   try {
     const { runId } = await ctx.params
 

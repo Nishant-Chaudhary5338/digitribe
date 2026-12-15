@@ -20,9 +20,12 @@ export function StoreNav() {
           <Link href="/store#builder" className="hover:text-[var(--color-text-primary)]">
             For builders
           </Link>
-          <span className="rounded-[var(--radius-md)] border border-[var(--color-border)] px-3 py-1.5 text-[12px] text-[var(--color-text-primary)]">
-            Account
-          </span>
+          <Link
+            href="/"
+            className="rounded-[var(--radius-md)] border border-[var(--color-border)] px-3 py-1.5 text-[12px] text-[var(--color-text-primary)] hover:border-[var(--color-border-strong)]"
+          >
+            Agency site
+          </Link>
         </nav>
       </div>
     </header>

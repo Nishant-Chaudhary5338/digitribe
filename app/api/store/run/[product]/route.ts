@@ -5,6 +5,7 @@ import { NextResponse, type NextRequest } from 'next/server'
 import { z } from 'zod'
 import { runProduct } from '../../../../../lib/store/runner'
 import { toErrorResponse, storeError } from '../../../../../lib/store/errors'
+import { storeClosedResponse, storeIsLive } from '../../../../../lib/store/launch'
 
 const Body = z.object({
   token: z.string().min(1),
@@ -18,6 +19,7 @@ export async function POST(
   req: NextRequest,
   ctx: { params: Promise<{ product: string }> }
 ): Promise<Response> {
+  if (!storeIsLive()) return storeClosedResponse()
   try {
     const { product } = await ctx.params
     const parsed = Body.safeParse(await req.json())

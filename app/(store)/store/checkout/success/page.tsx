@@ -6,6 +6,8 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { MailCheck } from 'lucide-react'
+import { notFound } from 'next/navigation'
+import { storeIsLive } from '../../../../../lib/store/launch'
 
 export const metadata: Metadata = {
   title: 'Payment received',
@@ -13,6 +15,7 @@ export const metadata: Metadata = {
 }
 
 export default function CheckoutSuccessPage() {
+  if (!storeIsLive()) notFound()
   return (
     <main className="mx-auto flex max-w-lg flex-col items-center px-7 py-24 text-center">
       <span className="mb-6 flex size-14 items-center justify-center rounded-full bg-[var(--color-accent-soft)]">

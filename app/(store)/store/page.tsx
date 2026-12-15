@@ -10,6 +10,7 @@ import { PRODUCT_REGISTRY } from '../../../lib/store/products'
 import { audienceForSegment, previewFor, type Audience } from '../../../lib/store/previews'
 import { ProductCard } from '../../../components/store/product-card'
 import { SITE_URL, SITE_NAME } from '../../../lib/utils/constants'
+import { storeIsLive } from '../../../lib/store/launch'
 
 const STORE_DESCRIPTION =
   'Self-serve AI tools for founders and builders. Buy once, run on your own API key, and walk away with a graded, downloadable artifact — no subscriptions, no chat blobs.'
@@ -80,7 +81,7 @@ function Segment({
             slug={p.slug}
             name={p.name}
             tagline={p.tagline}
-            price={`$${p.priceUSD}`}
+            price={storeIsLive() ? `$${p.priceUSD}` : `Coming soon · $${p.priceUSD}`}
             preview={previewFor(p.slug)}
           />
         ))}
@@ -107,7 +108,7 @@ export default function StorePage() {
       {/* hero */}
       <div className="border-b border-[var(--color-hairline)] pt-16 pb-8">
         <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] tracking-[0.14em] text-[var(--color-text-muted)] uppercase">
-          <span>Pay once</span>
+          <span>{storeIsLive() ? 'Pay once' : 'Coming soon'}</span>
           <span className="text-[var(--color-text-faint)]">/</span>
           <span>Bring your own key</span>
           <span className="text-[var(--color-text-faint)]">/</span>
@@ -117,14 +118,15 @@ export default function StorePage() {
           Instant AI tools that hand you a finished artifact.
         </h1>
         <p className="mt-5 max-w-[54ch] text-[16px] leading-relaxed text-[var(--color-text-muted)]">
-          No chat blobs, no subscriptions, no humans in the loop. Buy a tool, run it on your own API
-          key, and walk away with a graded, downloadable report you’d actually send to your team.
+          {storeIsLive()
+            ? 'No chat blobs, no subscriptions, no humans in the loop. Buy a tool, run it on your own API key, and walk away with a graded, downloadable report you’d actually send to your team.'
+            : 'Opening soon. Each tool will run once on your own API key and hand you a graded, downloadable report you’d actually send to your team. Browse what each one does and a real sample of its output below.'}
         </p>
         <div className="mt-6 flex flex-wrap gap-x-6 gap-y-1 font-mono text-[12px] text-[var(--color-text-faint)]">
           <span>
             <span className="text-[var(--color-text-primary)]">{READY.length}</span> tools
           </span>
-          <span>pay once</span>
+          <span>{storeIsLive() ? 'pay once' : 'not on sale yet: browse the examples'}</span>
           <span>≈ $0.40 a run on your key</span>
         </div>
       </div>
@@ -150,7 +152,7 @@ export default function StorePage() {
           <Lock className="size-3.5" aria-hidden /> We never store your API key
         </span>
         <span className="text-[var(--color-text-faint)]">·</span>
-        <span>Built by two senior people</span>
+        <span>Built by the Digitribe team</span>
         <span className="text-[var(--color-text-faint)]">·</span>
         <span>Artifacts kept 30 days, then purged</span>
       </div>

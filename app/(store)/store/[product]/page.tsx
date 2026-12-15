@@ -19,6 +19,8 @@ import { breadcrumbSchema } from '@/lib/schema/breadcrumb'
 import { softwareApplicationSchema } from '@/lib/schema/software-application'
 import { PreviewWell } from '../../../../components/store/preview-well'
 import { BuyButton } from '../../../../components/store/buy-button'
+import { ComingSoonBadge } from '../../../../components/store/coming-soon-badge'
+import { storeIsLive } from '../../../../lib/store/launch'
 
 function ready(slug: string) {
   const p = getProduct(slug)
@@ -137,7 +139,11 @@ export default async function ProductPage({ params }: { params: Promise<{ produc
             {p.tagline}
           </p>
           <div className="mt-7 flex flex-wrap items-center gap-3">
-            <BuyButton slug={p.slug} label={`Buy · $${p.priceUSD} one-time`} />
+            {storeIsLive() ? (
+              <BuyButton slug={p.slug} label={`Buy · $${p.priceUSD} one-time`} />
+            ) : (
+              <ComingSoonBadge price={p.priceUSD} />
+            )}
             <a
               href="#example"
               className="inline-flex h-9 items-center rounded-[var(--radius-md)] border border-[var(--color-border)] px-4 text-sm font-semibold text-[var(--color-text-primary)] hover:border-[var(--color-border-strong)]"

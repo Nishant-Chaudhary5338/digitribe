@@ -5,8 +5,10 @@
  */
 import { getProduct } from '../../../../lib/store/products'
 import { mintToken } from '../../../../lib/store/access'
+import { storeClosedResponse, storeIsLive } from '../../../../lib/store/launch'
 
 export async function GET(req: Request): Promise<Response> {
+  if (!storeIsLive()) return storeClosedResponse()
   if (process.env.NODE_ENV === 'production' || process.env['STORE_DEV_TOKENS'] !== '1') {
     return new Response('Not found', { status: 404 })
   }

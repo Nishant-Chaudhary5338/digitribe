@@ -7,6 +7,7 @@ import { z } from 'zod'
 import { validateKey } from '../../../../lib/store/ai'
 import { rateLimit } from '../../../../lib/store/kv'
 import { toErrorResponse, storeError } from '../../../../lib/store/errors'
+import { storeClosedResponse, storeIsLive } from '../../../../lib/store/launch'
 
 const Body = z.object({
   provider: z.enum(['anthropic', 'openai', 'google']),
@@ -15,6 +16,7 @@ const Body = z.object({
 })
 
 export async function POST(req: NextRequest): Promise<NextResponse> {
+  if (!storeIsLive()) return storeClosedResponse()
   try {
     const parsed = Body.safeParse(await req.json())
     if (!parsed.success) throw storeError('INPUT_INVALID', 'Provide a provider and key.')

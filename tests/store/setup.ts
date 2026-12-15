@@ -13,3 +13,5 @@ process.env['KV_REST_API_TOKEN'] ||= 'test-kv-token'
 process.env['RESEND_API_KEY'] ||= 'test-resend-key'
 process.env['BLOB_READ_WRITE_TOKEN'] ||= 'test-blob-token'
 process.env['STORE_BASE_URL'] ||= 'https://store.test'
+// Existing route tests exercise the live store; store-closed.test.ts covers the closed default.
+process.env['STORE_ENABLED'] ||= 'true'

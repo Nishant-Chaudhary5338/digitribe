@@ -8,6 +8,7 @@ import { getProduct } from '../../../../lib/store/products'
 import { createCheckout } from '../../../../lib/store/polar'
 import { rateLimit } from '../../../../lib/store/kv'
 import { storeError, toErrorResponse } from '../../../../lib/store/errors'
+import { storeClosedResponse, storeIsLive } from '../../../../lib/store/launch'
 
 const Body = z.object({
   slug: z.string().min(1),
@@ -15,6 +16,7 @@ const Body = z.object({
 })
 
 export async function POST(req: NextRequest): Promise<NextResponse> {
+  if (!storeIsLive()) return storeClosedResponse()
   try {
     const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'anon'
     const rl = await rateLimit('checkout', ip, 20, 60)

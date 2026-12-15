@@ -11,10 +11,12 @@ import { getProduct } from '../../../../lib/store/products'
 import { makeAiRunner } from '../../../../lib/store/ai'
 import { makeClaudeCodeRunner, type CcCallMeta } from '../../../../server/store/qa/ai-claude-code'
 import type { AiProvider, AiRunner, RunEvent } from '../../../../lib/store/types'
+import { storeClosedResponse, storeIsLive } from '../../../../lib/store/launch'
 
 export const maxDuration = 300
 
 export async function POST(req: Request): Promise<Response> {
+  if (!storeIsLive()) return storeClosedResponse()
   if (process.env.NODE_ENV === 'production' || process.env['STORE_DEV_TOKENS'] !== '1') {
     return Response.json({ ok: false, error: 'disabled' }, { status: 404 })
   }

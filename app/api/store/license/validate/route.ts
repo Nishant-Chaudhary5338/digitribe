@@ -8,6 +8,7 @@ import { z } from 'zod'
 import { validateLicense } from '../../../../../lib/store/license'
 import { rateLimit } from '../../../../../lib/store/kv'
 import { toErrorResponse, storeError } from '../../../../../lib/store/errors'
+import { storeClosedResponse, storeIsLive } from '../../../../../lib/store/launch'
 
 const Body = z.object({
   licenseKey: z.string().min(1),
@@ -16,6 +17,7 @@ const Body = z.object({
 })
 
 export async function POST(req: NextRequest): Promise<NextResponse> {
+  if (!storeIsLive()) return storeClosedResponse()
   try {
     const parsed = Body.safeParse(await req.json())
     if (!parsed.success) throw storeError('INPUT_INVALID', 'Provide licenseKey, deviceId and slug.')
