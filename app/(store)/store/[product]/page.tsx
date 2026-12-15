@@ -132,7 +132,7 @@ export default async function ProductPage({ params }: { params: Promise<{ produc
           <div className="font-mono text-[11px] tracking-[0.16em] text-[var(--color-accent-text)] uppercase">
             {SEGMENT_LABELS[p.segment]}
           </div>
-          <h1 className="mt-4 text-[clamp(2rem,4.4vw,3.1rem)] leading-[1.02] font-extrabold tracking-[-0.035em] text-balance text-[var(--color-text-primary)]">
+          <h1 className="mt-4 text-[clamp(2rem,4.4vw,3.1rem)] leading-[1.02] font-bold tracking-[-0.04em] text-balance text-[var(--color-text-primary)]">
             {p.name}
           </h1>
           <p className="mt-5 max-w-[48ch] text-[16px] leading-relaxed text-[var(--color-text-muted)]">
@@ -201,9 +201,8 @@ export default async function ProductPage({ params }: { params: Promise<{ produc
       {/* FAQ */}
       <section className="grid grid-cols-1 gap-10 border-t border-[var(--color-hairline)] py-14 lg:grid-cols-[0.5fr_1fr]">
         <h2 className="text-2xl font-bold tracking-[-0.02em] text-[var(--color-text-primary)]">
-          Questions,
-          <br />
-          answered plainly.
+          <span className="block font-normal">Questions,</span>
+          <span className="block">answered plainly.</span>
         </h2>
         <div className="border-t border-[var(--color-hairline)]">
           {qs.map((q) => (

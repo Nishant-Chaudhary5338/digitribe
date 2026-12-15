@@ -68,7 +68,7 @@ function Segment({
       <div className="flex items-baseline gap-3.5 pt-14 pb-6">
         <span className="font-mono text-[13px] text-[var(--color-text-faint)]">{index}</span>
         <div>
-          <h2 className="text-xl font-bold tracking-[-0.02em] text-[var(--color-text-primary)]">
+          <h2 className="text-2xl font-bold tracking-[-0.03em] text-[var(--color-text-primary)]">
             {title}
           </h2>
           <p className="mt-1 text-[13px] text-[var(--color-text-muted)]">{blurb}</p>
@@ -114,8 +114,9 @@ export default function StorePage() {
           <span className="text-[var(--color-text-faint)]">/</span>
           <span>Run in your browser</span>
         </div>
-        <h1 className="mt-5 max-w-[16ch] text-[clamp(2.25rem,5vw,3.75rem)] leading-[1.0] font-extrabold tracking-[-0.04em] text-balance text-[var(--color-text-primary)]">
-          Instant AI tools that hand you a finished artifact.
+        <h1 className="mt-5 max-w-[20ch] text-[length:var(--display-md)] leading-[var(--leading-display)] tracking-[var(--tracking-display)] text-balance text-[var(--color-text-primary)]">
+          <span className="block font-normal">Instant AI tools that</span>
+          <span className="block font-bold">hand you a finished artifact.</span>
         </h1>
         <p className="mt-5 max-w-[54ch] text-[16px] leading-relaxed text-[var(--color-text-muted)]">
           {storeIsLive()
