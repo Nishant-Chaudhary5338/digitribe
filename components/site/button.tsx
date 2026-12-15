@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { cn } from '@/lib/utils/cn'
+import { Magnetic } from './magnetic'
 
 type Variant = 'aqua' | 'ink' | 'light' | 'line'
 
@@ -38,21 +39,23 @@ export function Button({ href, children, variant = 'aqua', className, external }
   }
   const face = FACE[variant]
   return (
-    <Link href={href} {...ext} className={cn(BASE, className)}>
-      <span className={cn('rounded-md px-4 py-3 transition-colors duration-200', face)}>
-        {children}
-      </span>
-      <span
-        aria-hidden="true"
-        className={cn('relative grid w-11 place-items-center overflow-hidden rounded-md', face)}
-      >
-        <span className="transition-transform duration-300 ease-out group-hover:translate-x-8 group-hover:-translate-y-8">
-          ↗
+    <Magnetic>
+      <Link href={href} {...ext} className={cn(BASE, className)}>
+        <span className={cn('rounded-md px-4 py-3 transition-colors duration-200', face)}>
+          {children}
         </span>
-        <span className="absolute inset-0 grid -translate-x-8 translate-y-8 place-items-center transition-transform duration-300 ease-out group-hover:translate-x-0 group-hover:translate-y-0">
-          ↗
+        <span
+          aria-hidden="true"
+          className={cn('relative grid w-11 place-items-center overflow-hidden rounded-md', face)}
+        >
+          <span className="transition-transform duration-300 ease-out group-hover:translate-x-8 group-hover:-translate-y-8">
+            ↗
+          </span>
+          <span className="absolute inset-0 grid -translate-x-8 translate-y-8 place-items-center transition-transform duration-300 ease-out group-hover:translate-x-0 group-hover:translate-y-0">
+            ↗
+          </span>
         </span>
-      </span>
-    </Link>
+      </Link>
+    </Magnetic>
   )
 }
