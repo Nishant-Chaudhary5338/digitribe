@@ -40,13 +40,13 @@ void main(){
   float vy=height(q+vec2(0.,e),t3);
   vec3 nrm=normalize(vec3((v-vx)/e*.09,(v-vy)/e*.09,1.));
   float fg=figure(q);
-  vec3 col=mix(DEEP,AQUA,smoothstep(.12,.55,v));
+  vec3 col=mix(DEEP*.8,AQUA*.82,smoothstep(.22,.68,v));
   col=mix(col,CORAL,smoothstep(.55,.82,tint)*.85);
-  col=mix(col,PALE,smoothstep(.62,.95,v)*.55);
-  col=mix(col,DEEP,smoothstep(.45,0.,uv.y)*.25);
+  col=mix(col,PALE,smoothstep(.72,1.,v)*.35);
+  col=mix(col,DEEP*.6,smoothstep(.55,0.,uv.y)*.4);
   vec2 lp=vec2(.5+.25*cos(uT*.11),.6+.2*sin(uT*.08));
   vec3 L=normalize(vec3(lp-.5,.75));
-  float dif=.68+.4*max(dot(nrm,L),0.);
+  float dif=.52+.4*max(dot(nrm,L),0.);
   float spec=pow(max(dot(reflect(-L,nrm),vec3(0,0,1)),0.),28.);
   col=col*dif+vec3(1.,.98,.95)*spec*.3;
   // figures: bright pearl-white with a coral blush and a soft glow, so they pop off the liquid
