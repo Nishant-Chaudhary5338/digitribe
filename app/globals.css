@@ -55,10 +55,11 @@
   --bg: #ffffff;
   --bg-2: #eef8f8;
   --surface: #ffffff;
-  /* type in the brand aqua family, never black: headings 5.6:1, body 7.5:1, mute 5:1 on white */
+  /* type in the brand aqua family, never black; checked against white and the deepest light
+     aqua band (#d4eff0): mute 5.3:1 there, body 7.6:1 so it survives 80% opacity */
   --ink: #1f7378;
-  --body: #2d5a5d;
-  --mute: #4c7275;
+  --body: #234e51;
+  --mute: #3d6366;
   --line: rgba(31, 115, 120, 0.16);
   --aqua-text: #1f7378; /* aqua for text on light: 5.6:1 */
   --brand: #0c3436; /* logo wordmark: deep ink; the mark itself is coral */
@@ -70,7 +71,7 @@
   --depth-1: #eef8f8;
   --depth-2: #d4eff0;
   --depth-3: #85ced1;
-  --depth-4: #2a8d92;
+  --depth-4: #1a5e62; /* deep enough for faded white text too (7:1 at full) */
   --depth-5: #0c3436;
   --depth-ink-0: #0b0d0e;
   --depth-ink-3: #0b0d0e;
@@ -309,8 +310,8 @@ body {
 [data-depth='4'] {
   --band-bg: var(--depth-4);
   --band-ink: var(--depth-ink-4);
-  --band-body: color-mix(in oklab, var(--depth-ink-4) 88%, transparent);
-  --band-mute: color-mix(in oklab, var(--depth-ink-4) 72%, transparent);
+  --band-body: color-mix(in oklab, var(--depth-ink-4) 94%, transparent);
+  --band-mute: color-mix(in oklab, var(--depth-ink-4) 86%, transparent);
 }
 [data-depth='5'] {
   --band-bg: var(--depth-5);
@@ -319,6 +320,16 @@ body {
   --band-mute: color-mix(in oklab, var(--depth-ink-5) 70%, transparent);
 }
 
+
+/* Inside the dark bands, the page's text tokens switch to the band's light ones, so anything
+   styled with text-ink/body/mute or aqua text stays readable there. */
+[data-depth='4'],
+[data-depth='5'] {
+  --ink: var(--band-ink);
+  --body: var(--band-body);
+  --mute: var(--band-mute);
+  --aqua-text: #b9e6e8;
+}
 
 /* The Dive: one tall gradient so the water deepens as you scroll, with or without JS. */
 /* The Dive: five water shades from the surface down, the same in both modes.
