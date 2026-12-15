@@ -22,7 +22,7 @@ export function DiveHero({ s }: { s: DiveStage }) {
           <p className="hero-rise mb-5 font-mono text-xs tracking-[0.06em] text-white uppercase">
             {s.label}
           </p>
-          <HeroHeadline text={`${s.light} ${s.bold}`} />
+          <HeroHeadline light={s.light} bold={s.bold} />
           <p
             className="hero-rise mt-7 max-w-[46ch] text-lg font-medium text-white"
             style={{ animationDelay: '700ms' }}
