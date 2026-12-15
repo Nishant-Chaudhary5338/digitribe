@@ -11,15 +11,25 @@ import { cn } from '@/lib/utils/cn'
 
 export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false)
+  const [deep, setDeep] = useState(false)
   const [open, setOpen] = useState(false)
   const pathname = usePathname()
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24)
+    const onScroll = () => {
+      setScrolled(window.scrollY > 24)
+      // On the Dive home page, go dark glass while the header is over the deep water.
+      const track = document.querySelector('[data-dive-track]')
+      const end = document.querySelector('[data-dive-end]') ?? track
+      if (!track || !end) return setDeep(false)
+      const top = track.getBoundingClientRect().top + window.scrollY
+      const bottom = end.getBoundingClientRect().bottom + window.scrollY
+      setDeep(window.scrollY > top + window.innerHeight * 0.5 && window.scrollY < bottom - 72)
+    }
     onScroll()
     addEventListener('scroll', onScroll, { passive: true })
     return () => removeEventListener('scroll', onScroll)
-  }, [])
+  }, [pathname])
 
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : ''
@@ -33,6 +43,7 @@ export function SiteHeader() {
 
   return (
     <header
+      data-mode={deep ? 'dark' : undefined}
       className={cn(
         'sticky top-0 z-50 w-full transition-[background-color,box-shadow,backdrop-filter] duration-300',
         scrolled
@@ -56,7 +67,11 @@ export function SiteHeader() {
         </nav>
         <div className="flex items-center gap-2">
           <ModeSwitch className="hidden sm:grid" />
-          <Button href={AUDIT_HREF} className="hidden sm:inline-flex">
+          <Button
+            href={AUDIT_HREF}
+            variant={pathname === '/' && !deep ? 'ink' : 'aqua'}
+            className="hidden sm:inline-flex"
+          >
             Book a free audit
           </Button>
           <button
