@@ -1,19 +1,17 @@
 import type { Metadata } from 'next'
+import { generatePageMetadata } from '@/lib/seo/metadata'
 import { HeroPage } from '@/components/sections/hero-page'
 import { FoundersGrid } from '@/components/sections/founders-grid'
 import { FinalCTA } from '@/components/sections/final-cta'
 import { personSchema } from '@/lib/schema/person'
 import { founders } from '@/lib/data/founders'
 
-export const metadata: Metadata = {
-  title: 'About — the tribe behind Digitribe',
+export const metadata: Metadata = generatePageMetadata({
+  title: 'About Digitribe',
   description:
     'Two senior operators — one engineer, one paid acquisition specialist — who got tired of watching agencies over-charge and under-deliver. We built a better model.',
-  alternates: { canonical: 'https://digitribe.world/about' },
-  openGraph: {
-    title: 'About Digitribe — for DTC founders',
-  },
-}
+  path: '/about',
+})
 
 const principles = [
   {

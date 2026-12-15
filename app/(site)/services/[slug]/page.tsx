@@ -6,7 +6,7 @@ import { FinalCTA } from '@/components/sections/final-cta'
 import { serviceSchema } from '@/lib/schema/service'
 import { breadcrumbSchema } from '@/lib/schema/breadcrumb'
 import { services, getServiceBySlug } from '@/lib/data/services'
-import { SITE_NAME } from '@/lib/utils/constants'
+import { SITE_NAME, SITE_URL } from '@/lib/utils/constants'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${service.name}`,
     description: service.oneLiner,
-    alternates: { canonical: `https://digitribe.world/services/${service.slug}` },
+    alternates: { canonical: `${SITE_URL}/services/${service.slug}` },
     openGraph: {
       title: `${service.name} — ${SITE_NAME}`,
       description: service.oneLiner,

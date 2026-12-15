@@ -1,19 +1,17 @@
 import type { Metadata } from 'next'
+import { generatePageMetadata } from '@/lib/seo/metadata'
 import Link from 'next/link'
 import { HeroPage } from '@/components/sections/hero-page'
 import { FinalCTA } from '@/components/sections/final-cta'
 import { ContactForm } from '@/components/forms/contact-form'
 import { CONTACT_EMAIL } from '@/lib/utils/constants'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = generatePageMetadata({
   title: 'Contact — start a project',
   description:
     'Three ways to start working with Digitribe: book a free 15-minute audit, fill a project brief, or just say hello. We reply within one business day.',
-  alternates: { canonical: 'https://digitribe.world/contact' },
-  openGraph: {
-    title: 'Contact Digitribe — for DTC founders',
-  },
-}
+  path: '/contact',
+})
 
 const CalendarIcon = () => (
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className="h-7 w-7" aria-hidden="true">

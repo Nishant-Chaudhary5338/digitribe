@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { SITE_URL } from '@/lib/utils/constants'
 import { HeroPage } from '@/components/sections/hero-page'
 import { AuditPromise } from '@/components/sections/audit-promise'
 import { AuditWhyFree } from '@/components/sections/audit-why-free'
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
   title: 'Free 15-min audit — for DTC founders',
   description:
     "We audit your site, ads, and funnel — then tell you exactly what we'd change. Built for DTC brands $5M–$20M ARR.",
-  alternates: { canonical: 'https://digitribe.world/audit' },
+  alternates: { canonical: `${SITE_URL}/audit` },
   openGraph: {
     title: 'Free 15-min audit — for DTC founders',
   },

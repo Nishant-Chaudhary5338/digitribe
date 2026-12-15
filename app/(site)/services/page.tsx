@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { generatePageMetadata } from '@/lib/seo/metadata'
 import Link from 'next/link'
 import { HeroPage } from '@/components/sections/hero-page'
 import { PricingTable } from '@/components/sections/pricing-table'
@@ -8,15 +9,12 @@ import { FinalCTA } from '@/components/sections/final-cta'
 import { serviceSchema } from '@/lib/schema/service'
 import { services } from '@/lib/data/services'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = generatePageMetadata({
   title: 'Services — what we build and grow',
   description:
-    'Build, Grow, and AI & Automation — three bundled packages and productized services, including custom AI agents and MCP servers. Fixed scope, fixed price, no surprises. Starting from €1,500.',
-  alternates: { canonical: 'https://digitribe.world/services' },
-  openGraph: {
-    title: 'Digitribe Services — for DTC founders',
-  },
-}
+    'Shopify and web builds, paid ads, SEO and AI agents for DTC brands. Fixed scope, fixed price, 50/50 milestones. Builds from $2,000.',
+  path: '/services',
+})
 
 const pricingPrinciples = [
   {
