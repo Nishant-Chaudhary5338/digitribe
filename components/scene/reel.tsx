@@ -23,7 +23,9 @@ export function Reel({ frames, hint }: { frames: ReelFrame[]; hint: string }) {
   const spin = useRef({ drag: 0, vel: 0, moved: 0 })
   const router = useRouter()
 
-  const build = ({ T, scene, camera, el }: SceneCtx) => {
+  const build = ({ T, scene, camera, el, small }: SceneCtx) => {
+    // pull back on phones so the front card fits the screen
+    if (small) camera.position.z = 11.5
     const group = new T.Group()
     scene.add(group)
     const loader = new T.TextureLoader()

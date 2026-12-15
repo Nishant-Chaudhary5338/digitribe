@@ -45,7 +45,7 @@ export function ServicesReel() {
             All services and prices <span aria-hidden="true">→</span>
           </Link>
         </div>
-        <div className="mt-12">
+        <div className="-mx-[var(--gutter)] mt-12 lg:mx-0">
           <Reel frames={frames} hint="Drag the reel, or click a service" />
         </div>
       </Container>
