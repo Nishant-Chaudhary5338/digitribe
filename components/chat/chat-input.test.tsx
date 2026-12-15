@@ -1,40 +1,16 @@
-import { describe, it, expect } from 'vitest'
+import { describe, expect, it } from 'vitest'
+import { renderToStaticMarkup } from 'react-dom/server'
+import { ChatInput } from './chat-input'
 
-describe('submit', () => {
-  it('is defined', () => {
-    expect(submit).toBeDefined()
+describe('ChatInput', () => {
+  it('labels the field and disables sending while empty', () => {
+    const html = renderToStaticMarkup(<ChatInput isLoading={false} onSend={() => undefined} />)
+    expect(html).toContain('aria-label="Message Digi"')
+    expect(html).toMatch(/<button[^>]*disabled[^>]*aria-label="Send message"/)
   })
 
-  it('returns a value for valid input', () => {
-    const result = submit()
-    expect(result).toBeDefined()
-  })
-})
-
-
-import { describe, it, expect } from 'vitest'
-
-describe('handleKeyDown', () => {
-  it('is defined', () => {
-    expect(handleKeyDown).toBeDefined()
-  })
-
-  it('returns a value for valid input', () => {
-    const result = handleKeyDown(undefined)
-    expect(result).toBeDefined()
-  })
-})
-
-
-import { describe, it, expect } from 'vitest'
-
-describe('handleChange', () => {
-  it('is defined', () => {
-    expect(handleChange).toBeDefined()
-  })
-
-  it('returns a value for valid input', () => {
-    const result = handleChange(undefined)
-    expect(result).toBeDefined()
+  it('locks the field while a reply is on its way', () => {
+    const html = renderToStaticMarkup(<ChatInput isLoading onSend={() => undefined} />)
+    expect(html).toMatch(/<textarea[^>]*disabled/)
   })
 })
