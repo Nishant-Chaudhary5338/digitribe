@@ -9,7 +9,8 @@ const NAV = [
   { label: '// services', href: '/services' },
   { label: '// about', href: '/about' },
   { label: '// contact', href: '/contact' },
-  { label: '// notes', href: '/workshop' },
+  { label: '// store', href: '/store' },
+  { label: '// workshop', href: '/workshop' },
 ] as const
 
 export function StudioHeader() {
