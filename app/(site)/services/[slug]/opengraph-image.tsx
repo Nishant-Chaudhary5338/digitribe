@@ -1,4 +1,4 @@
-import { ImageResponse } from '@vercel/og'
+import { ImageResponse } from 'next/og'
 import { services } from '@/lib/data/services'
 
 export const size = { width: 1200, height: 630 }

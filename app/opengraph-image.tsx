@@ -1,4 +1,4 @@
-import { ImageResponse } from '@vercel/og'
+import { ImageResponse } from 'next/og'
 
 export const runtime = 'edge'
 export const alt = 'Digitribe — Build and grow agency for DTC and SaaS founders'
