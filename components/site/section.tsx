@@ -79,8 +79,8 @@ export function Headline({
   return (
     <Tag
       className={cn(
-        'leading-[var(--leading-display)] tracking-[var(--tracking-display)] text-balance',
         sizes[size],
+        'leading-[var(--leading-display)] tracking-[var(--tracking-display)] text-balance',
         className
       )}
     >

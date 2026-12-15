@@ -212,11 +212,16 @@ body {
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
 }
-h1,
-h2,
-h3,
-h4 {
-  color: var(--ink);
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--ink);
+  }
+  [data-depth] :is(h1, h2, h3, h4) {
+    color: var(--band-ink);
+  }
 }
 
 ::selection {
