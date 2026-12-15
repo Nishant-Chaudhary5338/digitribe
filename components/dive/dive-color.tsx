@@ -8,8 +8,13 @@ const HERO_WATER: RGB = [35, 122, 126]
 
 const hex = (h: string): RGB => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)) as RGB
 
-/** A stage shade: a hex colour, or 'bg' for the page colour of the current mode. */
+/** Brand aqua tone per mode: soft Aqua Splash on the light page, deep aqua on the dark one. */
+const TINT = { light: '#d9f0f1', dark: '#0c3436' }
+
+/** A stage shade: a hex colour, 'bg' for the page colour, or 'tint' for the aqua tone, per mode. */
 function shade(token: string): RGB {
+  const dark = document.documentElement.dataset.mode === 'dark'
+  if (token === 'tint') return hex(dark ? TINT.dark : TINT.light)
   if (token !== 'bg') return hex(token)
   const bg = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()
   return /^#[0-9a-f]{6}$/i.test(bg) ? hex(bg) : [255, 255, 255]

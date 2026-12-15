@@ -7,10 +7,11 @@ import { GRAIN } from './grain'
 /**
  * Background per stage, one entry per phase. Two or more entries pin the stage: its text holds
  * still while the phases play (and the particles change current with each). 'bg' means the page
- * colour of the current mode (white or black); hex values are aqua water.
+ * colour of the current mode (white or black), 'tint' the brand aqua tone for that mode,
+ * and hex values are aqua water.
  */
 const SHADES: Record<string, string[]> = {
-  build: ['bg', 'bg'],
+  build: ['bg', 'tint'],
   grow: ['#145559'],
   ai: ['#0c3436'],
 }
@@ -20,7 +21,7 @@ export function DiveStage({ s }: { s: StageData }) {
   const shades = SHADES[s.key] ?? ['#145559']
   const pinned = shades.length > 1
   // on the page colour the type is aqua; on aqua water it is white
-  const onPage = shades[0] === 'bg'
+  const onPage = shades[0] === 'bg' || shades[0] === 'tint'
   const text = onPage ? 'text-[var(--aqua-text)]' : 'text-white'
   return (
     <section
