@@ -19,6 +19,7 @@ type CalEvent = {
   triggerEvent?: string
   payload?: {
     title?: string
+    uid?: string
     startTime?: string
     attendees?: CalAttendee[]
   }
@@ -47,9 +48,12 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
     if (!verifySignature(raw, signature, secret)) {
       return NextResponse.json({ error: 'Invalid signature' }, { status: 401 })
     }
+  } else if (process.env['NODE_ENV'] === 'production') {
+    // Fail closed: without a secret anyone could forge bookings and trigger emails.
+    console.error('[cal-webhook] CAL_WEBHOOK_SECRET not set; rejecting webhook')
+    return NextResponse.json({ error: 'Webhook not configured' }, { status: 401 })
   } else {
-    // Allows local testing without a secret; production should always set CAL_WEBHOOK_SECRET.
-    console.warn('[cal-webhook] CAL_WEBHOOK_SECRET not set — skipping signature verification')
+    console.warn('[cal-webhook] CAL_WEBHOOK_SECRET not set; skipping verification (dev only)')
   }
 
   let event: CalEvent
@@ -62,6 +66,11 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
   await kv.set(`cal_event:${Date.now()}`, event, { ex: 60 * 60 * 24 * 30 })
 
   if (event.triggerEvent === 'BOOKING_CREATED') {
+    // Cal retries deliveries; only act once per booking.
+    const uid = event.payload?.uid
+    if (uid && !(await kv.setNx(`cal_booking:${uid}`, 1, 7 * 86_400))) {
+      return NextResponse.json({ received: true, duplicate: true })
+    }
     const attendee = event.payload?.attendees?.[0]
     if (attendee?.email) {
       try {
