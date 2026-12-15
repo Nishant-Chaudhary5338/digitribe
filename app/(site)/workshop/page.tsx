@@ -5,7 +5,7 @@ import { generatePageMetadata } from '@/lib/seo/metadata'
 export const metadata: Metadata = generatePageMetadata({
   title: 'Workshop',
   description:
-    'Digitribe is building a hands-on workshop for DTC and SaaS founders. Join the waitlist to be first to know when it launches.',
+    'A hands-on workshop for founders running their own paid ads. Join the waitlist to be first to know when it opens.',
   path: '/workshop',
 })
 
