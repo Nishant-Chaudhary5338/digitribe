@@ -55,11 +55,6 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      {
-        source: '/work',
-        destination: '/about',
-        permanent: false,
-      },
       // The DTC variant is now the site itself; old /dtc links keep working. /saas is retired (404).
       { source: '/dtc', destination: '/', permanent: true },
       { source: '/dtc/:path*', destination: '/:path*', permanent: true },
