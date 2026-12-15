@@ -1,37 +1,27 @@
-import Link from 'next/link'
+import { Button } from '@/components/site/button'
+import { Container, Headline, Label, Section } from '@/components/site/section'
+
+export const metadata = { title: 'Page not found' }
 
 export default function NotFound() {
   return (
-    <div className="flex min-h-[70vh] flex-col items-center justify-center bg-[#0a0e27] px-6 text-center">
-      <p className="text-sm font-medium uppercase tracking-widest text-[#ff5b3a] mb-6">
-        404
-      </p>
-      <h1 className="text-4xl font-bold text-white mb-4 font-display">
-        Lost in the tribe.
-      </h1>
-      <p className="text-lg text-white/50 mb-12 max-w-sm">
-        That page doesn't exist. Here are a few places that do.
-      </p>
-      <div className="flex flex-col gap-4 sm:flex-row">
-        <Link
-          href="/"
-          className="inline-flex items-center justify-center rounded-full bg-[#ff5b3a] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#ff7556]"
-        >
-          Home
-        </Link>
-        <Link
-          href="/services"
-          className="inline-flex items-center justify-center rounded-full border border-white/20 px-6 py-3 text-sm font-semibold text-white transition-colors hover:border-white/50 hover:bg-white/10"
-        >
-          Services
-        </Link>
-        <Link
-          href="/audit"
-          className="inline-flex items-center justify-center rounded-full border border-white/20 px-6 py-3 text-sm font-semibold text-white transition-colors hover:border-white/50 hover:bg-white/10"
-        >
-          Free Audit
-        </Link>
-      </div>
-    </div>
+    <Section depth={0} className="flex min-h-[70vh] items-center">
+      <Container>
+        <Label>404</Label>
+        <Headline as="h1" size="lg" light="You've drifted" bold="off course." />
+        <p className="mt-8 max-w-[44ch] text-lg">
+          This page doesn&apos;t exist, or it moved. Let&apos;s get you back on track.
+        </p>
+        <div className="mt-9 flex flex-wrap items-center gap-6">
+          <Button href="/">Go home</Button>
+          <Button href="/#work" variant="line">
+            See our work
+          </Button>
+          <Button href="/audit" variant="line">
+            Book a free audit
+          </Button>
+        </div>
+      </Container>
+    </Section>
   )
 }
