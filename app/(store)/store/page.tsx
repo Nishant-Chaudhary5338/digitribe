@@ -54,7 +54,7 @@ const AUDIENCES = [
     id: 'business',
     audience: 'business' as const,
     title: 'For businesses and founders',
-    line: 'Get found by AI assistants and convert the people who still click.',
+    line: 'Get recommended by AI assistants and convert the people who still click.',
   },
   {
     id: 'builder',
