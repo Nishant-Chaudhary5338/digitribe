@@ -58,8 +58,8 @@ export function AuditConfirmationEmail({ name, email, bookingTime }: Props) {
           </Section>
 
           <Text style={{ color: '#c8c4b8', fontSize: 14, lineHeight: 1.6 }}>
-            We'll send a calendar invite and a short prep form shortly. If anything
-            changes, reply to this email and we'll sort it out.
+            We&apos;ll send a calendar invite and a short prep form shortly. If anything
+            changes, reply to this email and we&apos;ll sort it out.
           </Text>
 
           <Hr style={{ borderColor: '#2a2e4a', marginTop: 40, marginBottom: 24 }} />

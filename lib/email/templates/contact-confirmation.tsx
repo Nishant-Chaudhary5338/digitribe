@@ -39,7 +39,7 @@ export function ContactConfirmationEmail({ name }: Props) {
             }}
           >
             One of us will reply within 24 hours. We read every message ourselves,
-            so you'll hear from a real person, not an automated sequence.
+            so you&apos;ll hear from a real person, not an automated sequence.
           </Text>
 
           <Hr style={{ borderColor: '#2a2e4a', marginBottom: 24 }} />
@@ -59,7 +59,7 @@ export function ContactConfirmationEmail({ name }: Props) {
               1. We review your brief and look at your current site (if you have one).
             </Text>
             <Text style={{ color: '#c8c4b8', fontSize: 15, lineHeight: 1.7, margin: 0 }}>
-              2. We come back with a straight answer: whether we're a fit and what we'd do.
+              2. We come back with a straight answer: whether we&apos;re a fit and what we&apos;d do.
             </Text>
             <Text style={{ color: '#c8c4b8', fontSize: 15, lineHeight: 1.7, margin: 0 }}>
               3. If you want to move faster, book a free 15-min audit below.
