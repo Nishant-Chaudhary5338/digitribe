@@ -9,6 +9,7 @@ import { ArrowDown, ArrowRight, ClipboardPaste, FileCheck2, KeyRound, Lock } fro
 import { PRODUCT_REGISTRY } from '../../../lib/store/products'
 import { audienceForSegment, type Audience } from '../../../lib/store/previews'
 import { ProductRow } from '../../../components/store/product-row'
+import { Tilt } from '../../../components/site/tilt'
 import { SITE_URL, SITE_NAME } from '../../../lib/utils/constants'
 import { storeIsLive } from '../../../lib/store/launch'
 
@@ -123,26 +124,29 @@ export default function StorePage() {
       <section id="tools" className="scroll-mt-20 bg-[var(--color-bg-card-alt)]">
         <div className="mx-auto grid max-w-[1180px] gap-5 px-[var(--gutter)] py-16 md:grid-cols-2">
           {AUDIENCES.map((a) => (
-            <a
-              key={a.id}
-              href={`#${a.id}`}
-              className="press group flex flex-col justify-between gap-10 rounded-3xl bg-[var(--color-bg-page)] p-8 shadow-[var(--shadow-card)] transition-[transform,box-shadow] duration-500 ease-[var(--ease-spring)] hover:-translate-y-1.5 hover:shadow-[0_28px_56px_-28px_rgba(12,52,54,0.4)] sm:p-10"
-            >
-              <span>
-                <span className={label}>{group(a.audience).length} tools</span>
-                <span className="mt-4 block font-[family-name:var(--font-display)] text-3xl font-bold tracking-[-0.03em] text-[var(--color-text-primary)] sm:text-4xl">
-                  {a.title}
+            <Tilt key={a.id} className="rounded-3xl">
+              <a
+                href={`#${a.id}`}
+                className="press group flex flex-col justify-between gap-10 rounded-3xl bg-[var(--color-bg-page)] p-8 shadow-[var(--shadow-card)] transition-[transform,box-shadow] duration-500 ease-[var(--ease-spring)] hover:-translate-y-1.5 hover:shadow-[0_28px_56px_-28px_rgba(12,52,54,0.4)] sm:p-10"
+              >
+                <span>
+                  <span className={label}>{group(a.audience).length} tools</span>
+                  <span className="mt-4 block font-[family-name:var(--font-display)] text-3xl font-bold tracking-[-0.03em] text-[var(--color-text-primary)] sm:text-4xl">
+                    {a.title}
+                  </span>
+                  <span className="mt-3 block text-lg text-[var(--color-text-muted)]">
+                    {a.line}
+                  </span>
                 </span>
-                <span className="mt-3 block text-lg text-[var(--color-text-muted)]">{a.line}</span>
-              </span>
-              <span className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--color-accent-text)]">
-                Browse{' '}
-                <ArrowDown
-                  className="size-4 transition-transform group-hover:translate-y-0.5"
-                  aria-hidden="true"
-                />
-              </span>
-            </a>
+                <span className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--color-accent-text)]">
+                  Browse{' '}
+                  <ArrowDown
+                    className="size-4 transition-transform group-hover:translate-y-0.5"
+                    aria-hidden="true"
+                  />
+                </span>
+              </a>
+            </Tilt>
           ))}
         </div>
       </section>
